@@ -1,0 +1,177 @@
+{
+ "zero": [
+  "Quer aprender a cortar cabelo do zero? Começa por aqui!",
+  "Você vai precisar de máquina, tesoura, pente e borrifador.",
+  "Agora decora os pentes. Número um deixa três milímetros.",
+  "Número dois, seis milímetros.",
+  "Número três, dez milímetros.",
+  "Número quatro, treze milímetros.",
+  "Ou seja: quanto menor o número, mais curto fica.",
+  "A alavanca da máquina também muda. Fechada, corta mais baixo. Aberta, corta mais alto.",
+  "E a regra de ouro: começa sempre pelo pente maior. Dá pra tirar mais, mas não dá pra colocar de volta!",
+  "Ficou com dúvida em qual pente usar? Escreve aqui nos comentários!"
+ ],
+ "social": [
+  "Corte social do zero, passo a passo!",
+  "Passo um: molha, penteia, e separa o topo das laterais.",
+  "Passo dois: pente quatro nas laterais e atrás. Sempre de baixo pra cima, contra o crescimento do fio.",
+  "Passo três: pente dois só embaixo, até a altura da orelha. Sai em curva, pra não marcar.",
+  "Passo quatro: pente três no meio, pra sumir com a marca.",
+  "Passo cinco: no topo, tesoura. Levanta a mecha no dedo e corta reto, sempre do mesmo tamanho.",
+  "Passo seis: faz o contorno da orelha, da costeleta e da nuca.",
+  "Social pronto! Em qual passo você trava? Escreve sua dúvida aqui nos comentários!"
+ ],
+ "degrade": [
+  "Degradê do zero, passo a passo!",
+  "Passo um: pente três em toda a lateral e atrás, pra tirar o volume.",
+  "Passo dois: máquina sem pente, na altura da têmpora. Essa é a primeira linha. Limpa tudo embaixo dela.",
+  "Passo três: abre a alavanca, e sobe um dedo acima da linha.",
+  "Passo quatro: pente um, e sobe mais um dedo.",
+  "Passo cinco: pente dois, até chegar perto do topo.",
+  "Passo seis: ficou marca? Vai fechando a alavanca aos poucos, só em cima dela, com a ponta da máquina.",
+  "Passo sete: faz o contorno, e passa a navalha embaixo.",
+  "Degradê limpo! Sua dúvida é na linha, ou em tirar a marca? Escreve aqui nos comentários!"
+ ],
+ "lowfade": [
+  "Low feide do zero, passo a passo!",
+  "Low feide é o degradê baixo. Ele fica só perto da orelha e da nuca.",
+  "Passo um: pente três em toda a lateral e atrás.",
+  "Passo dois: máquina sem pente. Marca a linha bem baixa, rente à orelha, descendo na nuca.",
+  "Passo três: abre a alavanca, e sobe só meio dedo.",
+  "Passo quatro: pente um, mais meio dedo. Aqui o espaço é curto, então vai com calma.",
+  "Passo cinco: pente dois, pra juntar com a lateral.",
+  "Passo seis: apaga as marcas com a ponta da máquina, e faz o contorno.",
+  "Low feide pronto! Ficou alguma dúvida? Escreve aqui nos comentários!"
+ ],
+ "disfarcado": [
+  "Corte disfarçado do zero, passo a passo!",
+  "O disfarçado vai diminuindo aos poucos, mas não chega na pele.",
+  "Passo um: pente quatro em toda a lateral e atrás.",
+  "Passo dois: pente três, até a altura da têmpora.",
+  "Passo três: pente dois, até a parte de cima da orelha.",
+  "Passo quatro: pente um, só no pezinho e na costeleta.",
+  "Passo cinco: tesoura sobre o pente, pra juntar a lateral com o topo.",
+  "Passo seis: faz o contorno, e confere os dois lados no espelho.",
+  "Disfarçado pronto! Qual parte você acha mais difícil? Escreve sua dúvida nos comentários!"
+ ],
+ "moicano": [
+  "Moicano do zero, passo a passo!",
+  "Passo um: marca duas linhas, das entradas até a nuca. As duas na mesma distância do meio.",
+  "Passo dois: prende o cabelo do meio, pra não cortar sem querer.",
+  "Passo três: pente dois nas laterais, até chegar na linha.",
+  "Passo quatro: faz o degradê embaixo. Pente um, e depois a máquina sem pente.",
+  "Passo cinco: solta o meio, e corta na tesoura. Deixa o centro mais comprido.",
+  "Passo seis: faz o contorno, e levanta tudo com pomada.",
+  "Moicano pronto! Você teria coragem de usar? Escreve sua dúvida aqui nos comentários!"
+ ],
+ "raspado": [
+  "Cabelo raspado do zero, passo a passo!",
+  "Passo um: pente três na cabeça toda, sempre contra o crescimento do fio.",
+  "Passo dois: passa de novo em várias direções, principalmente no redemoinho.",
+  "Passo três: pente dois nas laterais e atrás, até a altura da têmpora.",
+  "Passo quatro: pente um só embaixo, perto da orelha e da nuca.",
+  "Passo cinco: apaga as marcas com a alavanca, e faz o contorno bem reto.",
+  "Raspado pronto! Você prefere mais alto, ou mais baixo? Escreve aqui nos comentários!"
+ ],
+ "militar": [
+  "Corte militar do zero, passo a passo!",
+  "Passo um: pente dois nas laterais e atrás, até bem perto do topo.",
+  "Passo dois: pente um, até dois dedos acima da orelha.",
+  "Passo três: máquina sem pente só embaixo, rente à orelha e à nuca.",
+  "Passo quatro: apaga as marcas, fechando a alavanca aos poucos.",
+  "Passo cinco: no topo, tesoura. Deixa curto, com a frente um pouco maior.",
+  "Passo seis: faz o contorno reto na testa, na orelha e na nuca.",
+  "Militar pronto! Em qual passo você tem dúvida? Escreve aqui nos comentários!"
+ ],
+ "mullet": [
+  "Múlet do zero, passo a passo!",
+  "Passo um: separa o cabelo em três partes. Topo, laterais, e a parte de trás.",
+  "Passo dois: pente três só nas laterais, até atrás da orelha. Não mexe na parte de trás!",
+  "Passo três: faz o degradê do lado. Pente um na costeleta, e vai aumentando até o três.",
+  "Passo quatro: no topo, tesoura. Corta em camadas, pra dar movimento.",
+  "Passo cinco: atrás, tira só as pontas, e deixa o comprimento.",
+  "Passo seis: faz o contorno da orelha, e finaliza com pomada.",
+  "Múlet pronto! Você usaria esse corte? Escreve sua dúvida nos comentários!"
+ ],
+ "navalhado": [
+  "Degradê navalhado do zero, passo a passo!",
+  "Passo um: pente dois em toda a lateral e atrás.",
+  "Passo dois: máquina sem pente. Aqui a linha é alta, acima da têmpora.",
+  "Passo três: abre a alavanca, e sobe um dedo.",
+  "Passo quatro: pente um, mais um dedo.",
+  "Passo cinco: apaga as marcas, fechando a alavanca aos poucos.",
+  "Passo seis: espuma embaixo da linha, e navalha com lâmina nova. Inclinada, a favor do fio, e sem apertar.",
+  "Passo sete: faz o contorno, e passa a loção pós barba.",
+  "Navalhado pronto! Você já usa a navalha, ou ainda tem medo? Escreve aqui nos comentários!"
+ ],
+ "barba": [
+  "Barba do zero, passo a passo!",
+  "Passo um: penteia a barba pra baixo, e decide o tamanho.",
+  "Passo dois: pente três na barba toda, pra igualar.",
+  "Passo três: marca a linha do pescoço, dois dedos acima do gogó. Limpa tudo embaixo dela.",
+  "Passo quatro: marca a linha da bochecha, da costeleta até o bigode, bem natural.",
+  "Passo cinco: perto da costeleta, pente dois, e depois pente um. Assim ela junta com o cabelo.",
+  "Passo seis: passa a navalha nas linhas, e finaliza com óleo de barba.",
+  "Barba pronta! Qual é a sua maior dificuldade na barba? Escreve aqui nos comentários!"
+ ],
+ "tclassico": [
+  "Corte clássico, todo na tesoura, passo a passo!",
+  "Passo um: molha o cabelo, penteia, e separa o topo das laterais.",
+  "Passo dois: nas laterais e atrás, sobe o pente, e a tesoura corta o que passar dele.",
+  "Passo três: perto da orelha e da nuca, encosta mais o pente, pra ficar mais curto.",
+  "Passo quatro: no topo, puxa a mecha pra cima com os dedos, e corta reto. Ela é a sua guia.",
+  "Passo cinco: confere. Penteia pro lado contrário, e tira o que sobrou.",
+  "Passo seis: faz o contorno da orelha e da nuca, com a ponta da tesoura.",
+  "Clássico pronto! Você já fez um corte todo na tesoura? Escreve sua dúvida nos comentários!"
+ ],
+ "tdegrade": [
+  "Degradê só na tesoura, sem máquina, passo a passo!",
+  "Passo um: cabelo seco e bem penteado. Assim você enxerga as marcas.",
+  "Passo dois: inclina o pente. Embaixo ele encosta na pele, e em cima ele abre.",
+  "Passo três: sobe o pente devagar, abrindo e fechando a tesoura, sem parar.",
+  "Passo quatro: apareceu uma marca escura? Tira só ela, com a pontinha da tesoura.",
+  "Passo cinco: no topo, corta a mecha entre os dedos, e junta com a lateral.",
+  "Passo seis: faz o contorno bem limpo, com a ponta da tesoura.",
+  "Degradê pronto! O que é mais difícil, controlar o pente, ou a tesoura? Escreve aqui nos comentários!"
+ ],
+ "tcamadas": [
+  "Cabelo médio em camadas, só na tesoura, passo a passo!",
+  "Passo um: molha, penteia, e divide em topo, laterais, e a parte de trás.",
+  "Passo dois: primeiro o comprimento. Corta as pontas dos lados e atrás.",
+  "Passo três: puxa as mechas pra fora da cabeça, e corta. É isso que cria as camadas.",
+  "Passo quatro: no topo, segura a mecha pra cima, e deixa a frente um pouco maior.",
+  "Passo cinco: agora a tesoura em pé, só com a pontinha. Isso dá textura, e tira o peso.",
+  "Passo seis: seca com as mãos, e finaliza com um pouco de pomada.",
+  "Camadas prontas! Você prefere cabelo curto, ou médio? Escreve aqui nos comentários!"
+ ],
+ "botox": [
+  "Botox capilar, passo a passo! Calma, não tem agulha: é tratamento pro fio.",
+  "Passo um: confere se o produto é regularizado na Anvisa, e faz o teste de mecha.",
+  "Passo dois: lava com shampoo antirresíduo, e tira o excesso de água.",
+  "Passo três: de luva, passa o produto mecha por mecha, sem encostar na raiz.",
+  "Passo quatro: deixa agir o tempo que está no rótulo. Nem mais, nem menos!",
+  "Passo cinco: enxágua do jeito que o rótulo manda, e seca bem.",
+  "Passo seis: prancha em mechas finas, sem exagerar na temperatura.",
+  "Botox pronto! Seu cabelo arma muito? Escreve sua dúvida aqui nos comentários!"
+ ],
+ "selagem": [
+  "Selagem capilar do zero, passo a passo!",
+  "Passo um: confere o rótulo. Formol pra alisar é proibido, e faz mal pra você e pro cliente!",
+  "Passo dois: teste de mecha. Se o fio quebrar, ou esticar igual chiclete, não faz!",
+  "Passo três: lava com shampoo antirresíduo, e seca bem.",
+  "Passo quatro: lugar ventilado, luva e máscara. Passa o produto longe da raiz.",
+  "Passo cinco: respeita o tempo do rótulo, e tira o excesso como ele manda.",
+  "Passo seis: seca, e passa a prancha em mechas finas, na temperatura indicada.",
+  "Selagem pronta! Você sabe a diferença entre selagem e botox? Escreve aqui nos comentários!"
+ ],
+ "reflexo": [
+  "Reflexo na touca, passo a passo!",
+  "Passo um: teste de alergia e de mecha, dois dias antes. Couro cabeludo machucado, não faz!",
+  "Passo dois: cabelo seco. Coloca a touca bem justa, e puxa os fios com a agulha.",
+  "Passo três: de luva, mistura o pó com a ox de vinte volumes, na medida do rótulo.",
+  "Passo quatro: passa nos fios, e olha a cada cinco minutos. Nunca passa do tempo do rótulo!",
+  "Passo cinco: ficou amarelo bem claro? Enxágua com a touca ainda na cabeça.",
+  "Passo seis: passa o matizador, pra tirar o amarelo. Depois, tira a touca, e hidrata.",
+  "Reflexo pronto! Você prefere mais aberto, ou mais fechado? Escreve aqui nos comentários!"
+ ]
+}
