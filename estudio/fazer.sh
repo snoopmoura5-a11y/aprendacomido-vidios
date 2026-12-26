@@ -3,13 +3,14 @@
 cd "$(dirname "$0")"; export V=$1; D=trab/$V; mkdir -p $D/q
 [ -f $D/t.json ] || python3 voz.py > $D/voz.log 2>&1 || { echo ERRO voz; tail -5 $D/voz.log; exit 1; }
 tail -1 $D/voz.log
-python3 audio.py && python3 capa3d.py > $D/capa.log 2>&1 && python3 capa.py || { echo ERRO capa/audio; tail -5 $D/capa.log; exit 1; }
+python3 audio.py && { [ -n "$CAPA_OK" ] || { python3 capa3d.py > $D/capa.log 2>&1 && python3 capa.py; }; } || { echo ERRO capa/audio; tail -5 $D/capa.log; exit 1; }
 python3 - <<'P'
-import json,os,shutil
-K=os.environ['V']; b=json.load(open(f'trab/{K}/t.json')); j=int(-(-(b['PH'][-1][0]-.10)*24//1)); j+=j%2; m=len(os.listdir('cta'))
-for n,i in enumerate(range(j,int(b['dur']*24)+40,2)): shutil.copy(f'cta/{min(n,m-1):03d}.png',f'trab/{K}/q/{i:05d}.png')
+import json,os,shutil,math
+K=os.environ['V']; b=json.load(open(f'trab/{K}/t.json')); j=math.ceil((b['PH'][-1][0]-.10)*24); c=sorted(os.listdir('cta')) if os.path.isdir('cta') else []
+if c:
+    for n in range(int(b['dur']*24)+40-j): shutil.copy('cta/'+c[min(n,len(c)-1)],f'trab/{K}/q/{j+n:05d}.webp')
 P
-for i in 0 1 2 3; do python3 anim.py $i 4 > $D/r$i.log 2>&1 & done; wait
+for i in 0 1 2 3; do TH=1 python3 anim.py $i 4 > $D/r$i.log 2>&1 & done; wait
 N=$(python3 -c "import timing as t;print(t.N+18)"); H=$((N/2))
 python3 comp.py v 0 $H $D/a.mp4 & python3 comp.py v $H $N $D/b.mp4 & wait
 printf "file a.mp4\nfile b.mp4\n" > $D/l.txt

@@ -425,8 +425,9 @@ setcol(M['hair'],srgb('#C3CBD8'),0.)
 def pr(m,**k):
     b=m.node_tree.nodes[m['b']]
     for a,v in k.items(): b.inputs[a.replace('_',' ')].default_value=v
+PAPEL=bool(os.environ.get('PAPEL'))
 for o in(mCav,mTeeU,mTon,mLU,mLL): o.location.y=-.05
-for o in list(ROOT.children_recursive):
+for o in list(ROOT.children_recursive) if PAPEL else []:
     if o.type!='MESH' or not o.data.materials: continue
     m=o.data.materials[0]
     r=None
@@ -435,14 +436,18 @@ for o in list(ROOT.children_recursive):
     if r: q_=o.modifiers.new('d','DECIMATE'); q_.ratio=r
     if m is not M['white']: o.data.shade_flat()
 dg=bpy.context.evaluated_depsgraph_get()
-for o in list(ROOT.children_recursive):
+for o in list(ROOT.children_recursive) if PAPEL else []:
     if o.type=='MESH' and any(q.type=='DECIMATE' for q in o.modifiers):
         me=bpy.data.meshes.new_from_object(o.evaluated_get(dg)); o.modifiers.clear(); o.data=me; me.shade_flat()
-for m in M.values(): pr(m,Roughness=.7,Coat_Weight=0)
+if PAPEL:
+    for m in M.values(): pr(m,Roughness=.7,Coat_Weight=0)
+else:
+    for o in NEW: bpy.data.objects.remove(o)
+    NEW=[]; exec(open('cinema.py').read())
 # ---- objetos de papel
-def L(prof,m,p,loc=(0,0,0),seg=10): o=lathe('pp',prof,m,p,loc,seg); o.data.shade_flat(); return o
-def mk(n,c,**k): M[n]=mat(n,c,.7,**k); return M[n]
-mk('verm','#E5484D',emit=.08); mk('azul','#2E7BE6',emit=.08); mk('laranja','#FF8A3C',emit=.08); mk('amar','#FFC02E',emit=.08); mk('pele2','#B87E50'); mk('cab','#22201F'); mk('meio','#6E5140'); mk('papel','#F4F1EA',emit=.1); mk('agua','#4FC3F7',emit=.25); mk('cinza','#8B98A5'); mk('roxo','#8B5CF6',emit=.1)
+def L(prof,m,p,loc=(0,0,0),seg=10): o=lathe('pp',prof,m,p,loc,seg if PAPEL else 56); o.data.shade_flat(); return o
+def mk(n,c,**k): M[n]=mat(n,c,.7 if PAPEL else .36,**k); return M[n]
+mk('verm','#E5484D',emit=.08); mk('azul','#2E7BE6',emit=.08); mk('laranja','#FF8A3C',emit=.08); mk('amar','#FFC02E',emit=.08); mk('pele2','#C08552'); mk('cab','#22201F'); mk('meio','#6E5140'); mk('papel','#F4F1EA',emit=.1); mk('agua','#4FC3F7',emit=.25); mk('cinza','#8B98A5'); mk('roxo','#8B5CF6',emit=.1)
 def cal(head,big,sz,col):
     e=empty('cal'); box('cb',(0,.05,0),(.86,.07,.80),M['papel'],e,.03); box('ch',(0,0,.60),(.86,.09,.24),M[col],e,.02)
     text('ct',head,.24,M['papel'],e,(0,-.10,.59)); text('cn',big,sz,M['cab'],e,(0,-.045,-.20),ext=.03)
@@ -454,7 +459,7 @@ def mini(p,line,fade,loc=(0,0,0),s=1.,cor='cab',barba=False):
     pf=lambda z:(.40*max(0,1-((z-.05)/.55)**2)**.5)
     zs=np.linspace(-.5,.6,12); L([(pf(z),z) for z in zs],M['pele2'],e,seg=14); L([(.14,-.75),(.15,-.42)],M['pele2'],e,seg=10)
     def casca(lo,hi,off,m,nz):
-        na=28; v=[]
+        na=28 if PAPEL else 72; v=[]
         for j in range(nz):
             for a_ in np.arange(na)*2*math.pi/na:
                 k_=float(np.clip((-math.sin(a_)-.50)/.22,0,1)); l_=lo*(1-k_)+max(lo,.30)*k_; h_=.05+.55+off if hi is None else hi*(1-k_)+max(hi,.30)*k_

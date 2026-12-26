@@ -3,7 +3,7 @@
 Faz vídeos 3D verticais (1080x1920, ~40 s) com o personagem da Moura Studio.
 
 ## Regras do dono (sempre)
-- Mesmo personagem de papel dobrado, mesmo rosto, camisa da Moura Studio. Nunca usar outros personagens.
+- Mesmo personagem no estilo CINEMA (`cinema.py`), mesmo rosto, camisa da Moura Studio. Nunca usar outros personagens. Nada de papel dobrado (o modo antigo só existe com PAPEL=1).
 - Português do Brasil, passo a passo completo desde o começo (não é resumo).
 - Capa diferente em cada vídeo, combinando com o roteiro.
 - Última fala = pergunta que convida a escrever a dúvida nos comentários.

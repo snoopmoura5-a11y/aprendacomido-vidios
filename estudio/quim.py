@@ -33,7 +33,7 @@ DRP=A((0,-.02,-1.))+HN*.06
 def casca(Lm,mask,friz,col,amp=.50):
     th=np.where(mask,.004+.0105*np.clip(Lm,0,30)+.004*np.clip(Lm-30,0,80),-.05); fr=friz*mask; th=th*(1+.42*N2*fr+.03*np.sin(az*31)[None])+.07*fr
     n=HN+A((0,.10,.55))*np.clip((Lm-12)/20,0,1)[...,None]*(VV>.75)[...,None]; P=HP+HN*th[...,None]*.75+n*th[...,None]*.25+(DRP*(KB*amp*(1-.22*fr*(1+N2)))[...,None] if CH_ else 0)
-    HAIR.data.vertices.foreach_set('co',P.astype(np.float32).ravel()); k=np.where(mask,np.clip(Lm/9,0,1)**.55,0)[...,None]; c=SK_*(1-k)+col*k; CO.data.foreach_set('color',np.concatenate([c,np.ones_like(k)],-1).astype(np.float32).ravel()); HAIR.data.update(); return P
+    HAIR.data.vertices.foreach_set('co',(P if PAPEL else base_casca(P,th,mask)).astype(np.float32).ravel()); PAPEL or FIO.poe(P,th,col+0*HP,mask,1-np.clip(np.max(friz),0,1)*.6,.5); k=np.where(mask,np.clip(Lm/9,0,1)**.55,0)[...,None]; c=SK_*(1-k)+col*k; CO.data.foreach_set('color',np.concatenate([c,np.ones_like(k)],-1).astype(np.float32).ravel()); HAIR.data.update(); return P
 def cbase(c0): return A(c0)*(1+.10*NOI[...,None]+.16*np.sin(az*31)[None,:,None])
 LQ=np.where(VV>.80,30.,25.) if CH_ else np.minimum(np.where(VV>.80,30.,24.),np.minimum(passos.U(10,.80)(VV,ax),passos.FADE(.10,.45,2,10)(VV,ax)))
 # reflexo: touca + mechas puxadas

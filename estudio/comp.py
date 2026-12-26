@@ -78,14 +78,22 @@ def bg(t):
     for q in TR:
         a,b,c=[np.array([*P0[k],z[k]]) for k in q]; n=np.cross(b-a,c-a); n=n/np.linalg.norm(n); n=n*np.sign(n[2]); l=1+.55*(n@np.array([-.5,-.6,.62])-.62); y=min(1,max(0,(a[1]+b[1]+c[1])/3/H)); d.polygon([tuple(P0[k]) for k in q],fill=tuple(int(v) for v in np.clip((C1*(1-y)+C2*y)*l,0,255)))
     return im
+PAPEL=bool(os.environ.get('PAPEL'))
+if not PAPEL:
+    _L=np.asarray(Image.open('fundo_luz.png').convert('L'),float)[...,None]/255; _O=np.asarray(Image.open('fundo_objetos.png'),float)/255; _y=np.linspace(0,1,_L.shape[0])[:,None,None]
+    _w=(C1*(1-_y)+C2*_y)/255; _w=_w*(.16+1.05*_L**1.5); _x=np.linspace(-1,1,_L.shape[1])[None,:,None]; _v=1-.30*np.clip(_x**2*.7+(_y*2-1)**2*.6,0,1)
+    _B=Image.fromarray(((_w*(1-_O[...,3:])+_O[...,:3])*_v*255).clip(0,255).astype('uint8')).resize((W,H),Image.LANCZOS); _P=_B.resize((W*3//2,H*3//2),Image.BICUBIC).filter(ImageFilter.GaussianBlur(9))
+    def bg(t):
+        perto=t<_p[1]-.1; q=_P if perto else _B; z=(1.0 if perto else 1.05)+.008*np.sin(t*.35); cw,ch=(W,H) if perto else (W/z,H/z); x=(q.width-cw)/2+(16 if perto else 10)*np.sin(t*.45); y=(q.height-ch)*(.42 if perto else .5)
+        return q.transform((W,H),Image.AFFINE,(cw/W,0,x,0,ch/H,y),Image.BILINEAR)
 CUTS=[0]+[x-.10 for x in _p[1:-1]]
 CP=Image.open(f'trab/{K}/capa.jpg').convert('RGB') if os.path.exists(f'trab/{K}/capa.jpg') else None
 def frame(i,src=None):
     if i<NC:
         z=1+.05*i/NC; q=CP.resize((int(W*z),int(H*z)),Image.BICUBIC); x=(q.width-W)//2; y=(q.height-H)//2; q=q.crop((x,y,x+W,y+H)); return Image.blend(q,Image.new('RGB',(W,H),'white'),max(0,(i-NC+4)/4*.7))
-    i-=NC; t=i/T.FPS; j=i//2*2; im=bg(j/T.FPS); c=Image.open(src or next(p for p in(f'trab/{K}/q/{j:05d}.png',) if os.path.exists(p))).resize((W,H),Image.LANCZOS)
-    al=c.getchannel('A'); s=al.resize((W//4,H//4)).filter(ImageFilter.GaussianBlur(7)).resize((W,H)).point(lambda v:int(v*.38)); im.paste((20,12,14),(22,34),s); im.paste(c,(0,0),c)
-    im=im.filter(ImageFilter.UnsharpMask(1.6,50,2))
+    i-=NC; t=i/T.FPS; j=i//2*2 if PAPEL else i; im=bg(j/T.FPS); c=Image.open(src or next(p for p in(f'trab/{K}/q/{j:05d}.png',f'trab/{K}/q/{j:05d}.webp') if os.path.exists(p))).resize((W,H),Image.LANCZOS)
+    al=c.getchannel('A'); s=al.resize((W//4,H//4)).filter(ImageFilter.GaussianBlur(7 if PAPEL else 14)).resize((W,H)).point(lambda v:int(v*.38)); im.paste((20,12,14),(22,34) if PAPEL else (0,26),s); im.paste(c,(0,0),c)
+    im=im.filter(ImageFilter.UnsharpMask(1.6,50 if PAPEL else 35,2))
     for x in CUTS[1:]:
         if 0<=t-x<.12: im=Image.blend(im,Image.new('RGB',(W,H),'white'),.45*(1-(t-x)/.12))
     title(im,t); capt(im,t); return im

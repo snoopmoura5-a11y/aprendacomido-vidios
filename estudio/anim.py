@@ -1,6 +1,7 @@
 exec(open('scene_base.py').read())
 import conf, passos
-R.film_transparent=True; R.image_settings.file_format='PNG'; R.image_settings.color_mode='RGBA'; R.image_settings.compression=30; C.samples=6; cd.dof.use_dof=False
+R.resolution_x,R.resolution_y=(608,1080) if PAPEL else (720,1280)
+R.film_transparent=True; R.image_settings.file_format='PNG'; R.image_settings.color_mode='RGBA'; R.image_settings.compression=30; C.samples=6 if PAPEL else 4; cd.dof.use_dof=False
 OP,WI=timing.visemes(); T_=[p[0] for p in timing.PH]; TE=[p[1] for p in timing.PH]; DUR=timing.DUR; last=len(T_)-2
 def W(w,ph=0,k=0): return [x[1] for x in timing.WORDS if x[0].lower().startswith(w) and x[1]>=T_[ph]-.01][k]
 CUT=[0]+[t-.10 for t in T_[1:]]+[99]
@@ -11,15 +12,18 @@ def hman(p):
     q=p.copy(); q[...,0]=np.abs(q[...,0]); d=ell(q,(0,.06,.27),(.76,.90,.84)); d=su(d,ell(q,(0,-.12,-.38),(.55,.64,.60)),.28); d=su(d,ell(q,(0,-.58,-.76),(.22,.17,.15)),.18)
     n=cap(q,(0,-.80,.16),(0,-.96,-.10),.05,.10); d=su(d,n,.10); d=ss(d,ell(q,(.30,-.95,.12),(.19,.13,.11)),.10)
     e=ell(q,(.80,.08,.02),(.085,.19,.25)); e=ss(e,ell(q,(.89,.03,.04),(.05,.11,.16)),.04); d=su(d,e,.05); return su(d,cap(q,(0,.16,-.6),(0,.24,-1.45),.36,.40),.14)
-o=iso('mh',hman,(-1.05,-1.2,-1.5),(1.05,1.2,1.25),.035,M['manq'],MAN)[0]; q_=o.modifiers.new('d','DECIMATE'); q_.ratio=.06; o.data.shade_flat()
+o=iso('mh',hman,(-1.05,-1.2,-1.5),(1.05,1.2,1.25),.035 if PAPEL else .028,M['manq'],MAN)[0]
+if PAPEL: q_=o.modifiers.new('d','DECIMATE'); q_.ratio=.06; o.data.shade_flat()
+else: setcol(M['manq'],srgb('#B27E59')); pele_(M['manq'])
 def hfront(x,z):
     y=np.full(np.shape(x),-1.6)
     for _ in range(60): y=y+.8*hman(np.stack([x,y,z],-1))
     return y
 for sg in(-1,1):
     x=sg*np.linspace(.17,.43,10); z=.10-.05*np.sin(np.linspace(0,math.pi,10)); tube('ol',np.stack([x,hfront(x,z)-.01,z],-1),.02,M['cab'],MAN)
-    x=sg*np.linspace(.14,.47,10); z=.36+.05*np.sin(np.linspace(0,2.6,10)); tube('sb',np.stack([x,hfront(x,z)-.012,z],-1),.035,M['cab'],MAN)
-x=np.linspace(-.16,.16,10); z=-.42+.6*x*x; tube('bo',np.stack([x,hfront(x,z)-.005,z],-1),.02,mk('labio','#9A5A4C'),MAN)
+    x=sg*np.linspace(.14,.47,10); z=.36+.05*np.sin(np.linspace(0,2.6,10)); tube('sb',np.stack([x,hfront(x,z)-.012,z],-1),.035,M['cab'],MAN) if PAPEL else None
+if not PAPEL: sobr(hfront,hman,M['cab'],MAN,.36,1100); x=np.linspace(-.13,.13,10); z=-.475+1.1*x*x; tube('bo2',np.stack([x,hfront(x,z)+.012,z],-1),.034*np.sin(np.linspace(.35,math.pi-.35,10)),mk('labio2','#B06A56'),MAN)
+x=np.linspace(-.16,.16,10); z=-.42+.6*x*x; tube('bo',np.stack([x,hfront(x,z)-.005,z],-1),.02 if PAPEL else .024*np.sin(np.linspace(.3,math.pi-.3,10)),mk('labio','#9A5A4C'),MAN)
 # casca de cabelo em grade (azimute x elevacao)
 NA,NE=112,46
 def surf(d):
@@ -43,14 +47,20 @@ if TS: L0=L0*(1.75 if K=='tcamadas' else 1.45)
 FULL=(hz>line-.05-np.abs(jag)[None])
 hm_=mat('hcor','#FFFFFF',.75,attr='Col'); f_=[(j*NA+i,j*NA+(i+1)%NA,(j+1)*NA+(i+1)%NA,(j+1)*NA+i) for j in range(NE-1) for i in range(NA)]
 HAIR=mesh('hsh',HP.reshape(-1,3),f_,hm_,MAN,True); CO=HAIR.data.color_attributes.new('Col','FLOAT_COLOR','POINT')
-SK_,HC_=srgb('#C4926B'),srgb('#2B2320')
+SK_,HC_=srgb('#C4926B' if PAPEL else '#B27E59'),srgb('#2B2320')
+if not PAPEL:
+    HAIR.data.shade_smooth(); hf_=mat('fiocor','#FFFFFF',.36,attr='Col'); cmb=np.where((VV>.78)[...,None],A((.12,.80,.15)),A((0,.42,-.85))); cmb=np.where(((VV>.78)&(hy<-.25))[...,None],A((.75,-.15,.25)),cmb); FIO=Fios(HP,HN,cmb,52000,hf_,HAIR)
 def sethair(Lm,mask,lev=0.,foam=None):
     Lm=Lm*mask; th=np.where(mask,.004+.0105*np.clip(Lm,0,30)+.004*np.clip(Lm-30,0,80),-.05); th=th*(1+.10*NOI*(Lm>12))
     th=np.where(foam,.055+.02*NOI,th) if foam is not None else th; n=HN+A((0,.10,.55))*np.clip((Lm-12)/20,0,1)[...,None]*(VV>.75)[...,None]; P=HP+HN*th[...,None]*.75+n*th[...,None]*.25
     if lev is not 0.: P=P+lev
-    HAIR.data.vertices.foreach_set('co',P.astype(np.float32).ravel()); k=np.clip(Lm/9,0,1)**.55; k=np.where(mask,.10+.90*k,0); k=np.where(mask,k,np.maximum.reduce([np.roll(k,1,1),np.roll(k,-1,1),np.vstack([k[1:],k[-1:]]),np.vstack([k[:1],k[:-1]])]))[...,None]; c=SK_*(1-k)+HC_*k*(1+.12*NOI[...,None]); 
+    HAIR.data.vertices.foreach_set('co',(P if PAPEL else base_casca(P,th,mask,foam)).astype(np.float32).ravel()); k=np.clip(Lm/9,0,1)**(.55 if PAPEL else .95); k=np.where(mask,(.10 if PAPEL else .03)+.90*k,0); k=np.where(mask,k,np.maximum.reduce([np.roll(k,1,1),np.roll(k,-1,1),np.vstack([k[1:],k[-1:]]),np.vstack([k[:1],k[:-1]])]))[...,None]; c=SK_*(1-k)+HC_*k*(1+.12*NOI[...,None]); 
     if foam is not None: c=np.where(foam[...,None],A((.95,.96,1.)),c)
-    CO.data.foreach_set('color',np.concatenate([c,np.ones_like(k)],-1).astype(np.float32).ravel()); HAIR.data.update(); return P
+    CO.data.foreach_set('color',np.concatenate([c,np.ones_like(k)],-1).astype(np.float32).ravel()); HAIR.data.update()
+    if not PAPEL: FIO.poe(P,th,np.repeat(np.repeat(HC_[None,None],NE,0),NA,1),mask if foam is None else mask&~foam,0.,.22 if HC_[0]>.5 else 1.)
+    return P
+def base_casca(P,th,mask,foam=None):
+    Q=np.where((mask&(th>0))[...,None],HP+(P-HP)*np.where(np.linalg.norm(P-HP-HN*th[...,None],axis=-1)>.12,.55,.30)[...,None],HP-HN*.05); return Q if foam is None else np.where(foam[...,None],P,Q)
 # linhas-guia vermelhas
 def ponto(phi,v):
     """ponto na superficie: lado x>0, azimute phi (graus), altura v"""
@@ -227,8 +237,9 @@ if K=='barba':
     B0=(bz<zc+.10+.05*nb)&(bz>zl-.30)&~boca&~nariz&lim&~((bx<.30)&(bz>-.22)); B1p=bz>zl; B1c=bz<zc
     hb_=mat('bcor','#FFFFFF',.75,attr='Col'); BRD=mesh('brd',BP.reshape(-1,3),[(j*NB+i,j*NB+i+1,(j+1)*NB+i+1,(j+1)*NB+i) for j in range(NZ-1) for i in range(NB-1)],hb_,MAN,True); CB=BRD.data.color_attributes.new('Col','FLOAT_COLOR','POINT')
     LC=np.minimum(L0,np.minimum(passos.U(10,.80)(VV,ax),passos.FADE(.13,.45,1.5,10)(VV,ax)))
+    if not PAPEL: BRD.data.shade_smooth(); FIB=Fios(BP,BN,np.repeat(np.repeat(A((0,-.05,-1.))[None,None],NZ,0),NB,1),26000,hf_,BRD,False,rad=.006)
     def setb(L,mask):
-        th=np.where(mask,.006+.0095*L*(1+.16*nb),-.06); P=BP+BN*th[...,None]+A((0,-.05,-.40))*(np.clip(L-8,0,30)*.010*mask)[...,None]; BRD.data.vertices.foreach_set('co',P.astype(np.float32).ravel())
+        th=np.where(mask,.006+.0095*L*(1+.16*nb),-.06); P=BP+BN*th[...,None]+A((0,-.05,-.40))*(np.clip(L-8,0,30)*.010*mask)[...,None]; BRD.data.vertices.foreach_set('co',(P if PAPEL else np.where((mask&(th>0))[...,None],BP+(P-BP)*.35,BP-BN*.06)).astype(np.float32).ravel()); PAPEL or FIB.poe(P,th,HC_,mask)
         k=np.where(mask,.15+.85*np.clip(L/8,0,1)**.6,.55)[...,None]; c=SK_*(1-k)+HC_*k*(1+.12*nb[...,None]); CB.data.foreach_set('color',np.concatenate([c,np.ones_like(k)],-1).astype(np.float32).ravel()); BRD.data.update()
     def linhab(fz,lo,hi):
         pts=[]
@@ -282,10 +293,15 @@ def zero(t,si,a,b):
     elif si==8:
         pr_('xis',W('dá',8),(1.15,-.9,4.4),1.0); mv=13-10*smooth(t,W('tirar',8)-.6,W('tirar',8)); Lm=np.full(VV.shape,mv); sethair(Lm*(1+.04*NOI),IN1); vis(MAN,True); vis(PRENDE,False); MAN.rotation_euler=(0,0,math.radians(-50+14*math.sin(t*1.1))); MAN.location=(0,0,3.2); MAN.scale=(1.32*pop(t,CUT[8],.4)+.001,)*3; vis(P_['xis'],t>W('mas',8))
     else: pr_('marca',a+.05,(0,-.4,3.4),1.7,(0,0,w))
+if not PAPEL: lisa_tudo()
+if os.environ.get('RES'): R.resolution_x,R.resolution_y=map(int,os.environ['RES'].split('x'))
+if os.environ.get('AM'): C.samples=int(os.environ['AM'])
+if os.environ.get('TH'): R.threads_mode='FIXED'; R.threads=int(os.environ['TH'])
 if __name__=='__main__':
-    out=f'trab/{K}/q'; os.makedirs(out,exist_ok=True)
+    ps=1 if not PAPEL else 2; out=f'trab/{K}/q'; os.makedirs(out,exist_ok=True)
     if sys.argv[1]=='s': J=[(f'trab/{K}/st/{K}_{float(x):05.2f}.png',float(x)) for x in sys.argv[2:]]; os.makedirs(f'trab/{K}/st',exist_ok=True)
-    else: k,n=int(sys.argv[1]),int(sys.argv[2]); J=[(f'{out}/{i:05d}.png',i/24) for i in range(0,timing.N,2)][k::n]
+    else: k,n=int(sys.argv[1]),int(sys.argv[2]); J=[(f'{out}/{i:05d}.png',i/24) for i in range(0,timing.N,ps)][k::n]
     for fn,t in J:
+        if sys.argv[1]!='s' and os.path.exists(fn[:-3]+'webp'): continue
         if sys.argv[1]!='s' and os.path.exists(fn) and os.path.getsize(fn)>5000: continue
         t0=time.time(); state(t); R.filepath=os.path.abspath(fn); bpy.ops.render.render(write_still=True); print('T',fn,round(time.time()-t0,1),flush=True)
