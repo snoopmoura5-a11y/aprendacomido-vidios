@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Moura Studio barbearia</title>
-<meta name="claude:search" content="Site cinematográfico de barbearia em português. Abre como cena de filme com um personagem animado, mostra um degradê sendo feito conforme a pessoa rola a tela, apresenta os serviços em cenas de tela cheia e termina com o contato no Instagram. Barbershop landing page, movie-style scroll site.">
+<meta name="claude:search" content="Site cinematográfico de barbearia em português. Abre como cena de filme com um personagem animado ao fundo e ferramentas de barbeiro em 3D na frente, que trocam com um toque; mostra um degradê sendo feito conforme a pessoa rola a tela, apresenta os serviços em cenas de tela cheia e termina com o contato no Instagram. Barbershop landing page, movie-style scroll site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -20,6 +20,16 @@ header b{font:400 24px/1 Anton,Impact,sans-serif}header .btn{min-height:44px;pad
 .m{position:absolute;bottom:-4%;right:5%;height:84%;width:auto}
 .film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07141ae6,#07141a33 55%,#07141a00),linear-gradient(0deg,#07141a,#07141a00 26%)}
 .t{position:absolute;z-index:2;left:max(5vw,18px);bottom:12%;display:grid;gap:18px;justify-items:start;max-width:min(560px,48vw)}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
+.hero .bg{filter:none}.mo{position:absolute;left:58%;bottom:0;height:80%;width:auto;transform:translateX(-50%)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07141a 4%,#07141a00 34%),linear-gradient(90deg,#07141acc,#07141a00 46%);pointer-events:none}
+#gl{position:absolute;z-index:3;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.ht{position:absolute;z-index:4;left:max(5vw,18px);top:16%;pointer-events:none}.ht h1{max-width:4.6em;font-size:clamp(46px,6.4vw,84px)}
+.ref{position:absolute;z-index:2;margin:0;width:clamp(112px,15vw,210px);padding:7px 7px 0;background:var(--white);color:#1b1b1b;border-radius:4px;box-shadow:0 18px 40px #000a;transition:transform .55s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.ref img{display:block;width:100%;height:auto;border-radius:2px}.ref figcaption{font:600 16px/1.1 Barlow,sans-serif;padding:9px 2px 11px}
+.ref.a{left:33%;bottom:24%;transform:rotate(-7deg)}.ref.b{right:4%;top:20%;transform:rotate(6deg)}.ref.off{opacity:0;transform:scale(.6) rotate(20deg)}
+.low{position:absolute;z-index:4;left:0;right:0;bottom:24px;padding:0 max(5vw,18px);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.tools{display:flex;gap:8px}.tools button{min-height:48px;padding:0 18px;border-radius:6px;border:2px solid var(--white);background:#07141a99;color:var(--white);font:600 17px/1 Barlow,sans-serif;cursor:pointer}.tools button[aria-pressed=true]{background:var(--white);color:#07141a}
 .cut{height:460vh;position:relative}.st{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(circle at 50% 42%,#2f6d74,var(--sea) 38%,var(--night) 75%)}
 #sq{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(100vw,80svh);aspect-ratio:1}
 .cap{position:absolute;left:0;right:0;bottom:7%;text-align:center;padding:0 18px;display:grid;gap:6px;justify-items:center}
@@ -33,7 +43,9 @@ header b{font:400 24px/1 Anton,Impact,sans-serif}header .btn{min-height:44px;pad
 .film.end{position:relative}.end .m{right:50%;transform:translateX(50%);height:62%;bottom:-3%}
 .end::after{background:linear-gradient(#07141a 18%,#07141a55 50%,#07141a00)}.end .t{left:0;right:0;top:92px;bottom:auto;max-width:none;justify-items:center;text-align:center;padding:0 18px}
 footer{position:relative;padding:22px max(5vw,18px);background:#000;font-size:15px}
-@media(max-width:760px){.m,.sc:nth-child(even) .m{left:50%;right:auto;transform:translateX(-50%);height:62%;bottom:27%}
+@media(max-width:760px){.mo{left:50%;height:60%;bottom:16%}.ht{top:70px;left:18px;right:18px;max-width:none;text-align:center}.ht h1{max-width:none;font-size:clamp(34px,10vw,46px)}
+.hero::after{background:linear-gradient(0deg,#07141a 12%,#07141a00 46%),linear-gradient(#07141acc,#07141a00 26%)}.ref{width:31vw;max-width:150px}.ref.a{left:3%;bottom:auto;top:23%}.ref.b{right:3%;top:50%}.low{bottom:16px}.low .btn{width:100%;justify-content:center}.tools{width:100%}.tools button{flex:1;padding:0 4px}
+.m,.sc:nth-child(even) .m{left:50%;right:auto;transform:translateX(-50%);height:62%;bottom:27%}
 .film::after{background:linear-gradient(0deg,#07141a 24%,#07141a00 58%)}
 .t,.sc .t,.sc:nth-child(even) .t{left:18px;right:18px;top:auto;bottom:6%;transform:none;max-width:none;gap:12px}
 .sc,.sc:nth-child(even){background:linear-gradient(0deg,var(--a) 34%,#0000 60%),radial-gradient(circle at 50% 36%,var(--b),var(--a) 70%)}
@@ -42,13 +54,18 @@ footer{position:relative;padding:22px max(5vw,18px);background:#000;font-size:15
 </style></head><body>
 <header><b>Moura Studio</b><a class="btn" href="#agendar">Agendar</a></header>
 <main>
-<section class="film"><div class="bg" id="bg"></div><img class="m" id="mo" src="img/comece.webp" alt="Barbeiro animado da Moura Studio com máquina e pente" width="810" height="1020"><div class="t"><h1>Cada corte é uma cena</h1><p>Role a tela e veja o degradê acontecer.</p><a class="btn" href="#agendar">Agendar horário</a></div></section>
+<section class="hero" id="hero"><div class="bg" id="bg"></div><img class="mo" id="mo" src="img/comece.webp" alt="Barbeiro animado da Moura Studio" width="810" height="1020">
+<figure class="ref a" id="ra"><img alt="" width="480" height="570"><figcaption></figcaption></figure><figure class="ref b" id="rb"><img alt="" width="480" height="570"><figcaption></figcaption></figure>
+<canvas id="gl" aria-label="Ferramenta em 3D. Toque para trocar, arraste para girar."></canvas>
+<div class="ht"><h1>Cada corte é uma cena</h1></div>
+<div class="low"><div class="tools" id="tools" role="group" aria-label="Trocar ferramenta"></div><a class="btn" href="#agendar">Agendar horário</a></div></section>
 <section class="cut" id="cut"><div class="st"><canvas id="sq" width="600" height="600" aria-label="Cabelo sendo cortado conforme a tela rola"></canvas><div class="cap"><h2 id="ch">Chegou assim</h2><p id="cp">Cabelo cheio, sem forma.</p></div><div class="bar" id="bar"></div></div></section>
 <section id="cenas"></section>
 <section class="ig"><div><h2>Os cortes de verdade estão no @gersonbarber7_</h2><p>Veja os trabalhos da barbearia e chame por lá.</p><a class="btn" href="https://www.instagram.com/gersonbarber7_/">Abrir o Instagram</a></div></section>
 <section class="film end" id="agendar"><div class="bg"></div><img class="m" src="img/taper.webp" alt="Barbeiro animado da Moura Studio" width="810" height="1020"><div class="t"><h2>Agora é a sua vez</h2><p>Chame no Instagram e marque seu horário.</p><a class="btn" href="https://www.instagram.com/gersonbarber7_/">Marcar pelo @gersonbarber7_</a></div></section>
 </main>
 <footer>Moura Studio. Personagem e cenas em animação 3D.</footer>
+<script src="vendor/three.min.js"></script>
 <script>{
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('cenas').innerHTML=[['marca','Degradê sem marca','Baixo, médio ou alto. A transição some na pele.','#4d0d18','#c33a4c'],['nevoucasa','Nevou','Branco de verdade, com matização para tirar o amarelo.','#22134f','#7a58cf'],['reflexo','Reflexo','Mechas puxadas na touca, fio por fio.','#0b3a37','#22958a'],['botox','Botox e selagem','Menos volume e fio alinhado.','#4d230a','#c9762e']].map(x=>`<article class="sc" style="--a:${x[3]};--b:${x[4]}"><img class="m" src="img/${x[0]}.webp" alt="Barbeiro animado, cena ${x[1]}" width="810" height="1020"><div class="t"><h2>${x[1]}</h2><p>${x[2]}</p></div></article>`).join('');
@@ -62,4 +79,50 @@ function film(){const r=$('cut').getBoundingClientRect(),p=Math.min(1,Math.max(0
  const s=steps.filter(s=>s[0]<=p+.001).pop();if($('ch').textContent!=s[1]){$('ch').textContent=s[1];$('cp').textContent=s[2]}}
 addEventListener('scroll',film,{passive:true});addEventListener('resize',film);
 const j=document.createElement('script');j.src='seq.js';j.onload=()=>SEQ.forEach((u,i)=>{const m=new Image();m.onload=()=>{last=-1;film()};m.src=u;fr[i]=m});document.body.append(j);
+
+/* ferramentas em 3D */
+try{
+const T=THREE,R=new T.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true});R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+const S=new T.Scene(),C=new T.PerspectiveCamera(32,1,.1,60);C.position.set(0,0,13);
+/* estudio de luz para os reflexos */
+const E=new T.Scene();E.background=new T.Color('#39424e');const pan=(c,k,x,y,z,w,h)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);E.add(m)};
+pan('#fff',9,-6,3,5,2.5,9);pan('#fff',6,7,2,3,2,8);pan('#ffd9c8',5,0,8,0,8,3);pan('#6fa0ff',4,4,-3,-7,6,4);
+const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(E,.03).texture;
+const key=new T.DirectionalLight('#fff',1.6);key.position.set(-4,6,8);S.add(key);
+const mt=(c,m,r)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r}),chrome=mt('#f2f5f9',1,.16),gold=mt('#e0a63a',1,.22),black=mt('#15171b',.35,.32),blue=mt('#1f63d8',.1,.3),redm=mt('#d8232f',.1,.35);
+const add=(g,geo,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);g.add(o);return o};
+const rbox=(w,h,d,r)=>{const s=new T.Shape(),x=w/2-r,y=h/2-r;s.absarc(x,y,r,0,Math.PI/2);s.absarc(-x,y,r,Math.PI/2,Math.PI);s.absarc(-x,-y,r,Math.PI,Math.PI*1.5);s.absarc(x,-y,r,Math.PI*1.5,Math.PI*2);const b=Math.min(.08,d*.2),g=new T.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:5,curveSegments:14});g.translate(0,0,-(d-2*b)/2);return g};
+/* poste de barbeiro */
+const pole=new T.Group(),cv=document.createElement('canvas');cv.width=cv.height=512;const c=cv.getContext('2d');c.fillStyle='#fff8f0';c.fillRect(0,0,512,512);
+[['#cf1f2b',0],['#1d4fb0',256]].forEach(([k,o])=>{c.fillStyle=k;for(let q=-1;q<2;q++){c.beginPath();const y=o+q*512;c.moveTo(0,y);c.lineTo(512,y+512);c.lineTo(512,y+512+120);c.lineTo(0,y+120);c.fill();c.beginPath();c.moveTo(0,y-512);c.lineTo(512,y);c.lineTo(512,y+120);c.lineTo(0,y-392);c.fill()}});
+const tx=new T.CanvasTexture(cv);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(1,1.3);tx.encoding=T.sRGBEncoding;tx.anisotropy=8;
+add(pole,new T.CylinderGeometry(.72,.72,3.5,64,1,true),new T.MeshStandardMaterial({map:tx,roughness:.35,emissive:'#fff',emissiveMap:tx,emissiveIntensity:.25}));
+add(pole,new T.CylinderGeometry(.86,.86,3.5,64,1,true),new T.MeshPhysicalMaterial({color:'#fff',transparent:true,opacity:.16,roughness:.02,metalness:0,envMapIntensity:3,side:2,depthWrite:false}));
+const cap=[[0,1.02],[.24,1],[.34,.9],[.3,.78],[.55,.66],[.86,.44],[1,.2],[1.02,0],[.9,-.08],[0,-.08]].map(p=>new T.Vector2(p[0],p[1]));
+add(pole,new T.LatheGeometry(cap.slice().reverse(),64),chrome,0,1.78);add(pole,new T.LatheGeometry(cap.slice().reverse(),64),chrome,0,-1.78,0,Math.PI);
+[-1,1].forEach(q=>add(pole,new T.TorusGeometry(.93,.07,16,64),gold,0,q*1.62,0,Math.PI/2));
+/* maquina */
+const maq=new T.Group();add(maq,rbox(1.35,3.3,1.0,.42),black);add(maq,rbox(1.42,.62,1.08,.14),gold,0,1.62);add(maq,rbox(1.3,.34,.5,.06),chrome,0,2.05,.12);for(let i=0;i<19;i++)add(maq,new T.BoxGeometry(.035,.34,.12),chrome,-.59+i*.0655,2.34,.2);
+add(maq,rbox(.24,.95,.14,.1),gold,0,.35,.54);add(maq,rbox(.3,.95,.3,.1),redm,.78,1.02,.05,0,0,-.18);[0,1,2,3].forEach(i=>add(maq,rbox(.8,.06,.06,.025),mt('#3b3f47',.5,.4),0,-.72-i*.2,.51));add(maq,new T.CylinderGeometry(.16,.2,.4,24),black,0,-1.8);
+/* tesoura */
+const tes=new T.Group(),half=s=>{const g=new T.Group(),sh=new T.Shape();sh.moveTo(-.15,-.35);sh.lineTo(.13,-.35);sh.quadraticCurveTo(.2,1.2,.02,2.6);sh.quadraticCurveTo(-.12,1.4,-.15,-.35);const b=new T.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:true,bevelSize:.025,bevelThickness:.03,bevelSegments:3});add(g,b,chrome,0,0,s*.06-.025);
+ const cu=new T.CatmullRomCurve3([[0,-.2],[-.04,-.8],[-.16,-1.3]].map(p=>new T.Vector3(p[0],p[1],s*.05)));add(g,new T.TubeGeometry(cu,24,.1,14),chrome);add(g,new T.TorusGeometry(.42,.1,18,48),gold,-.34,-1.72,s*.05);g.scale.x=s;g.rotation.z=s*-.24;tes.add(g);return g},h1=half(1),h2=half(-1);add(tes,new T.CylinderGeometry(.13,.13,.26,28),gold,0,0,0,Math.PI/2);
+/* pente ao fundo */
+const pen=new T.Group();add(pen,rbox(3,.42,.16,.12),blue);for(let i=0;i<24;i++)add(pen,rbox(.06,.95,.1,.025),blue,-1.38+i*.12,-.6);
+black.envMapIntensity=.3;black.color.set('#0c0d10');const nav=new T.Group();add(nav,rbox(.34,2.5,.24,.15),mt('#5a2a18',.1,.35),0,-1.15);add(nav,new T.CylinderGeometry(.15,.15,.34,28),gold,0,.12,0,Math.PI/2);const bl=add(nav,rbox(.62,2.5,.05,.05),chrome,.12,1.45);bl.rotation.z=-.06;add(nav,rbox(.12,2.42,.1,.04),mt('#aab2bb',1,.25),-.19,1.42,0,0,0,-.06);
+const items=[['Máquina',maq,['midfade','Mid fade'],['highfade','High fade'],.92,0],['Tesoura',tes,['crop','Crop'],['franja','Franja com textura'],.95,.2],['Pente',pen,['americano','Americano'],['reflexo','Reflexo'],1.05,.45],['Navalha',nav,['marca','Sem marca'],['botox','Fio alinhado'],.82,-.35]],root=new T.Group();S.add(root);items.forEach(i=>{root.add(i[1]);i[1].scale.setScalar(.001)});
+let cur=0,ry=.5,rx=.08,vy=0,drag=null,moved=0,w=1,h=1;
+$('tools').innerHTML=items.map((x,i)=>`<button data-i="${i}" aria-pressed="${!i}">${x[0]}</button>`).join('');
+const put=()=>[['ra',2],['rb',3]].forEach(([id,q])=>{const f=$(id),v=items[cur][q];f.children[0].src='img/ref-'+v[0]+'.webp';f.children[0].alt='Corte '+v[1];f.children[1].textContent=v[1];f.classList.remove('off')});
+const go=i=>{cur=i%items.length;vy=calm?0:.28;[...$('tools').children].forEach((k,q)=>k.setAttribute('aria-pressed',q===cur));$('ra').classList.add('off');$('rb').classList.add('off');setTimeout(put,260)};put();
+$('tools').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+const gl=$('gl');gl.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;gl.setPointerCapture(e.pointerId)};gl.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);vy=dx*.009;ry+=vy;rx=Math.max(-.6,Math.min(.6,rx+dy*.004));drag=[e.clientX,e.clientY]};gl.onpointerup=()=>{if(drag&&moved<8)go(cur+1);drag=null};gl.onpointercancel=()=>drag=null;
+const size=()=>{w=gl.clientWidth;h=gl.clientHeight;if(!w)return;R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};new ResizeObserver(size).observe(gl);size();
+const V=new T.Vector3();
+const tick=t=>{requestAnimationFrame(tick);if(scrollY>innerHeight)return;t/=1000;const wide=w>760,vh=2*13*Math.tan(16*Math.PI/180),vw=vh*w/h;
+ if(!drag){if(!calm)ry+=.006;ry+=vy;vy*=.92}const o=.5+.5*Math.sin(t*(calm?0:2.2));h1.rotation.z=-.10-.22*o;h2.rotation.z=.10+.22*o;
+ const x=wide?vw*.25:-vw*.17,y=(wide?-vh*.17:-vh*.17)+(calm?0:.08*Math.sin(t*1.1)),k=(wide?.78:Math.min(.62,vw/5.6));
+ items.forEach((q,i)=>{const g=q[1],on=i===cur,s=on?k*q[4]:.001;g.scale.lerp(V.set(s,s,s),.14);g.visible=g.scale.x>.01;g.position.set(x,y,0);g.rotation.set(rx,ry,q[5]-.22)});
+ R.render(S,C)};requestAnimationFrame(tick);
+}catch(e){$('gl').hidden=true;$('tools').hidden=true;$('ra').hidden=$('rb').hidden=true}
 }</script></body></html>
