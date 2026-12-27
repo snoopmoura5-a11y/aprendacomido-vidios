@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Demonstração Moura Studio</title>
+<meta name="claude:search" content="Demonstração de site de barbearia com dois estilos para comparar: um site 3D, com poste de barbeiro, máquina e tesoura que giram com o dedo, e um site cinematográfico, em que o corte acontece conforme a pessoa rola a tela. Barbershop website demo, landing page mock-up.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--red:#c4202c;--deep:#7d0f1a;--blue:#1d4fa3;--white:#fff6ee;--night:#07141a;--sea:#123740}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--night);color:var(--white);font:17px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,8vw,84px)}h2{font-size:clamp(32px,5vw,52px)}p{margin:0;max-width:56ch}
+a,button{font:600 17px/1 Barlow,"Segoe UI",sans-serif;color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.pick{position:fixed;z-index:9;top:0;left:0;right:0;display:flex;gap:6px;justify-content:center;padding:8px;background:#000b}
+.pick button{flex:1;max-width:260px;height:44px;border:0;border-radius:6px;background:#fff2;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--white);color:#111}
+.btn{display:inline-flex;align-items:center;height:52px;padding:0 26px;border-radius:6px;background:var(--white);color:#7d0f1a;text-decoration:none}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+[hidden]{display:none!important}
+/* 3D */
+#v3d{background:var(--red)}
+.hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:radial-gradient(circle at 60% 45%,#e23a42,var(--red) 45%,var(--deep))}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.hero .txt{position:absolute;left:max(5vw,18px);top:80px;pointer-events:none;max-width:8em}
+.hero .low{position:absolute;left:0;right:0;bottom:22px;padding:0 max(5vw,18px);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.tools{display:flex;gap:8px}.tools button{height:48px;padding:0 16px;border-radius:6px;border:2px solid var(--white);background:#0002;cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--white);color:var(--deep)}
+.serv{background:var(--white);color:#2a0d10}
+.serv ul{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:0 40px}
+.serv li{border-top:3px solid var(--blue);padding:18px 0 26px}.serv b{display:block;font:400 28px/1.1 Anton,Impact,sans-serif;margin-bottom:6px;color:var(--deep)}
+.who{background:var(--blue);padding-bottom:0}.who .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;align-items:end}
+.who img,.film .m{-webkit-mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask-image:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}
+.who img{width:100%;height:auto;max-width:460px;display:block;margin:auto}.who .t{padding-bottom:clamp(24px,7vw,96px);display:grid;gap:18px;justify-items:start}
+/* cinema */
+#vcine{background:var(--night)}
+.film{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.film .bg{position:absolute;inset:-6%;background:url(img/fundo.webp) center 60%/cover}
+.film .m{position:absolute;bottom:-3%;right:4%;height:78%;max-width:none}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07141ae6,#07141a33 55%,#07141a00),linear-gradient(0deg,#07141a,#07141a00 30%)}
+.film .txt{position:absolute;z-index:2;left:max(5vw,18px);bottom:12%;display:grid;gap:18px;justify-items:start;max-width:560px}
+.cut{height:420vh;position:relative}.cut .st{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(circle at 50% 42%,#2f6d74,var(--sea) 38%,var(--night) 75%)}
+#sq{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(100vw,78svh);aspect-ratio:1}
+.cap{position:absolute;left:0;right:0;bottom:9%;text-align:center;padding:0 18px;display:grid;gap:8px;justify-items:center}
+.bar{position:absolute;left:0;bottom:0;height:6px;background:var(--red);width:100%;transform-origin:0 0;transform:scaleX(0)}
+.end{text-align:center;background:var(--deep)}.end .in{display:grid;gap:20px;justify-items:center}
+footer{padding:22px max(5vw,18px);background:#000;font-size:15px}
+@media(max-width:700px){.film .m{right:-22%;height:66%;bottom:20%}.film::after{background:linear-gradient(0deg,#07141a 22%,#07141a00 60%)}.film .txt{bottom:7%;right:18px}.film .txt h1{max-width:7em}.tools button{padding:0 13px}.hero .btn{width:100%;justify-content:center}.who .t{padding-bottom:0}}
+</style></head><body>
+<nav class="pick" aria-label="Escolha a demonstração"><button id="b3d" aria-pressed="true">Site 3D</button><button id="bcine" aria-pressed="false">Site cinematográfico</button></nav>
+
+<main id="v3d">
+ <section class="hero"><canvas id="gl" aria-label="Objetos de barbearia em 3D. Arraste para girar."></canvas>
+  <div class="txt"><h1>Moura Studio</h1><p style="margin-top:12px">Arraste para girar.</p></div>
+  <div class="low"><div class="tools" id="tools"></div><a class="btn" href="#agendar-3d">Agendar horário</a></div></section>
+ <section class="band serv"><div class="in"><h2>O que fazemos</h2><ul id="serv"></ul></div></section>
+ <section class="band who" id="agendar-3d"><div class="in"><div class="t"><h2>Seu próximo corte começa aqui</h2><p>No site pronto, este botão pode abrir seu WhatsApp ou uma agenda com os horários livres.</p><a class="btn" href="https://www.instagram.com/gersonbarber7_/">Chamar no @gersonbarber7_</a></div><img src="img/moura.webp" alt="Personagem 3D da Moura Studio" width="900" height="1039"></div></section>
+</main>
+
+<main id="vcine" hidden>
+ <section class="film"><div class="bg" id="bg"></div><img class="m" id="mo" src="img/moura.webp" alt="Personagem 3D da Moura Studio na barbearia"><div class="txt"><h1>Cada corte é uma cena</h1><p>Role a tela e veja o degradê acontecer.</p><a class="btn" href="#agendar-cine">Agendar horário</a></div></section>
+ <section class="cut" id="cut"><div class="st"><canvas id="sq" width="600" height="600" aria-label="Cabelo sendo cortado conforme a tela rola"></canvas><div class="cap"><h2 id="ch">Chegou assim</h2><p id="cp">Cabelo cheio, sem forma.</p></div><div class="bar" id="bar"></div></div></section>
+ <section class="band end" id="agendar-cine"><div class="in"><h2>Agora é a sua vez</h2><p>No site pronto, este botão pode abrir seu WhatsApp ou uma agenda com os horários livres.</p><a class="btn" href="https://www.instagram.com/gersonbarber7_/">Chamar no @gersonbarber7_</a></div></section>
+</main>
+<footer>Demonstração. Os serviços e textos são exemplos e podem mudar.</footer>
+
+<script src="vendor/three.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('serv').innerHTML=[['Degradê','Baixo, médio ou alto, sem marca.'],['Corte na tesoura','Clássico ou em camadas.'],['Barba','Desenho, navalha e acabamento.'],['Nevou','Platinado com matização.'],['Reflexo','Mechas na touca.'],['Botox e selagem','Menos volume e fio alinhado.']].map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('');
+let view='3d';
+const show=v=>{view=v;$('v3d').hidden=v!='3d';$('vcine').hidden=v!='cine';$('b3d').setAttribute('aria-pressed',v=='3d');$('bcine').setAttribute('aria-pressed',v=='cine');scrollTo(0,0);if(v=='cine'){load();film()}else size&&size()};
+let size=null;
+$('b3d').onclick=()=>show('3d');$('bcine').onclick=()=>show('cine');
+
+/* ---------- cinema ---------- */
+const N=72,fr=[];let loaded=false,last=-1;const cx=$('sq').getContext('2d');
+const load=()=>{if(loaded)return;loaded=true;const j=document.createElement('script');j.src='seq.js';j.onload=()=>SEQ.forEach((u,i)=>{const m=new Image();m.onload=()=>{last=-1;film()};m.src=u;fr[i]=m});document.body.append(j)};
+const steps=[[0,'Chegou assim','Cabelo cheio, sem forma.'],[.2,'Pente 3','Tira o volume da lateral.'],[.38,'Sem pente','Marca a primeira linha.'],[.56,'Subindo','Pente 1, depois pente 2.'],[.76,'Sem marca','A ponta da máquina apaga tudo.'],[.93,'Mid fade pronto','Saiu assim.']];
+function film(){if(view!='cine')return;const r=$('cut').getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),y=scrollY;
+ if(!calm&&y<innerHeight){$('bg').style.transform=`translateY(${y*.35}px) scale(${1+y*.0002})`;$('mo').style.transform=`translateY(${y*.12}px)`}
+ $('bar').style.transform=`scaleX(${p})`;
+ let n=Math.round(p*(N-1));while(n>0&&!(fr[n]&&fr[n].complete&&fr[n].naturalWidth))n--;
+ if(n!==last&&fr[n]&&fr[n].complete&&fr[n].naturalWidth){last=n;cx.clearRect(0,0,600,600);cx.drawImage(fr[n],0,0);}
+ const s=steps.filter(s=>s[0]<=p+.001).pop();if($('ch').textContent!=s[1]){$('ch').textContent=s[1];$('cp').textContent=s[2]}}
+addEventListener('scroll',film,{passive:true});addEventListener('resize',film);
+
+/* ---------- 3D ---------- */
+try{
+const T=THREE,R=new T.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true});R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+const S=new T.Scene(),C=new T.PerspectiveCamera(32,1,.1,60);C.position.set(0,0,13);
+/* estudio de luz para os reflexos */
+const E=new T.Scene();E.background=new T.Color('#39424e');const pan=(c,k,x,y,z,w,h)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);E.add(m)};
+pan('#fff',9,-6,3,5,2.5,9);pan('#fff',6,7,2,3,2,8);pan('#ffd9c8',5,0,8,0,8,3);pan('#6fa0ff',4,4,-3,-7,6,4);
+const pm=new T.PMREMGenerator(R);S.environment=pm.fromScene(E,.03).texture;
+const key=new T.DirectionalLight('#fff',1.6);key.position.set(-4,6,8);S.add(key);
+const mt=(c,m,r)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r}),chrome=mt('#f2f5f9',1,.16),gold=mt('#e0a63a',1,.22),black=mt('#15171b',.35,.32),blue=mt('#1f63d8',.1,.3),redm=mt('#d8232f',.1,.35);
+const add=(g,geo,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);g.add(o);return o};
+const rbox=(w,h,d,r)=>{const s=new T.Shape(),x=w/2-r,y=h/2-r;s.absarc(x,y,r,0,Math.PI/2);s.absarc(-x,y,r,Math.PI/2,Math.PI);s.absarc(-x,-y,r,Math.PI,Math.PI*1.5);s.absarc(x,-y,r,Math.PI*1.5,Math.PI*2);const b=Math.min(.08,d*.2),g=new T.ExtrudeGeometry(s,{depth:d-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:5,curveSegments:14});g.translate(0,0,-(d-2*b)/2);return g};
+/* poste de barbeiro */
+const pole=new T.Group(),cv=document.createElement('canvas');cv.width=cv.height=512;const c=cv.getContext('2d');c.fillStyle='#fff8f0';c.fillRect(0,0,512,512);
+[['#cf1f2b',0],['#1d4fb0',256]].forEach(([k,o])=>{c.fillStyle=k;for(let q=-1;q<2;q++){c.beginPath();const y=o+q*512;c.moveTo(0,y);c.lineTo(512,y+512);c.lineTo(512,y+512+120);c.lineTo(0,y+120);c.fill();c.beginPath();c.moveTo(0,y-512);c.lineTo(512,y);c.lineTo(512,y+120);c.lineTo(0,y-392);c.fill()}});
+const tx=new T.CanvasTexture(cv);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(1,1.3);tx.encoding=T.sRGBEncoding;tx.anisotropy=8;
+add(pole,new T.CylinderGeometry(.72,.72,3.5,64,1,true),new T.MeshStandardMaterial({map:tx,roughness:.35,emissive:'#fff',emissiveMap:tx,emissiveIntensity:.25}));
+add(pole,new T.CylinderGeometry(.86,.86,3.5,64,1,true),new T.MeshPhysicalMaterial({color:'#fff',transparent:true,opacity:.16,roughness:.02,metalness:0,envMapIntensity:3,side:2,depthWrite:false}));
+const cap=[[0,1.02],[.24,1],[.34,.9],[.3,.78],[.55,.66],[.86,.44],[1,.2],[1.02,0],[.9,-.08],[0,-.08]].map(p=>new T.Vector2(p[0],p[1]));
+add(pole,new T.LatheGeometry(cap.slice().reverse(),64),chrome,0,1.78);add(pole,new T.LatheGeometry(cap.slice().reverse(),64),chrome,0,-1.78,0,Math.PI);
+[-1,1].forEach(q=>add(pole,new T.TorusGeometry(.93,.07,16,64),gold,0,q*1.62,0,Math.PI/2));
+/* maquina */
+const maq=new T.Group();add(maq,rbox(1.35,3.3,1.0,.42),black);add(maq,rbox(1.42,.62,1.08,.14),gold,0,1.62);add(maq,rbox(1.3,.34,.5,.06),chrome,0,2.05,.12);for(let i=0;i<19;i++)add(maq,new T.BoxGeometry(.035,.34,.12),chrome,-.59+i*.0655,2.34,.2);
+add(maq,rbox(.24,.95,.14,.1),gold,0,.35,.54);add(maq,rbox(.3,.95,.3,.1),redm,.78,1.02,.05,0,0,-.18);[0,1,2,3].forEach(i=>add(maq,rbox(.8,.06,.06,.025),mt('#3b3f47',.5,.4),0,-.72-i*.2,.51));add(maq,new T.CylinderGeometry(.16,.2,.4,24),black,0,-1.8);
+/* tesoura */
+const tes=new T.Group(),half=s=>{const g=new T.Group(),sh=new T.Shape();sh.moveTo(-.15,-.35);sh.lineTo(.13,-.35);sh.quadraticCurveTo(.2,1.2,.02,2.6);sh.quadraticCurveTo(-.12,1.4,-.15,-.35);const b=new T.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:true,bevelSize:.025,bevelThickness:.03,bevelSegments:3});add(g,b,chrome,0,0,s*.06-.025);
+ const cu=new T.CatmullRomCurve3([[0,-.2],[-.04,-.8],[-.16,-1.3]].map(p=>new T.Vector3(p[0],p[1],s*.05)));add(g,new T.TubeGeometry(cu,24,.1,14),chrome);add(g,new T.TorusGeometry(.42,.1,18,48),gold,-.34,-1.72,s*.05);g.scale.x=s;g.rotation.z=s*-.24;tes.add(g);return g},h1=half(1),h2=half(-1);add(tes,new T.CylinderGeometry(.13,.13,.26,28),gold,0,0,0,Math.PI/2);
+/* pente ao fundo */
+const pen=new T.Group();add(pen,rbox(3,.42,.16,.12),blue);for(let i=0;i<24;i++)add(pen,rbox(.06,.95,.1,.025),blue,-1.38+i*.12,-.6);
+const items=[['Poste',pole],['Máquina',maq],['Tesoura',tes],['Pente',pen]],root=new T.Group();S.add(root);items.forEach(i=>root.add(i[1]));
+let cur=0,ry=.4,rx=.08,vy=0,drag=null,w=1,h=1;
+$('tools').innerHTML=items.map((x,i)=>`<button data-i="${i}" aria-pressed="${!i}">${x[0]}</button>`).join('');
+$('tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;ry=.4;vy=.05;[...$('tools').children].forEach(k=>k.setAttribute('aria-pressed',k===b))};
+const gl=$('gl');gl.onpointerdown=e=>{drag=[e.clientX,e.clientY];gl.setPointerCapture(e.pointerId)};gl.onpointermove=e=>{if(!drag)return;vy=(e.clientX-drag[0])*.009;ry+=vy;rx=Math.max(-.6,Math.min(.6,rx+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY]};gl.onpointerup=gl.onpointercancel=()=>drag=null;
+size=()=>{w=gl.clientWidth;h=gl.clientHeight;if(!w)return;R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};new ResizeObserver(size).observe(gl);size();
+const V=new T.Vector3();let first=true;
+const tick=t=>{requestAnimationFrame(tick);if(view!='3d'||scrollY>innerHeight)return;t/=1000;const wide=w>h*1.05,vh=2*13*Math.tan(16*Math.PI/180),vw=vh*w/h;
+ if(!drag){if(!calm)ry+=.0045;ry+=vy;vy*=.94}
+ if(!calm)tx.offset.y=-t*.12;const o=.5+.5*Math.sin(t*(calm?0:2.2));h1.rotation.z=-.10-.22*o;h2.rotation.z=.10+.22*o;
+ let k=0;items.forEach(([,g],i)=>{const on=i===cur,f=first?1:.09,b=on?0:++k;
+  const pos=wide?[[vw*.13,-.1,0],[-vw*.33,-vh*.12,-2],[vw*.40,vh*.20,-2.5],[vw*.42,-vh*.24,-2]]:[[vw*.06,-.12,0],[-vw*.36,-vh*.20,-3],[vw*.42,vh*.24,-3],[vw*.40,-vh*.27,-3]],sc=on?(wide?1.12:Math.min(.92,vw/4.3)):(wide?.5:.42);
+  V.set(...pos[b]);if(!calm)V.y+=.10*Math.sin(t*.9+i*2);g.position.lerp(V,f);g.scale.lerp(V.set(sc,sc,sc),f);
+  const tr=on?ry:t*(calm?0:.25)+i;g.rotation.y=on?tr:g.rotation.y+(tr-g.rotation.y)*.05;g.rotation.x=on?rx:.2;g.rotation.z+=((on?(i?-.22:-.10):.5-i*.35)-g.rotation.z)*f});
+ first=false;R.render(S,C)};requestAnimationFrame(tick);
+}catch(e){$('gl').replaceWith(Object.assign(new Image(),{src:'img/moura.webp',alt:'Personagem 3D da Moura Studio',style:'position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:70%'}));$('tools').hidden=true}
+if(location.hash=='#cinema')show('cine');
+}</script></body></html>
