@@ -63,8 +63,8 @@ NM=dict(zero='CORTAR DO ZERO',social='CORTE SOCIAL',degrade='DEGRADÊ',lowfade='
 if K=='zero': LB=['CORTAR DO ZERO','O QUE VOCÊ PRECISA','PENTE 1  =  3 mm','PENTE 2  =  6 mm','PENTE 3  =  10 mm','PENTE 4  =  13 mm','MENOR = MAIS CURTO','A ALAVANCA','COMECE PELO PENTE MAIOR','FICOU COM DÚVIDA?','@gersonbarber7_']
 else:
     LB=[NM]+['']*(len(_p)-2)
-    for n_,s_ in enumerate(passos.S[K]): LB[s_[0]]=f'{n_+1}   '+s_[3]
-    LB[-2]=NM+('' if conf.A and getattr(conf.A,'PRONTO',None)=='' else ' '+conf.A.PRONTO+'!' if conf.A and hasattr(conf.A,'PRONTO') else ' PRONTAS!' if K=='tcamadas' else ' PRONTA!' if K in('barba','selagem') else ' PRONTO!'); LB[-1]='@gersonbarber7_'
+    for n_,s_ in enumerate(passos.S[K]): _z=getattr(conf.A,'SEMNUM',0); LB[s_[0]]=(f'{n_+1-_z}   ' if n_>=_z else '')+s_[3]
+    LB[-2]=conf.A.FINAL if conf.A and hasattr(conf.A,'FINAL') else NM+('' if conf.A and getattr(conf.A,'PRONTO',None)=='' else ' '+conf.A.PRONTO+'!' if conf.A and hasattr(conf.A,'PRONTO') else ' PRONTAS!' if K=='tcamadas' else ' PRONTA!' if K in('barba','selagem') else ' PRONTO!'); LB[-1]='@gersonbarber7_'
     for q in range(len(LB)): LB[q]=LB[q] or 'NÃO CHEGA NA PELE' if K=='disfarcado' else LB[q] or getattr(conf.A,'EXTRA','DEGRADÊ BAIXO')
 TT=[(0 if q==0 else _p[q]+.02,_p[q+1]-.1,170 if q==0 else 735 if q==len(LB)-1 else 128,big(l,'#FFFFFF',(193,53,132,250) if q==len(LB)-1 else VD if q==len(LB)-2 else NG,72 if q in(0,len(LB)-1) else 54)) for q,l in enumerate(LB)]
 HI.clear()
