@@ -293,6 +293,11 @@ def zero(t,si,a,b):
     elif si==8:
         pr_('xis',W('dá',8),(1.15,-.9,4.4),1.0); mv=13-10*smooth(t,W('tirar',8)-.6,W('tirar',8)); Lm=np.full(VV.shape,mv); sethair(Lm*(1+.04*NOI),IN1); vis(MAN,True); vis(PRENDE,False); MAN.rotation_euler=(0,0,math.radians(-50+14*math.sin(t*1.1))); MAN.location=(0,0,3.2); MAN.scale=(1.32*pop(t,CUT[8],.4)+.001,)*3; vis(P_['xis'],t>W('mas',8))
     else: pr_('marca',a+.05,(0,-.4,3.4),1.7,(0,0,w))
+if conf.A and getattr(conf.A,'SITE',0):  # video do site: so o apresentador, sem a cabeca de treino
+    _st=state
+    def state(t):
+        _st(t); vis(MAN,False); vis(MAQ,False); vis(TES,False)
+        for e in P_.values(): vis(e,False)
 if not PAPEL: lisa_tudo()
 if os.environ.get('RES'): R.resolution_x,R.resolution_y=map(int,os.environ['RES'].split('x'))
 if os.environ.get('AM'): C.samples=int(os.environ['AM'])

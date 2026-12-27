@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Moura Studio barbearia</title>
-<meta name="claude:search" content="Site cinematográfico de barbearia em português. Abre como cena de filme com um personagem animado ao fundo e ferramentas de barbeiro em 3D na frente; cada ferramenta (máquina, acabamento, secador, tesoura, navalha e pente) se abre em camadas e mostra as peças de dentro; mostra um degradê sendo feito conforme a pessoa rola a tela, apresenta os serviços em cenas de tela cheia e termina com o contato no Instagram. Barbershop landing page, movie-style scroll site.">
+<title>Moura Studio, aulas de corte</title>
+<meta name="claude:search" content="Site em português para aprender a cortar cabelo, com cara de filme. Traz aulas curtas em vídeo separadas por assunto: começar do zero, degradê, cortes na máquina, corte na tesoura, barba, química (botox, selagem, reflexo) e dicas, cada uma com explicação e passo a passo. A abertura mostra um personagem animado e ferramentas em 3D que se abrem em peças. Barber school, haircut video lessons.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -15,7 +15,7 @@ a{color:inherit}:focus-visible{outline:3px solid #fff;outline-offset:3px}
 button.btn{border:0;font:600 18px/1 Barlow,sans-serif;cursor:pointer}.btn:hover{background:#dc2c39}
 header{position:fixed;z-index:9;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:10px max(5vw,18px);background:linear-gradient(#07141ae6,#07141a00)}
 header b{font:400 24px/1 Anton,Impact,sans-serif}header .btn{min-height:44px;padding:0 18px;font-size:16px}
-.film,.sc{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.film{position:relative;height:100svh;min-height:600px;overflow:hidden}
 .bg{position:absolute;inset:-6%;background:url(img/fundo.webp) center 60%/cover}
 .m{position:absolute;bottom:-4%;right:5%;height:84%;width:auto}
 .film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07141ae6,#07141a33 55%,#07141a00),linear-gradient(0deg,#07141a,#07141a00 26%)}
@@ -24,7 +24,7 @@ header b{font:400 24px/1 Anton,Impact,sans-serif}header .btn{min-height:44px;pad
 .hero .bg{filter:none}.mo{position:absolute;left:58%;bottom:0;height:80%;width:auto;transform:translateX(-50%)}
 .hs::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#07141a 4%,#07141a00 34%),linear-gradient(90deg,#07141acc,#07141a00 46%);pointer-events:none}
 #gl{position:absolute;z-index:3;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
-.ht{position:absolute;z-index:4;left:max(5vw,18px);top:16%;pointer-events:none}.ht h1{max-width:4.6em;font-size:clamp(46px,6.4vw,84px)}
+.ht{position:absolute;z-index:4;left:max(5vw,18px);top:16%;pointer-events:none}.ht h1{max-width:5.2em;font-size:clamp(46px,6.4vw,84px)}
 .hero .mo,.ht,.hx{transition:opacity .4s}.hx{position:absolute;z-index:4;left:max(5vw,18px);top:84px;width:min(330px,28vw);display:grid;gap:10px;opacity:0;visibility:hidden}.hx h2{font-size:clamp(32px,4.4vw,56px)}
 .open .hx{opacity:1;visibility:visible}.open .ht{opacity:0}.open .mo{opacity:.13}
 #ln{position:absolute;z-index:3;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .3s}#ln line{stroke:#fff6ee;stroke-width:1.5;opacity:.7}
@@ -36,10 +36,6 @@ header b{font:400 24px/1 Anton,Impact,sans-serif}header .btn{min-height:44px;pad
 #sq{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(100vw,80svh);aspect-ratio:1}
 .cap{position:absolute;left:0;right:0;bottom:7%;text-align:center;padding:0 18px;display:grid;gap:6px;justify-items:center}
 .bar{position:absolute;left:0;bottom:0;height:6px;background:var(--red);width:100%;transform-origin:0 0;transform:scaleX(0)}
-.sc{position:sticky;top:0;background:radial-gradient(circle at 72% 45%,var(--b),var(--a) 62%)}
-.sc:nth-child(even){background:radial-gradient(circle at 28% 45%,var(--b),var(--a) 62%)}
-.sc:nth-child(even) .m{right:auto;left:5%}.sc:nth-child(even) .t{left:auto;right:max(5vw,18px)}
-.sc .t{bottom:auto;top:50%;transform:translateY(-50%)}
 .ig{position:relative;background:var(--red);padding:clamp(64px,10vw,130px) max(5vw,18px)}
 .ig div{max-width:1180px;margin:auto;display:grid;gap:20px;justify-items:start}.ig .btn{background:var(--white);color:#7d0f1a}.ig h2{overflow-wrap:anywhere}
 .film.end{position:relative}.end .m{right:50%;transform:translateX(50%);height:62%;bottom:-3%}
@@ -47,30 +43,89 @@ header b{font:400 24px/1 Anton,Impact,sans-serif}header .btn{min-height:44px;pad
 footer{position:relative;padding:22px max(5vw,18px);background:#000;font-size:15px}
 @media(max-width:760px){.mo{left:50%;height:60%;bottom:16%}.ht{top:70px;left:18px;right:18px;max-width:none;text-align:center}.ht h1{max-width:none;font-size:clamp(34px,10vw,46px)}
 .hs::after{background:linear-gradient(0deg,#07141a 12%,#07141a00 46%),linear-gradient(#07141acc,#07141a00 26%)}.hx{top:66px;left:18px;right:18px;width:auto;text-align:center;gap:4px;justify-items:center}.hx h2{font-size:30px}.hx p{font-size:16px;line-height:1.35}#pc button{padding:0 9px;font-size:15px}.low{bottom:16px}.low .btn{width:100%;justify-content:center}.tools{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.tools button{padding:0 4px;min-height:44px;font-size:16px}
-.m,.sc:nth-child(even) .m{left:50%;right:auto;transform:translateX(-50%);height:62%;bottom:27%}
+.m{left:50%;right:auto;transform:translateX(-50%);height:62%;bottom:27%}
 .film::after{background:linear-gradient(0deg,#07141a 24%,#07141a00 58%)}
-.t,.sc .t,.sc:nth-child(even) .t{left:18px;right:18px;top:auto;bottom:6%;transform:none;max-width:none;gap:12px}
-.sc,.sc:nth-child(even){background:linear-gradient(0deg,var(--a) 34%,#0000 60%),radial-gradient(circle at 50% 36%,var(--b),var(--a) 70%)}
-.sc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--a) 28%,#0000 46%)}
+.t{left:18px;right:18px;top:auto;bottom:6%;transform:none;max-width:none;gap:12px}
 .end .m{left:50%;right:auto;transform:translateX(-50%);bottom:-2%;height:56%}.end::after{background:linear-gradient(#07141a 24%,#07141a00 60%)}.end .t{top:84px;bottom:auto}}
-.hs,.film,.sc,.st{overflow:clip}
+.hs,.film,.st{overflow:clip}
+html{scroll-padding-top:128px}#aulas{scroll-margin-top:-128px}
+.ch{position:sticky;top:0;z-index:8;display:flex;gap:8px;overflow-x:auto;padding:70px max(5vw,18px) 10px;background:var(--night);scrollbar-width:none}.ch a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:6px;background:#ffffff1c;text-decoration:none;font-weight:600}.ch a.on{background:var(--white);color:#07141a}
+.cat{position:relative;overflow:clip;background:radial-gradient(circle at 82% 220px,var(--b),var(--a) 620px);padding:clamp(40px,6vw,80px) max(5vw,18px) clamp(48px,7vw,96px)}.cat>div{max-width:1180px;margin:auto}
+.cat .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);align-items:center;gap:24px;min-height:300px}.hd img{width:100%;max-width:400px;height:auto;justify-self:end;margin-bottom:-60px}.hd h2{margin-bottom:14px}
+.gr{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px 20px}
+.au{display:block;text-decoration:none}.au .cv{position:relative;display:block;border-radius:10px;overflow:hidden;box-shadow:0 14px 34px #0007;aspect-ratio:9/16;background:#000}.au img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s}.au:hover img{transform:scale(1.04)}
+.au .pv{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;background:var(--red);font-weight:600;white-space:nowrap}.au .pv::before{content:"";border:7px solid #0000;border-left:12px solid #fff;border-right:0}
+.au b{display:block;margin:12px 0 2px;font:400 25px/1.1 Anton,Impact,sans-serif}.au small{display:block;font-size:16px;line-height:1.4}.au.ok .pv{background:#07141ae0}
+dialog{width:min(980px,100vw);max-width:none;max-height:100dvh;height:auto;margin:auto;padding:0;border:0;border-radius:12px;background:#0e2a33;color:var(--white);overflow:auto}dialog::backdrop{background:#000c}
+.x{position:sticky;top:10px;float:right;z-index:3;margin:10px 10px 0 0;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:var(--white);color:#07141a;font:600 16px/1 Barlow,sans-serif;cursor:pointer}
+.pl{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr)}.pl video{display:block;width:100%;aspect-ratio:9/16;max-height:92dvh;background:#000}.tx{padding:26px 28px 32px}.tx h2{font-size:clamp(32px,4.4vw,48px);padding-right:90px}.tx h3{margin:20px 0 4px;font:600 19px/1.2 Barlow,sans-serif}.tx ol{margin:0 0 24px;padding-left:24px}.tx li{padding:4px 0}
+@media(max-width:760px){.cat .hd{grid-template-columns:minmax(0,1fr) 40%;gap:8px;min-height:0;align-items:end;margin-bottom:22px}.hd h2{font-size:38px}.hd p{font-size:17px}.hd img{width:128%;max-width:none;margin:0 -28% -22px 0;justify-self:start}.gr{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.au .pv{padding:0 13px;font-size:16px;bottom:10px}.au b{font-size:22px}
+dialog{border-radius:0;width:100vw;height:100dvh}.pl{grid-template-columns:minmax(0,1fr)}.pl video{max-height:74dvh}.x{position:fixed;top:6px;right:6px;margin:0}.tx{padding:20px 18px 40px}.tx h2{padding:0}}
 </style></head><body>
-<header><b>Moura Studio</b><a class="btn" href="#agendar">Agendar</a></header>
+<header><b>Moura Studio</b><a class="btn" href="#aulas">Ver aulas</a></header>
 <main>
 <section class="hero" id="hero"><div class="hs" id="hs"><div class="bg" id="bg"></div><img class="mo" id="mo" src="img/comece.webp" alt="Barbeiro animado da Moura Studio" width="810" height="1020">
 <canvas id="gl" aria-label="Ferramentas de barbeiro em 3D. Arraste para girar."></canvas><svg id="ln" aria-hidden="true"></svg><div id="pc"></div>
-<div class="ht"><h1>Cada corte é uma cena</h1></div><div class="hx" id="hx" aria-live="polite"><h2>A máquina por dentro</h2><p id="hp"></p></div>
+<div class="ht"><h1>Aprenda a cortar cabelo</h1></div><div class="hx" id="hx" aria-live="polite"><h2>A máquina por dentro</h2><p id="hp"></p></div>
 <div class="low"><div class="tools" id="tools" role="group" aria-label="Trocar ferramenta"></div><button class="btn" id="op" aria-pressed="false">Abrir a máquina</button></div></div></section>
 <section class="cut" id="cut"><div class="st"><canvas id="sq" width="600" height="600" aria-label="Cabelo sendo cortado conforme a tela rola"></canvas><div class="cap"><h2 id="ch">Chegou assim</h2><p id="cp">Cabelo cheio, sem forma.</p></div><div class="bar" id="bar"></div></div></section>
-<section id="cenas"></section>
-<section class="ig"><div><h2>Os cortes de verdade estão no @gersonbarber7_</h2><p>Veja os trabalhos da barbearia e chame por lá.</p><a class="btn" href="https://www.instagram.com/gersonbarber7_/">Abrir o Instagram</a></div></section>
-<section class="film end" id="agendar"><div class="bg"></div><img class="m" src="img/taper.webp" alt="Barbeiro animado da Moura Studio" width="810" height="1020"><div class="t"><h2>Agora é a sua vez</h2><p>Chame no Instagram e marque seu horário.</p><a class="btn" href="https://www.instagram.com/gersonbarber7_/">Marcar pelo @gersonbarber7_</a></div></section>
+<nav class="ch" id="aulas" aria-label="Assuntos das aulas"></nav><div id="cats"></div>
+<section class="ig"><div><h2>Quer aprender mais? Siga o @gersonbarber7_</h2><p>Tem dúvida em algum passo? Pergunte nos comentários.</p><a class="btn" href="https://www.instagram.com/gersonbarber7_/">Abrir o Instagram</a></div></section>
+<section class="film end" id="fim"><div class="bg"></div><img class="m" src="img/nevoucasa.webp" alt="Barbeiro animado da Moura Studio" width="810" height="1020"><div class="t"><h2>Agora é a sua vez</h2><p>Pegue a máquina e comece pela primeira aula.</p><a class="btn" href="#zero">Assistir à aula 1</a></div></section>
 </main>
-<footer>Moura Studio. Personagem e cenas em animação 3D.</footer>
+<footer>Moura Studio. Aulas em animação 3D. Em química, siga sempre o rótulo do produto e faça o teste de mecha.</footer>
+<dialog id="dl" aria-labelledby="dt"><button class="x" id="dx" aria-label="Fechar aula">Fechar</button><div class="pl"><video id="dv" controls playsinline preload="metadata"></video><div class="tx"><h2 id="dt"></h2><h3>O que é</h3><p id="dq"></p><h3>Passo a passo</h3><ol id="dp"></ol><a class="btn" id="dn"></a></div></div></dialog>
 <script src="vendor/three.min.js"></script>
 <script>{
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-$('cenas').innerHTML=[['marca','Degradê sem marca','Baixo, médio ou alto. A transição some na pele.','#4d0d18','#c33a4c'],['nevoucasa','Nevou','Branco de verdade, com matização para tirar o amarelo.','#22134f','#7a58cf'],['reflexo','Reflexo','Mechas puxadas na touca, fio por fio.','#0b3a37','#22958a'],['botox','Botox e selagem','Menos volume e fio alinhado.','#4d230a','#c9762e']].map(x=>`<article class="sc" style="--a:${x[3]};--b:${x[4]}"><img class="m" src="img/${x[0]}.webp" alt="Barbeiro animado, cena ${x[1]}" width="810" height="1020"><div class="t"><h2>${x[1]}</h2><p>${x[2]}</p></div></article>`).join('');
+/* aulas: chave, video, titulo, o que e, passos */
+const CATS=[
+{k:'comece',n:'Do zero',h:'Comece do zero',p:'Nunca cortou cabelo? Entre por aqui.',img:'comece',c:['#4a2508','#c97a22'],a:[
+['zero','aula-zero','Cortar do zero','A primeira aula: as ferramentas, o que cada pente faz e como usar a alavanca.',['Separe máquina, tesoura, pente e borrifador.','Pente 1 deixa 3 mm. Pente 2, 6 mm. Pente 3, 10 mm. Pente 4, 13 mm.','Quanto menor o número, mais curto fica.','Alavanca fechada corta mais baixo. Aberta, um pouco mais alto.','Comece sempre pelo pente maior.']],
+['caminho','aula-comece','Seja barbeiro','O caminho de treino para quem quer viver de corte.',['Treine na cabeça de boneca.','Passe um pente só, com a mão firme.','Faça o corte social.','Avance para o degradê.','Treine a tesoura.','Cuide do contorno e da higiene.'],'comece']]},
+{k:'degrades',n:'Degradê',h:'Degradê',p:'Curto embaixo e maior em cima, sem marca no meio. O que muda é a altura onde ele começa.',img:'marca',c:['#4d0d18','#c33a4c'],a:[
+['degrade','aula-degrade','Degradê','O corte que sai da pele e vai crescendo até o topo, em linhas que se misturam.',['Pente 3 em toda a lateral.','Sem pente, marque a primeira linha.','Alavanca aberta, um dedo acima.','Pente 1 e depois pente 2, subindo.','Feche a alavanca aos poucos e apague as marcas.','Contorno e navalha.']],
+['taper','aula-taper','Taper fade','O mais discreto: só limpa a costeleta e o pé da nuca.',['Sem pente, só na costeleta e na nuca.','Alavanca aberta, logo acima.','Pentes 1 e 2, em faixas pequenas.','Apague as marcas.','Faça o contorno.']],
+['lowfade','aula-lowfade','Low fade','O degradê baixo, que começa perto da orelha.',['Pente 3 na lateral toda.','Sem pente, bem baixo.','Alavanca aberta.','Pente 1 e pente 2.','Apague as marcas.']],
+['midfade','aula-midfade','Mid fade','O degradê médio, que começa na altura do meio da lateral.',['Pente 3 na lateral toda.','Sem pente, até a linha do meio.','Alavanca aberta, logo acima.','Pente 1 e pente 2, subindo.','Apague as marcas com a ponta da máquina.']],
+['disfarcado','aula-disfarcado','Disfarçado','A transição é suave e não chega na pele.',['Pente 4 na lateral toda.','Pente 3 um pouco mais baixo.','Pente 2 e depois pente 1, descendo.','Tesoura sobre pente para juntar.','Faça o contorno.']],
+['marca','aula-marca','Tirar a marca','Como apagar aquela linha que fica no meio do degradê.',['Ache a marca, com boa luz.','Passe a alavanca aberta em cima dela.','Feche a alavanca aos poucos.','Use o pente 1 aberto acima da linha.','Tesoura sobre pente para terminar.']]]},
+{k:'maquina',n:'Máquina',h:'Cortes na máquina',p:'Do corte social ao moicano, com o pente certo em cada parte.',img:'midfade',c:['#181f4d','#4c63cf'],a:[
+['social','aula-social','Corte social','O clássico: lateral baixa, topo maior e tudo bem misturado.',['Molhe e penteie.','Pente 4 na lateral.','Pente 2 embaixo.','Pente 3 para juntar os dois.','Tesoura no topo.','Contorno.']],
+['americano','aula-americano','Corte americano','Lateral baixa e franja maior, caída para a frente.',['Tire a lateral.','Faça o degradê, sem pente embaixo.','Apague as marcas.','Deixe a franja maior.','Contorno e pomada.']],
+['militar','aula-militar','Corte militar','Bem curto, reto e fácil de cuidar.',['Pente 2 na lateral.','Pente 1 mais embaixo.','Sem pente no pé.','Apague as marcas.','Tesoura no topo.','Contorno reto.']],
+['raspado','aula-raspado','Raspado','A cabeça toda curtinha, com a lateral um pouco mais baixa.',['Pente 3 na cabeça toda.','Passe em várias direções.','Pente 2 na lateral.','Pente 1 embaixo.','Apague as marcas e faça o contorno.']],
+['navalhado','aula-navalhado','Navalhado','O degradê que termina na pele, com navalha.',['Pente 2 na lateral.','Sem pente até a linha.','Alavanca aberta e pente 1.','Apague as marcas.','Espuma e navalha, com lâmina nova.','Contorno e loção.']],
+['moicano','aula-moicano','Moicano','Laterais baixas e uma faixa alta no meio.',['Marque as linhas.','Prenda o meio.','Pente 2 nas laterais.','Degradê embaixo.','Tesoura no topo.','Contorno e pomada.']],
+['mullet','aula-mullet','Mullet','Curto na frente e do lado, comprido atrás.',['Separe em 3 partes.','Pente 3 na lateral.','Degradê do lado.','Tesoura em camadas no topo.','Atrás, só as pontas.','Contorno e pomada.']]]},
+{k:'tesoura',n:'Tesoura',h:'Corte na tesoura',p:'Mais tempo e mais controle. O resultado fica natural e cresce bonito.',img:'americano',c:['#0b2f45','#2c86b8'],a:[
+['tclassico','aula-tclassico','Clássico na tesoura','O corte social feito sem máquina.',['Molhe e separe o cabelo.','Tesoura sobre pente na lateral.','Mais curto embaixo.','Topo medido nos dedos.','Confira o corte.','Contorno na tesoura.']],
+['tdegrade','aula-tdegrade','Degradê na tesoura','A transição toda feita com pente e tesoura.',['Cabelo seco e penteado.','Incline o pente.','Suba devagar.','Tire as marcas.','Topo nos dedos.','Contorno na tesoura.']],
+['tcamadas','aula-tcamadas','Camadas','Comprimentos diferentes, para dar movimento.',['Molhe e divida.','Corte as pontas.','Crie as camadas.','Deixe a frente maior.','Tesoura em pé, para dar textura.','Seque e passe pomada.']]]},
+{k:'barbas',n:'Barba',h:'Barba',p:'O desenho certo muda o rosto. A linha do pescoço é onde mais gente erra.',img:'taper',c:['#3b2408','#a87430'],a:[
+['barba','aula-barba','Barba do zero','Baixar, desenhar e juntar a barba com o cabelo.',['Penteie para baixo.','Pente 3 na barba toda.','Marque a linha do pescoço.','Marque a linha da bochecha.','Junte com o cabelo.','Navalha e óleo.']]]},
+{k:'quimica',n:'Química',h:'Química no cabelo',p:'Botox, selagem e reflexo. Leia o rótulo e faça o teste de mecha antes.',img:'botox',c:['#2b1552','#7f56c4'],a:[
+['botox','aula-botox','Botox capilar','Um tratamento que hidrata e baixa o volume. É botox só no nome: não leva a toxina.',['Confira se o produto é regularizado.','Lave com shampoo antirresíduo.','Passe o produto, mecha por mecha.','Espere o tempo do rótulo.','Seque bem.','Passe a prancha.']],
+['selagem','aula-selagem','Selagem','Alinha o fio e tira o frizz com produto e calor. Produto com formol para alisar é proibido.',['Confira o rótulo: nada de formol.','Faça o teste de mecha.','Lave e seque.','Use luva e máscara.','Espere o tempo do rótulo.','Seque e passe a prancha.']],
+['reflexo','aula-reflexo','Reflexo','Mechas claras, puxadas pelos furos da touca.',['Faça o teste de alergia 2 dias antes.','Coloque a touca e puxe os fios com a agulha.','Misture na medida do rótulo.','Passe nos fios.','Enxágue ainda com a touca.','Matize e hidrate.']]]},
+{k:'dicas',n:'Dicas',h:'Dicas rápidas',p:'Vídeos curtos para acertar antes e depois do corte.',img:'reflexo',c:['#0b3a37','#22958a'],a:[
+['erros','dica-3-erros-no-corte','3 erros no corte','O que faz o corte perder a forma.',[]],
+['pedir','dica-como-pedir-o-corte','Como pedir o corte','O que dizer e mostrar para o barbeiro acertar.',[]],
+['quando','dica-quando-cortar','Quando cortar','De quanto em quanto tempo voltar, em cada tipo de corte.',[]]]}];
+const AU=CATS.flatMap(c=>c.a),visto=new Set;try{JSON.parse(localStorage.getItem('aulas-vistas')||'[]').forEach(x=>visto.add(x))}catch(e){}
+$('aulas').innerHTML=CATS.map(c=>`<a href="#${c.k}">${c.n}</a>`).join('');
+$('cats').innerHTML=CATS.map(c=>`<section class="cat" id="${c.k}" style="--a:${c.c[0]};--b:${c.c[1]}"><div><div class="hd"><div><h2>${c.h}</h2><p>${c.p}</p></div><img src="img/${c.img}.webp" alt="" width="810" height="1020" loading="lazy"></div><div class="gr">${c.a.map(a=>`<a class="au${visto.has(a[0])?' ok':''}" id="c-${a[0]}" href="#${a[0]}"><span class="cv"><img src="c/${a[5]||a[0]}.webp" alt="" width="400" height="711" loading="lazy"><span class="pv">${visto.has(a[0])?'Ver de novo':'Assistir'}</span></span><b>${a[2]}</b><small>${a[3]}</small></a>`).join('')}</div></div></section>`).join('');
+/* janela da aula: cada uma tem o seu endereco (#botox, #degrade...) */
+const dl=$('dl'),dv=$('dv');let volta='aulas';
+const abre=()=>{const k=location.hash.slice(1),i=AU.findIndex(a=>a[0]===k);if(i<0){if(dl.open)dl.close();return}const a=AU[i],n=AU[(i+1)%AU.length];volta='c-'+k;
+ $('dt').textContent=a[2];$('dq').textContent=a[3];$('dp').innerHTML=a[4].map(x=>`<li>${x}</li>`).join('');$('dp').hidden=$('dp').previousElementSibling.hidden=!a[4].length;$('dn').textContent='Próxima: '+n[2];$('dn').href='#'+n[0];
+ dv.poster='c/'+(a[5]||a[0])+'.webp';dv.dataset.b='';dv.src='v/'+a[1]+'.mp4';if(!dl.open)dl.showModal();dl.scrollTop=0;dv.play().catch(()=>{})};
+dv.onerror=()=>{const u=dv.getAttribute('src');if(!u||dv.dataset.b||u.startsWith('blob:'))return;dv.dataset.b=1;fetch(u).then(r=>r.blob()).then(b=>{dv.src=URL.createObjectURL(b);dv.play().catch(()=>{})}).catch(()=>{})};
+dv.onended=()=>{const k=location.hash.slice(1),c=$('c-'+k);if(!c)return;visto.add(k);c.classList.add('ok');c.querySelector('.pv').textContent='Ver de novo';try{localStorage.setItem('aulas-vistas',JSON.stringify([...visto]))}catch(e){}};
+$('dx').onclick=()=>dl.close();dl.onclick=e=>{if(e.target===dl)dl.close()};
+dl.onclose=()=>{dv.pause();dv.removeAttribute('src');dv.load();if(AU.some(a=>a[0]===location.hash.slice(1))){location.hash=CATS.find(c=>c.a.some(a=>'c-'+a[0]===volta)).k;$(volta).scrollIntoView({block:'center'});$(volta).focus({preventScroll:true})}};
+addEventListener('hashchange',abre);
+const io=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting)[...$('aulas').children].forEach(l=>{const on=l.hash==='#'+e.target.id;l.classList.toggle('on',on);if(on)$('aulas').scrollTo({left:l.offsetLeft-60})})}),{rootMargin:'-40% 0px -55%'});document.querySelectorAll('.cat').forEach(c=>io.observe(c));
 const N=72,fr=[];let last=-1;const cx=$('sq').getContext('2d');
 const steps=[[0,'Chegou assim','Cabelo cheio, sem forma.'],[.2,'Pente 3','Tira o volume da lateral.'],[.38,'Sem pente','Marca a primeira linha.'],[.56,'Subindo','Pente 1, depois pente 2.'],[.76,'Sem marca','A ponta da máquina apaga tudo.'],[.93,'Mid fade pronto','Saiu assim.']];
 function film(){const r=$('cut').getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),y=scrollY;
@@ -187,7 +242,7 @@ let lp=0;addEventListener('scroll',()=>{const p=prog();if(p<.02&&lp>=.02)hand=fa
 const gl=$('gl');gl.onpointerdown=e=>{drag=[e.clientX,e.clientY];gl.setPointerCapture(e.pointerId)};gl.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];vy=dx*.009;ry+=vy;rx=Math.max(-.6,Math.min(.6,rx+dy*.004));drag=[e.clientX,e.clientY]};gl.onpointerup=gl.onpointercancel=()=>drag=null;
 const size=()=>{w=gl.clientWidth;h=gl.clientHeight;if(!w)return;R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};new ResizeObserver(size).observe(gl);size();
 const V=new T.Vector3(),ease=x=>x*x*(3-2*x);
-const tick=t=>{requestAnimationFrame(tick);if(scrollY>hero.offsetHeight)return;t/=1000;const wide=w>760,vh=2*13*Math.tan(16*Math.PI/180),vw=vh*w/h,on=isOpen(),p=prog();
+const tick=t=>{requestAnimationFrame(tick);if(scrollY>hero.offsetHeight||dl.open)return;t/=1000;const wide=w>760,vh=2*13*Math.tan(16*Math.PI/180),vw=vh*w/h,on=isOpen(),p=prog();
  items.forEach((q,i)=>{const goal=i===cur&&on?(hand?1:Math.min(1,(p-.12)/.4)):0;q.x+=(goal-q.x)*(calm?1:.09);q.e=ease(Math.min(1,Math.max(0,q.x)));
   for(const k in q.P){const g=q.P[k],u=g.userData;g.position.set(...u.c.map((c,n)=>c+(u.o[n]-c)*q.e));const s=i===cur&&(sel===k||(sel==='frente'&&k==='tras'))?1.16:1;g.scale.lerp(V.set(s,s,s),.15)}});
  const e=items[cur].e;if(on!==was){was=on;$('hs').classList.toggle('open',on);word();if(!on&&sel)mark(sel)}
@@ -205,4 +260,5 @@ const tick=t=>{requestAnimationFrame(tick);if(scrollY>hero.offsetHeight)return;t
   [[L,0],[Rr,1]].forEach(([A,side])=>{A.sort((a,b)=>a[2]-b[2]);let y=-99;A.forEach(a=>{y=Math.max(a[2],y+50);const b=pb[a[0]],bw=b.offsetWidth,left=side?(wide?w*.60+w*.17:w-bw-8):(wide?w*.60-w*.17-bw:8);b.style.left=left+'px';b.style.top=y+'px';const l=lines[a[0]];l.setAttribute('x1',side?left:left+bw);l.setAttribute('y1',y);l.setAttribute('x2',a[1]);l.setAttribute('y2',a[2])})})}
 };requestAnimationFrame(tick);
 }catch(e){$('gl').hidden=true;$('tools').hidden=$('op').hidden=true;$('hero').style.height='100svh'}
+abre();
 }</script></body></html>
