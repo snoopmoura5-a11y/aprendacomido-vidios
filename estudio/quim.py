@@ -90,7 +90,24 @@ def quim(t,si,a,b):
     def relog(at=None):
         pr('rel',(1.25,-.9,3.9),.95,(0,0,.15*math.sin(t*1.5)),at)
         PONT[0].rotation_euler=(0,(t-a)*3.2,0); PONT[1].rotation_euler=(0,(t-a)*.4,0)
-    if CH_:
+    if K=='nevoucasa':
+        am=PLAT*.50+AMA*.50; bc=PLAT*A((.97,.98,1.03)); col=np.repeat(np.repeat(am[None,None],VV.shape[0],0),NA,1); fr=np.full(VV.shape,.10); kk=lambda c:A(c)[None,None]*(1+.04*NOI[...,None])
+        if si==2: m=SW<q[2]*1.25; col=np.where(m[...,None],kk(ROX*.85+ESP*.15),col)
+        if si==3: col=kk(ROX*.85+ESP*.15)+0.
+        if si==4: m=SW<q[4]*2.4; col=np.where(m[...,None],kk(bc),kk(ROX*.85+ESP*.15)); cr_=(SW<(q[4]-.45)/.40)&(q[4]>.45)&(q[4]<.93); col=np.where(cr_[...,None],kk(PROD),col)
+        if si>=5: col=kk(bc)+0.
+        if si==5: g_=.40*np.sin(math.pi*np.clip(q[5]*1.9,0,1)); col=col*(1-g_)+am*g_
+        if si==6: g_=(1-sm(VV,.40,.62))*.85*np.clip(q[6]*5,0,1)*(SW>(q[6]-.55)/.40); col=col*(1-g_[...,None])+ESC*g_[...,None]
+        P=casca(LQ,IN1,fr,col)
+        if si==1 and q[1]>0: lava(P,q[1])
+        if si==1 and t>W('quente',1)-.1: P_['borr'].scale=(.001,)*3; pr('quente',(1.35,-1.0,3.9),.9,at=W('quente',1)-.1); pr('xis',(1.32,-1.4,3.85),.9,at=W('quente',1)+.35)
+        if si==2: pr('frm',(1.25,-.8,3.6),.90,(0,0,.3*math.sin(t*2)))
+        if si==3: relog(); y0=-54+30*math.sin((t-a)*1.0)
+        if si==4 and 0<q[4]<.45: lava(P,q[4])
+        if si==4 and .45<q[4]<.90: y0=tl('pincel',P,(q[4]-.45)/.45,.90,(.55,.75,-.35),.02)
+        if si==5: pr('bone',(1.22,-1.0,3.75),.85,(.1,0,.35*math.sin(t*1.8)),at=W('bon',5)-.1)
+        if si==6: pr('ok',(1.32,-1.1,3.6),.9,at=W('volta',6)-.05)
+    elif CH_:
         B=K=='botox'; iw,ip,ir,id_,ih=(2,3,4,5,6) if B else (3,4,5,6,6)
         qs=q[id_] if B else min(1,q[6]*2.6); qh=q[ih] if B else max(0,(q[6]-.38)/.62); dl=q[3] if not B else 0
         fr=np.full(VV.shape,1.); fr=np.where(q[iw]>.0,fr*(1-.35*q[iw]),fr); fr=np.where(SW<qs,.28,fr) if qs>0 else fr; fr=np.where(SW<qh,0,fr) if qh>0 else fr
@@ -135,5 +152,6 @@ def quim(t,si,a,b):
         if si==6: pr('frm',(1.25,-.8,3.6),.85,(0,0,.3*math.sin(t*2)))
     if si==last: y0=-54+75*math.sin((t-a)*1.5)
     MAN.rotation_euler=(0,0,math.radians(YSM(t,y0))); MAN.location=(0,0,3.20+.03*math.sin(t*1.4)); MAN.scale=(1.32*max(.001,pop(t,CUT[1],.4)),)*3
+if K=='nevoucasa': reg('frm',_fr('roxo','MATIZ'))
 if K=='reflexo':
     reg('frr',_fr('azul','OX 20')); reg('frm',_fr('roxo','MATIZ')); AGU=empty('ag'); tube('a1',[(0,0,0),(0,0,.42)],.014,M['metal'],AGU); tube('a2',[(0,0,0),(.05,0,-.03),(.07,0,.03)],.014,M['metal'],AGU); tube('a3',[(0,0,.42),(0,0,.95)],.05,M['verm'],AGU); vis(AGU,False)

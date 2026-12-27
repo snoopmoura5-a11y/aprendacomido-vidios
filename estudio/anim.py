@@ -70,7 +70,7 @@ def guia(v):
     for ph_ in np.linspace(66,294,60):
         p,n=ponto(ph_,v); pts.append(p+n*.17)
     P=A(pts); from scipy.ndimage import gaussian_filter1d as g; P=g(P,2.2,axis=0,mode='nearest'); o=tube('guia',P,.020,M['verm'],MAN); return o
-passos.PHI=PHI; STP=passos.S.get(K,[]) if K not in('barba','botox','selagem','reflexo') else []; GUIA={}
+passos.PHI=PHI; STP=passos.S.get(K,[]) if K not in('barba','botox','selagem','reflexo','nevoucasa') else []; GUIA={}
 for s in STP:
     if s[4] is not None: GUIA[s[0]]=guia(s[4])
 def risco(sg):
@@ -104,7 +104,7 @@ def corte(cur,fn,q,topo):
         x=q; fr=1-VV*0; pos=(hy+.95)/1.9; m=pos<x; return np.where(m,new,cur),('t',-0.95+1.9*x)
     u=q*NS; j=int(u); fz=u-j; fz=min(1,fz/.8); vm=float(np.max(np.where(new<cur-.5,VV,0))); vv=fz*(vm+.03)
     m=(PHI<SL[j])|((PHI<SL[j+1])&(VV<vv)); return np.where(m,new,cur),('l',(SL[j]+SL[j+1])/2,min(vv,vm))
-QM=K in('botox','selagem','reflexo')
+QM=K in('botox','selagem','reflexo','nevoucasa')
 if QM: exec(open('quim.py').read())
 YA=[(0,-52)]
 BL=[.95+1.9*i+.4*math.sin(i*2.3) for i in range(60)]

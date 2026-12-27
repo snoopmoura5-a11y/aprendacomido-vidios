@@ -23,6 +23,7 @@ if K!='zero':
     if QM and CH_ and not PAPEL:
         HAIR.location=(0,.05,.10); fr_=sm(-hy,.10,.45); m_=FL2&~((hy<-.30)&(hz<.50)); casca(LQ*(1-.45*fr_)*.80,m_,0.,np.repeat(np.repeat(HC_[None,None],NE,0),NA,1),.62); X_=FIO.o.data.attributes['Col'].data; n_c=np.ones((FIO.n,4)); n_c[:,:3]=np.clip(HC_[None]*(.90+.14*FIO.u[:,None]),0,1); X_.foreach_set('color',n_c.astype(np.float32).ravel())
     elif QM and CH_: casca(LQ,FL2,0. if K=='botox' else .10,cbase(HC_),.45)
+    elif K=='nevoucasa': casca(LQ,IN1,0.,cbase(HC_)); HAIR.hide_render=False
     elif QM: casca(LQ,IN1,.45,np.where((HL&IN1)[...,None],srgb('#F6E7B8'),cbase(srgb('#5A4634')))); HAIR.hide_render=False
     else: sethair(Lm,FULL if K=='tcamadas' else IN1,lev)
 op,wi,smile,bw,pal,rol,yw=CF; mouth(op,wi,smile)

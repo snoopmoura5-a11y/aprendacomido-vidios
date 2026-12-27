@@ -9,7 +9,7 @@ Faz vídeos 3D verticais (1080x1920, ~40 s) com o personagem da Moura Studio.
 - Última fala = pergunta que convida a escrever a dúvida nos comentários.
 - No fim: "Quer aprender mais? Acesse nosso Instagram" + @gersonbarber7_ (já entra sozinho).
 - Postar só no TikTok "Previsão ou roteiro?". Instagram só quando ele conectar @gersonbarber7_ e pedir.
-- 1 vídeo por dia: posts em lote travam no limite do TikTok e quase não têm visualização.
+- 2 vídeos por dia, no horário de ~17h40 (pedido dele em 27/12/2026). Legenda sempre com as 6 hashtags dele: #animação #animação3d #historia #historiaanimada #finalinesperado #entretenimentoemdobro.
 - Química/pele: conferir a regra oficial antes; mandar seguir o rótulo, fazer teste de mecha/alergia; formol para alisar é proibido.
 - Não refazer o nevou básico (já existe).
 
