@@ -20,7 +20,9 @@ if K!='zero':
         cr=np.clip(1-ax/passos.MOI,0,1); Lm=np.where(ax<passos.MOI,20+26*cr,Lm); lev=(HN*.35+A((0,-.05,.9)))*((ax<passos.MOI+.02)*(.34*cr**.8)*IN1*np.clip((hz+.1)/.5,0,1))[...,None]
     HAIR.hide_render=False
     if not PAPEL: FIO.o.hide_render=False
-    if QM and CH_: casca(LQ,FL2,0. if K=='botox' else .10,cbase(HC_),.45)
+    if QM and CH_ and not PAPEL:
+        HAIR.location=(0,.05,.10); fr_=sm(-hy,.10,.45); m_=FL2&~((hy<-.30)&(hz<.50)); casca(LQ*(1-.45*fr_)*.80,m_,0.,np.repeat(np.repeat(HC_[None,None],NE,0),NA,1),.62); X_=FIO.o.data.attributes['Col'].data; n_c=np.ones((FIO.n,4)); n_c[:,:3]=np.clip(HC_[None]*(.90+.14*FIO.u[:,None]),0,1); X_.foreach_set('color',n_c.astype(np.float32).ravel())
+    elif QM and CH_: casca(LQ,FL2,0. if K=='botox' else .10,cbase(HC_),.45)
     elif QM: casca(LQ,IN1,.45,np.where((HL&IN1)[...,None],srgb('#F6E7B8'),cbase(srgb('#5A4634')))); HAIR.hide_render=False
     else: sethair(Lm,FULL if K=='tcamadas' else IN1,lev)
 op,wi,smile,bw,pal,rol,yw=CF; mouth(op,wi,smile)
@@ -38,5 +40,5 @@ dict(zero=lambda:(poe('maq',(-1.42,-1.0,.05),.95,(0,-.25,.4)),poe('tes',(1.42,-1
  raspado=lambda:poe('maq',(-1.40,-1.0,.10),1.05,(0,-.2,.4)),militar=lambda:(poe('maq',(1.40,-1.0,.2),1.,(0,.25,-.3)),poe('pente',(-1.32,-1.,.1),.8,(0,-.35,.2))),mullet=lambda:poe('tes',(1.42,-1.,.30),.85,(0,.3,.2)),navalhado=lambda:poe('navalha',(-1.35,-1.,.15),.95,(0,-.3,.2)),barba=lambda:(poe('navalha',(1.35,-1.,.25),.85,(0,.3,.2)),poe('pente',(-1.32,-1.,.1),.8,(0,-.35,.2))),
  moicano=lambda:poe('pomada',(-1.36,-1.0,.0),.95,(.15,-.1,.3)),**({K:lambda:[poe(*z) for z in conf.A.OBJETOS]} if conf.A else {}))[K]()
 cz,h=.30,6.5; D=h/2/math.tan(cd.angle/2); CAM.location=(0,-D,cz+.1); CAM.rotation_euler=(Vector((0,0,cz))-CAM.location).to_track_quat('-Z','Y').to_euler()
-R.resolution_x,R.resolution_y=1080,1920; C.samples=24
+R.resolution_x,R.resolution_y=1080,1920; C.samples=int(os.environ.get('CS','24'))
 os.makedirs(f'trab/{K}',exist_ok=True); R.filepath=os.path.abspath(f'trab/{K}/capa3d.png'); bpy.ops.render.render(write_still=True); print('OK',K)

@@ -30,10 +30,18 @@ FUL=(hz>line-.05-np.abs(jag)[None]); FL2=FUL|((ax>.5)&(hz>-.15)&(hy>-.05))
 rq=np.random.default_rng(12); N2=rq.uniform(-1,1,HP.shape[:2]); COLN=rq.uniform(0,1,NA)
 KB=sm(PHI,60,98)*sm(-hz,-.55,.25)*FL2
 DRP=A((0,-.02,-1.))+HN*.06
+LISA=[None]
+def touca_(P,th,mask):
+    from scipy.ndimage import gaussian_filter as g
+    w=g(LISA[0].astype(float),(1.3,1.3),mode=('nearest','wrap')); return np.where((w>.12)[...,None],HP+HN*(.02+.15*sm(w,.12,.75))[...,None],base_casca(P,th,mask))
 def casca(Lm,mask,friz,col,amp=.50):
     th=np.where(mask,.004+.0105*np.clip(Lm,0,30)+.004*np.clip(Lm-30,0,80),-.05); fr=friz*mask; th=th*(1+.42*N2*fr+.03*np.sin(az*31)[None])+.07*fr
     n=HN+A((0,.10,.55))*np.clip((Lm-12)/20,0,1)[...,None]*(VV>.75)[...,None]; P=HP+HN*th[...,None]*.75+n*th[...,None]*.25+(DRP*(KB*amp*(1-.22*fr*(1+N2)))[...,None] if CH_ else 0)
-    HAIR.data.vertices.foreach_set('co',(P if PAPEL else base_casca(P,th,mask)).astype(np.float32).ravel()); PAPEL or FIO.poe(P,th,col+0*HP,mask,1-np.clip(np.max(friz),0,1)*.6,.5); k=np.where(mask,np.clip(Lm/9,0,1)**.55,0)[...,None]; c=SK_*(1-k)+col*k; CO.data.foreach_set('color',np.concatenate([c,np.ones_like(k)],-1).astype(np.float32).ravel()); HAIR.data.update(); return P
+    HAIR.data.vertices.foreach_set('co',(P if PAPEL else base_casca(P,th,mask) if LISA[0] is None else touca_(P,th,mask)).astype(np.float32).ravel()); PAPEL or FIO.poe(P,th,col+0*HP,mask if LISA[0] is None else mask&~LISA[0],1-np.clip(np.max(friz),0,1)*.6,.5); k=np.where(mask,np.clip(Lm/9,0,1)**.55,0)[...,None]; c=SK_*(1-k)+col*k
+    if LISA[0] is not None:
+        from scipy.ndimage import gaussian_filter as g
+        w=g(LISA[0].astype(float),(1.3,1.3),mode=('nearest','wrap')); w=sm(w,.18,.34)[...,None]; c=c*(1-w)+TCOR*w
+    CO.data.foreach_set('color',np.concatenate([c,np.ones_like(k)],-1).astype(np.float32).ravel()); HAIR.data.update(); return P
 def cbase(c0): return A(c0)*(1+.10*NOI[...,None]+.16*np.sin(az*31)[None,:,None])
 LQ=np.where(VV>.80,30.,25.) if CH_ else np.minimum(np.where(VV>.80,30.,24.),np.minimum(passos.U(10,.80)(VV,ax),passos.FADE(.10,.45,2,10)(VV,ax)))
 # reflexo: touca + mechas puxadas
@@ -50,6 +58,14 @@ if K=='reflexo':
         b_=q*11
         for s in range(5): fc+= [(b_+s,b_+(s+1)%5,b_+5+(s+1)%5,b_+5+s),(b_+5+s,b_+5+(s+1)%5,b_+10)]
     TF=mesh('tuf',np.zeros((len(pts)*11,3)),fc,mat('tcor','#FFFFFF',.7,attr='Col'),MAN,True); CT=TF.data.color_attributes.new('Col','FLOAT_COLOR','POINT'); vis(TF,False)
+    if not PAPEL:
+        NM_=30; np_=len(pts); rm=np.random.default_rng(5); mj=rm.normal(0,1,(np_,NM_,2)); mf=rm.uniform(.75,1.12,(np_,NM_)); mt=rm.uniform(.8,1.12,(np_*NM_,1)); ss_=np.linspace(0,1,6)
+        TFH=hairs('mechas',np.repeat(np.repeat(TB_,NM_,0)[:,None],6,1),.0075,mat('mcor','#FFFFFF',.36,attr='Col'),MAN); TFH.data.attributes.new('Col','FLOAT_COLOR','CURVE'); vis(TFH,False)
+        def mechas(ln,col,gordo):
+            q=ss_[None,None,:,None]; l=(.40*ln)[:,None,None,None]*mf[...,None,None]; sp=(mj[...,0,None]*u1[:,None]+mj[...,1,None]*u2[:,None])[:,:,None]
+            X=TB_[:,None,None]+TN[:,None,None]*l*q+sp*(.012+.040*gordo*np.sin(q*2.2)*np.minimum(1,ln)[:,None,None,None])+A((0,.02,-.16))*l*q*q; o=TFH.data; on=np.repeat(ln>.03,NM_)
+            o.attributes['position'].data.foreach_set('vector',X.reshape(-1,3).astype(np.float32).ravel()); o.attributes['radius'].data.foreach_set('value',np.where(on[:,None],.0075*np.linspace(1,.5,6)[None],0).astype(np.float32).ravel())
+            c=np.clip(np.repeat(col,NM_,0)*mt,0,1); o.attributes['Col'].data.foreach_set('color',np.concatenate([c,np.ones((len(c),1))],1).astype(np.float32).ravel()); o.update_tag()
     def tufos(ln,col,gordo=1.):
         l=(.30*ln)[:,None]; V_=[]
         for s in range(5): w=2*math.pi*s/5; V_.append(TB_+(u1*math.cos(w)+u2*math.sin(w))*.035*(ln[:,None]>.02))
@@ -61,7 +77,7 @@ def quim(t,si,a,b):
     for g in RIS: vis(g,False)
     SW=PHI/185.
     def pr(n,loc,sc=1.,rot=(0,0,0),at=None):
-        e=P_[n]; vis(e,True); e.parent=None; e.location=(loc[0],loc[1],loc[2]+.03*math.sin(t*2.3)); e.scale=(sc*pop(t,at if at is not None else a+.12,.35)+.001,)*3; e.rotation_euler=rot; return e
+        e=P_[n]; vis(e,True); e.parent=None; e.location=(loc[0],loc[1]-(0 if PAPEL else .7),loc[2]+.03*math.sin(t*2.3)); e.scale=(sc*pop(t,at if at is not None else a+.12,.35)+.001,)*3; e.rotation_euler=rot; return e
     def tl(n,P,qq,sc,dz,dn,z0=.75,z1=-.45,f=3.):
         ph_=62+116*qq; j=int(np.argmin(np.abs(np.degrees(az)-ph_))); zt=z0+(z1-z0)*((qq*f*1.7)%1); k=int(np.argmin(np.abs(P[:,j,2]-zt)+3*(P[:,j]@A((1,0,0))<0))); n0=HN[k,j]*A((1,1,.3)); n0/=np.linalg.norm(n0); up=A((0,0,1.)); up=up-n0*(up@n0); up/=np.linalg.norm(up); tg=np.cross(up,n0)
         z_=tg*dz[0]+n0*dz[1]+up*dz[2]; z_/=np.linalg.norm(z_); y_=n0-z_*(n0@z_); y_/=max(1e-6,np.linalg.norm(y_)); 
@@ -105,8 +121,8 @@ def quim(t,si,a,b):
             if si>=5: m=u<q[5]*1.3; tc=np.where(m[:,None],AMA*.55+PLAT*.45,tc); gd=1.1
             if si>=6: m=u<q[6]*3.4; f2=np.clip((q[6]-.38)/.18,0,1); tc=np.where(m[:,None],ROX*(1-f2)+PLAT*f2,tc)
         if off: col=np.where((HL&IN1)[...,None],PLAT*(1+.05*NOI[...,None]),col); fr=np.full(VV.shape,.30)
-        P=casca(Lm,IN1,fr,col); vis(TF,tou); 
-        if tou: tufos(ln,tc,gd)
+        LISA[0]=TOUC if tou and not PAPEL else None; P=casca(Lm,IN1,fr,col); vis(TF,tou and PAPEL); PAPEL or vis(TFH,tou)
+        if tou: tufos(ln,tc,gd) if PAPEL else mechas(ln,tc,gd)
         if si==1: pr('mec',(1.22,-.9,3.9),.95,(0,0,.25*math.sin(t*2))); pr('rel',(1.25,-.9,2.80),.55); PONT[0].rotation_euler=(0,(t-a)*3.2,0); (pr('xis',(1.22,-1.3,3.85),.9,at=W('não',1)) if t>W('não',1)-.05 else 0)
         if si==2 and .30<q[2]<1: 
             k=int(np.argmin(np.abs(u-(q[2]-.30)/.70*1.05)+2*(TB_[:,0]<.1)+.4*np.abs(TB_[:,2]-.75))); e=P_['pincel']; tip=TB_[k]+TN[k]*(.22+.12*abs(math.sin(t*9))); vis(AGU,True); AGU.parent=MAN; z_=Vector(TN[k]*.7+A((.6,-.1,.35))).normalized(); AGU.matrix_basis=Matrix.Translation(Vector(tip))@z_.to_track_quat('Z','Y').to_matrix().to_4x4(); y0=-50-45*smooth(q[2],.5,1)
