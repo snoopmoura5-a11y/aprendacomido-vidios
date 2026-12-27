@@ -16,7 +16,7 @@ Todos os vídeos no estilo CINEMA (liso, cabelo fio a fio, barbearia ao fundo). 
 - [ ] aula-reflexo.mp4 — "AULA 17 ✨ Reflexo na touca, passo a passo. Você prefere mais aberto ou mais fechado? Comenta aí! 👇 Faça o teste de alergia e de mecha antes. Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #reflexo #reflexonatouca #barbeiro #barbearia #barbeiroiniciante"
 
 ## Em produção no estilo CINEMA (nesta ordem de postagem)
-Só mover para "Prontos" depois de conferir voz, capa e folha e copiar o mp4 novo para ../videos/. O mp4 de reflexo que está em ../videos/ ainda é de PAPEL: não postar esse.
+Só mover para "Prontos" depois de conferir voz, capa e folha e copiar o mp4 novo para ../videos/.
 Ordem de postagem combinada: americano 27/12, comece 28, botox 29, marca 30, taper 31, selagem 01/01, midfade 02, reflexo 03. Se o do dia não estiver pronto, posta o próximo pronto.
 - [ ] aula-midfade.mp4 — "AULA 22 💈 Mid fade do zero, passo a passo. Você prefere o baixo, o médio ou o alto? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #midfade #degrade #barbeiro #barbeiroiniciante #barbearia"
 
