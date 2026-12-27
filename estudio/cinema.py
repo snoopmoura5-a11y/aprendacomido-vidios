@@ -54,7 +54,7 @@ class Fios:
     def it(s,X):
         w=s.w; e=(lambda q:q[:,None]) if X.ndim==3 else (lambda q:q); return X[s.j0,s.i0]*e(w[0])+X[s.j0,s.i1]*e(w[1])+X[s.j1,s.i0]*e(w[2])+X[s.j1,s.i1]*e(w[3])
     def poe(s,P,th,col,mask,liso=.0,var=1.):
-        mm=(th[s.nj,s.ni]-.004)/.0105; on=(s.it(mask.astype(float))>.55)&(mm>.8)&(s.u<.10*np.clip(mm/1.5,0,1)+.90*np.clip(mm/15,0,1)**1.2); T=s.it(np.where((th>-.01)[...,None],P,P)); L=np.clip(s.it(th),.0,.6)[:,None]; d=(T-s.R)*s.f[:,None]+s.c*L*.75+s.J*L*(.17*(1-liso)); q=s.S[None,:,None]
+        mm=(th[s.nj,s.ni]-.004)/.0105; on=(s.it(mask.astype(float))>.55)&(mm>.8)&(s.u<.10*np.clip(mm/1.5,0,1)+.90*np.clip(mm/11,0,1)**1.3); T=s.it(np.where((th>-.01)[...,None],P,P)); L=np.clip(s.it(th),.0,.6)[:,None]; d=(T-s.R)*s.f[:,None]+s.c*L*.75+s.J*L*(.17*(1-liso)); q=s.S[None,:,None]
         X=s.R[:,None]+d[:,None]*q+(s.N*L*.30)[:,None]*(4*q*(1-q)); X[~on]=s.R[~on][:,None]; o=s.o.data
         o.attributes['position'].data.foreach_set('vector',X.astype(np.float32).ravel()); o.attributes['radius'].data.foreach_set('value',np.where(on[:,None],s.rad[None]*(.50+.50*np.clip(mm/9,0,1))[:,None],0).astype(np.float32).ravel())
         c=col[s.nj,s.ni] if col.ndim==3 else np.repeat(col[None],s.n,0); c=c*(1+(s.tom[:,None]-1)*var); o.attributes['Col'].data.foreach_set('color',np.concatenate([np.clip(c,0,1),np.ones((s.n,1))],1).astype(np.float32).ravel()); o.update_tag()
