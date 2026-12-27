@@ -7,7 +7,7 @@ Todos os vídeos no estilo CINEMA (liso, cabelo fio a fio, barbearia ao fundo). 
 
 ## Prontos (é só postar; o arquivo está em ../videos/)
 - [x] 26/12/2026 aula-barba.mp4 — "AULA 11 🧔 Barba do zero, passo a passo. Qual é a sua maior dificuldade na barba? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #barba #barbeiro #barbearia #barbeiroiniciante #barbaterapia"
-- [ ] aula-americano.mp4 — "AULA 18 💈 Corte americano do zero, passo a passo. Você prefere a franja curta ou comprida? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #corteamericano #barbeiro #barbearia #barbeiroiniciante #cortemasculino"
+- [x] 27/12/2026 aula-americano.mp4 — "AULA 18 💈 Corte americano do zero, passo a passo. Você prefere a franja curta ou comprida? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #corteamericano #barbeiro #barbearia #barbeiroiniciante #cortemasculino"
 - [ ] aula-botox.mp4 — "AULA 15 💜 Botox capilar, passo a passo. Seu cabelo arma muito? Comenta aí! 👇 Siga sempre o rótulo e faça o teste de mecha. Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #botoxcapilar #cabelo #barbeiro #barbearia #barbeiroiniciante"
 - [ ] aula-selagem.mp4 — "AULA 16 🧡 Selagem capilar do zero, passo a passo. Você sabe a diferença entre selagem e botox? Comenta aí! 👇 Formol pra alisar é proibido: confira o rótulo. Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #selagem #selagemcapilar #barbeiro #barbearia #barbeiroiniciante"
 - [ ] aula-comece.mp4 — "AULA 19 💈 Quer ser barbeiro? Comece por aqui, passo a passo. Em qual passo você tá hoje? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #barbeiro #barbeiroiniciante #cursodebarbeiro #barbearia #cortemasculino"
@@ -18,6 +18,7 @@ Todos os vídeos no estilo CINEMA (liso, cabelo fio a fio, barbearia ao fundo). 
 
 ## Em produção no estilo CINEMA (nesta ordem de postagem)
 Só mover para "Prontos" depois de conferir voz, capa e folha e copiar o mp4 novo para ../videos/.
+Ao postar: is_brand_organic true e is_ai_generated true (a voz e a animação são de IA; o TikTok pede o selo).
 Ordem de postagem combinada: americano 27/12, comece 28, botox 29, marca 30, taper 31, selagem 01/01, midfade 02, reflexo 03. Se o do dia não estiver pronto, posta o próximo pronto.
 
 ## Temas para produzir (numeração continua da AULA 23)
