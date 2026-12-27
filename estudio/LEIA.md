@@ -17,7 +17,7 @@ Faz vídeos 3D verticais (1080x1920, ~40 s) com o personagem da Moura Studio.
 1. Máquina nova: `bash preparar.sh`
 2. Copie `roteiros/americano.py` para `roteiros/<nome>.py`: 8 falas (abertura, 6 passos, pergunta), `PASSOS` com índice da fala, corte, ferramenta e etiqueta (exemplos em `passos.py`), cor, título e número da aula. Modelos especiais: `TS`/`QM` em `anim.py`, `quim.py`, `barba()`.
    - Uma fala nova precisa combinar com o que aparece; ferramenta que não existe: crie antes.
-3. `bash fazer.sh <nome>` em segundo plano (15 a 40 min). Resultado em `trab/<nome>/`.
+3. `bash fazer.sh <nome>` em segundo plano (cerca de 1 hora). Resultado em `trab/<nome>/`.
 4. Confira ANTES de postar: `voz.log` (a transcrição bate com o texto), `capa.jpg` e `folha.jpg` (quadros do vídeo todo).
 5. Copie `final.mp4` para `../videos/aula-<nome>.mp4` e a capa para `../ref/capa-aula-<nome>.jpg`; commit e push.
 6. Poste pela URL raw do GitHub depois de confirmar que ela responde e é igual ao arquivo. Legenda no modelo da `FILA.md`.

@@ -1,5 +1,5 @@
 import json, numpy as np, soundfile as sf, librosa, re
-import sys; import t2; import conf,os; K=os.environ['V']; P=conf.A.FALAS+['Quer aprender mais? Acesse nosso Instagram: Gérson Bárber sete!']; os.makedirs(f'trab/{K}',exist_ok=True)
+import sys; import t2; import conf,os; K=os.environ['V']; P=(conf.A.FALAS if conf.A else json.load(open('falas_antigas.json'))[K])+['Quer aprender mais? Acesse nosso Instagram: Gérson Bárber sete!']; os.makedirs(f'trab/{K}',exist_ok=True)
 SHOW=[p.replace('Stúdio','Studio').replace('vinte e quatro','24') for p in P]
 GAP=[.26]*(len(P)-1)+[0]
 sr=24000; out=[np.zeros(int(.12*sr))]; t=.12; W=[]; PH=[]
