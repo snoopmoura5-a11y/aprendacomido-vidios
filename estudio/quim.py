@@ -71,7 +71,7 @@ if K=='reflexo':
         for s in range(5): w=2*math.pi*s/5; V_.append(TB_+(u1*math.cos(w)+u2*math.sin(w))*.035*(ln[:,None]>.02))
         for s in range(5): w=2*math.pi*s/5; V_.append(TB_+TN*l*.6+(u1*math.cos(w)+u2*math.sin(w))*.062*gordo*(ln[:,None]>.02))
         V_.append(TB_+TN*l+A((0,.0,-.05))*ln[:,None]); X=np.stack(V_,1); TF.data.vertices.foreach_set('co',X.astype(np.float32).ravel()); C_=np.repeat(col[:,None],11,1); CT.data.foreach_set('color',np.concatenate([C_,np.ones((*C_.shape[:2],1))],-1).astype(np.float32).ravel()); TF.data.update()
-ESC=srgb('#2B2320'); PLAT=srgb('#F1EBDC'); AMA=srgb('#F2CF5E'); LAR=srgb('#C9762E'); PASTA=srgb('#BFD9F7'); ROX=srgb('#8E63D6'); ESP=srgb('#F7FAFF'); PROD=srgb('#E9DCF7') if K=='botox' else srgb('#F3D2A0'); TCOR=srgb('#F6D3DE')
+ESC=srgb('#2B2320'); PLAT=srgb('#F1EBDC'); AMA=srgb('#F2CF5E'); LAR=srgb('#C9762E'); PASTA=srgb('#BFD9F7'); ROX=srgb('#8E63D6'); ESP=srgb('#F7FAFF'); PROD=srgb('#E9DCF7') if K=='botox' else srgb('#F6BFD2') if K=='nevoucasa' else srgb('#F3D2A0'); TCOR=srgb('#F6D3DE')
 def quim(t,si,a,b):
     q=[prog(t,i) if 0<i<7 else 0. for i in range(8)]; vis(MAN,True); [vis(o_,False) for o_ in P_.values()]; vis(PRENDE,False); vis(TES,False); vis(MAQ,False); y0=-54; ST={}
     for g in RIS: vis(g,False)
@@ -91,7 +91,7 @@ def quim(t,si,a,b):
         pr('rel',(1.25,-.9,3.9),.95,(0,0,.15*math.sin(t*1.5)),at)
         PONT[0].rotation_euler=(0,(t-a)*3.2,0); PONT[1].rotation_euler=(0,(t-a)*.4,0)
     if K=='nevoucasa':
-        am=PLAT*.50+AMA*.50; bc=PLAT*A((.97,.98,1.03)); col=np.repeat(np.repeat(am[None,None],VV.shape[0],0),NA,1); fr=np.full(VV.shape,.10); kk=lambda c:A(c)[None,None]*(1+.04*NOI[...,None])
+        am=PLAT*.50+AMA*.50; bc=np.clip(PLAT*A((1.03,1.05,1.11)),0,1); col=np.repeat(np.repeat(am[None,None],VV.shape[0],0),NA,1); fr=np.full(VV.shape,.10); kk=lambda c:A(c)[None,None]*(1+.04*NOI[...,None])
         if si==2: m=SW<q[2]*1.25; col=np.where(m[...,None],kk(ROX*.85+ESP*.15),col)
         if si==3: col=kk(ROX*.85+ESP*.15)+0.
         if si==4: m=SW<q[4]*2.4; col=np.where(m[...,None],kk(bc),kk(ROX*.85+ESP*.15)); cr_=(SW<(q[4]-.45)/.40)&(q[4]>.45)&(q[4]<.93); col=np.where(cr_[...,None],kk(PROD),col)

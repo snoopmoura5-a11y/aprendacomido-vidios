@@ -11,6 +11,7 @@ def LADO(f): return lambda v,ax:np.where(ax>MOI,f(v,ax),99.)
 M_='maq'; T_='tes'
 PHI=None
 LAT=lambda f:(lambda v,ax:np.where(PHI<118,f(v,ax),99.))
+SID=lambda f:(lambda v,ax:(lambda m,k:np.where(m<90,m+(40-m)*k,99.))(f(v,ax),(1-sm(PHI,34,52))*sm(v,.56,.70)))  # so lados e nuca: nao mexe na linha da testa (usar em degrade alto)
 TODO=lambda mm:(lambda v,ax:mm+0*v)
 FRT=lambda v,ax:np.where(v>.84,9+5*np.clip((60-PHI)/60,0,1),99.)
 TXT=lambda v,ax:np.where(v>.80,23+9*np.sin(PHI*.31)*np.sin(v*31),99.)
