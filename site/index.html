@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Moura Studio barbearia</title>
-<meta name="claude:search" content="Site cinematográfico de barbearia em português. Abre como cena de filme com um personagem animado ao fundo e ferramentas de barbeiro em 3D na frente; a máquina de corte se abre em camadas e mostra as peças de dentro; mostra um degradê sendo feito conforme a pessoa rola a tela, apresenta os serviços em cenas de tela cheia e termina com o contato no Instagram. Barbershop landing page, movie-style scroll site.">
+<meta name="claude:search" content="Site cinematográfico de barbearia em português. Abre como cena de filme com um personagem animado ao fundo e ferramentas de barbeiro em 3D na frente; cada ferramenta (máquina, acabamento, secador, tesoura, navalha e pente) se abre em camadas e mostra as peças de dentro; mostra um degradê sendo feito conforme a pessoa rola a tela, apresenta os serviços em cenas de tela cheia e termina com o contato no Instagram. Barbershop landing page, movie-style scroll site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -53,6 +53,7 @@ footer{position:relative;padding:22px max(5vw,18px);background:#000;font-size:15
 .sc,.sc:nth-child(even){background:linear-gradient(0deg,var(--a) 34%,#0000 60%),radial-gradient(circle at 50% 36%,var(--b),var(--a) 70%)}
 .sc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--a) 28%,#0000 46%)}
 .end .m{left:50%;right:auto;transform:translateX(-50%);bottom:-2%;height:56%}.end::after{background:linear-gradient(#07141a 24%,#07141a00 60%)}.end .t{top:84px;bottom:auto}}
+.hs,.film,.sc,.st{overflow:clip}
 </style></head><body>
 <header><b>Moura Studio</b><a class="btn" href="#agendar">Agendar</a></header>
 <main>
@@ -106,14 +107,14 @@ add(pole,new T.LatheGeometry(cap.slice().reverse(),64),chrome,0,1.78);add(pole,n
 /* maquina com as pecas de dentro */
 black.envMapIntensity=.3;black.color.set('#16181d');
 const cop=mt('#c8703a',.9,.35),grn=mt('#1f7a46',.1,.5),bat=mt('#2f8f5b',.15,.4),stl=mt('#c3c9d0',.9,.3),red2=redm;
-const maq=new T.Group(),P={},part=(k,x,y,z,ox,oy,oz)=>{const g=new T.Group();g.userData={c:[x,y,z],o:[ox,oy,oz]};g.position.set(x,y,z);maq.add(g);P[k]=g;return g};
+const maq=new T.Group(),PM={},PA={},PS={},PT={},PN={},PP={};let CG=maq,P=PM;const part=(k,x,y,z,ox,oy,oz)=>{const g=new T.Group();g.userData={c:[x,y,z],o:[ox,oy,oz]};g.position.set(x,y,z);CG.add(g);P[k]=g;return g};
 const half2=(k,s,ox,oy)=>{const g=part(k,0,0,0,ox,oy,-.5),o=new T.Shape(),R0=(q,w,h,r)=>{const x=w/2-r,y=h/2-r;q.absarc(x,y,r,0,Math.PI/2);q.absarc(-x,y,r,Math.PI/2,Math.PI);q.absarc(-x,-y,r,Math.PI,Math.PI*1.5);q.absarc(x,-y,r,Math.PI*1.5,Math.PI*2)};R0(o,1.27,3.22,.38);const hole=new T.Path();R0(hole,1.09,3.04,.3);o.holes.push(hole);
  add(g,new T.ExtrudeGeometry(o,{depth:.36,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:4,curveSegments:14}),black,0,0,s>0?.03:-.39);add(g,rbox(1.33,3.28,.16,.41),black,0,0,s*.44);return g};
 const F=half2('frente',1,-1.75,-1.0),K=half2('tras',-1,1.75,-1.0);
 add(F,rbox(.24,.95,.1,.09),gold,0,.45,.54);[0,1,2,3].forEach(i=>add(F,rbox(.8,.06,.06,.025),mt('#4a4f58',.5,.4),0,-.62-i*.2,.52));[[-.42,1.3],[.42,1.3],[0,-1.4]].forEach(p=>add(K,new T.CylinderGeometry(.07,.07,.05,20),stl,p[0],p[1],-.54,Math.PI/2));
 const lv=part('alavanca',.78,1.02,.05,1.05,1.75,0);add(lv,rbox(.3,.95,.3,.1),redm,0,0,0,0,0,-.18);add(lv,new T.CylinderGeometry(.07,.07,.5,20),stl,-.2,-.25,0,0,0,Math.PI/2);
 const hd=part('cabeca',0,1.62,0,0,2.35,0);add(hd,rbox(1.42,.62,1.08,.14),gold);[-1,1].forEach(q=>add(hd,new T.CylinderGeometry(.09,.09,.06,24),stl,q*.42,0,.55,Math.PI/2));
-const teeth=(g,n,h,m,z)=>{for(let i=0;i<n;i++)add(g,new T.BoxGeometry(1.24/n*.55,h,.09),m,-.62+(i+.5)*1.24/n,.17+h/2,z)};
+const teeth=(g,n,h,m,z,W=1.24,y0=.17)=>{for(let i=0;i<n;i++)add(g,new T.BoxGeometry(W/n*.55,h,.09),m,-W/2+(i+.5)*W/n,y0+h/2,z)};
 const lf=part('fixa',0,2.05,.16,0,4.1,.0);add(lf,rbox(1.3,.34,.2,.05),chrome);teeth(lf,20,.36,chrome,.03);[-1,1].forEach(q=>add(lf,new T.CylinderGeometry(.075,.075,.06,20),gold,q*.4,-.03,.12,Math.PI/2));
 const lm=part('movel',0,2.03,-.06,0,3.25,0);add(lm,rbox(1.1,.32,.16,.05),stl);teeth(lm,12,.28,stl,.02);
 const ex=part('eixo',0,1.12,0,0,1.5,0);add(ex,new T.CylinderGeometry(.24,.24,.16,40),mt('#e8e4da',.1,.4));add(ex,new T.CylinderGeometry(.07,.07,.34,20),stl,.11,.22);
@@ -121,47 +122,86 @@ const mo=part('motor',0,.5,0,0,.35,0);add(mo,new T.CylinderGeometry(.42,.42,.8,4
 const pl=part('placa',0,-.35,-.34,0,-1.0,0);add(pl,rbox(.86,1.15,.06,.04),grn);[[-.2,.25,.3,.26],[.22,.1,.18,.18],[-.12,-.25,.2,.14],[.2,-.32,.24,.2]].forEach(c=>add(pl,new T.BoxGeometry(c[2],c[3],.08),black,c[0],c[1],.06));[-.3,-.1,.1,.3].forEach(x=>add(pl,new T.CylinderGeometry(.035,.035,.03,14),gold,x,.47,.04,Math.PI/2));add(pl,new T.CylinderGeometry(.07,.07,.2,18),blue,.3,-.08,.13);
 const bt=part('bateria',0,-.95,.06,0,-2.35,0);add(bt,new T.CylinderGeometry(.33,.33,1.0,40),bat);add(bt,new T.CylinderGeometry(.335,.335,.16,40),mt('#fff6ee',.1,.5),0,.2);add(bt,new T.CylinderGeometry(.31,.31,.06,40),stl,0,.52);add(bt,new T.CylinderGeometry(.12,.12,.1,24),stl,0,.58);
 add(K,new T.CylinderGeometry(.16,.2,.3,24),black,0,-1.74);
-/* acabamento e secador */
-const aca=new T.Group();add(aca,rbox(.82,3.0,.7,.3),mt('#c9a04a',.95,.3));add(aca,rbox(.86,1.5,.74,.3),black,0,-.7);add(aca,rbox(.2,.42,.1,.08),redm,0,.45,.37);add(aca,rbox(1.0,.2,.3,.05),chrome,0,1.58);add(aca,rbox(1.3,.22,.16,.04),chrome,0,1.78,.06);for(let i=0;i<24;i++)add(aca,new T.BoxGeometry(.028,.2,.07),chrome,-.62+i*.054,1.97,.08);
-const sec=new T.Group(),lathe=p=>new T.LatheGeometry(p.map(q=>new T.Vector2(q[0],q[1])),56);add(sec,lathe([[0,-1.15],[.5,-1.12],[.74,-.9],[.78,-.4],[.66,.4],[.5,.95],[.46,1.0],[0,1.0]]),mt('#b51f2b',.25,.28),0,.75,0,0,0,Math.PI/2);add(sec,new T.CylinderGeometry(.36,.47,.62,48,1,true),new T.MeshStandardMaterial({color:'#17191d',roughness:.35,metalness:.3,side:2}),-1.3,.75,0,0,0,Math.PI/2);[.2,.34,.48].forEach(a=>add(sec,new T.TorusGeometry(a,.03,10,48),stl,1.17,.75,0,0,Math.PI/2));add(sec,rbox(.52,1.9,.46,.2),black,.25,-.75,0,0,0,.12);add(sec,rbox(.12,.4,.08,.05),gold,.1,-.35,.27);add(sec,new T.TorusGeometry(.7,.045,12,56),gold,.35,.75,0,0,Math.PI/2);
+/* acabamento */
+const motorzinho=(g,R,H)=>{add(g,new T.CylinderGeometry(R,R,H,44),stl);add(g,new T.CylinderGeometry(R+.008,R+.008,H*.42,44,1,true),cop);for(let i=0;i<18;i++)add(g,new T.BoxGeometry(.018,H*.42,.018),mt('#8a4520',.8,.4),(R+.01)*Math.cos(i*.349),0,(R+.01)*Math.sin(i*.349));add(g,new T.CylinderGeometry(.05,.05,.36,18),stl,0,H/2+.15);add(g,new T.CylinderGeometry(R*.4,R*.4,.08,24),black,0,H/2+.02)};
+const casca=(g,sg,W,H,D,rr,m)=>{const o=new T.Shape(),p=new T.Path(),c=(q,w,h,r)=>{const x=w/2-r,y=h/2-r;q.absarc(x,y,r,0,Math.PI/2);q.absarc(-x,y,r,Math.PI/2,Math.PI);q.absarc(-x,-y,r,Math.PI,Math.PI*1.5);q.absarc(x,-y,r,Math.PI*1.5,Math.PI*2)};c(o,W-.06,H-.06,rr);c(p,W-.2,H-.2,rr*.8);o.holes.push(p);const d=D/2-.1;add(g,new T.ExtrudeGeometry(o,{depth:d-.06,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:4,curveSegments:14}),m,0,0,sg>0?.03:-d+.03);add(g,rbox(W,H,.14,rr+.03),m,0,0,sg*(D/2-.07))};
+const aca=new T.Group();CG=aca;P=PA;{
+const f=part('frente',0,0,0,-1.45,-.7,-.3),b=part('tras',0,0,0,1.45,-.7,-.3);casca(f,1,.84,3.0,.72,.28,gold);casca(b,-1,.84,3.0,.72,.28,gold);add(f,rbox(.6,1.3,.06,.2),black,0,-.65,.38);[0,1,2,3,4].forEach(i=>add(f,rbox(.4,.045,.04,.018),gold,0,-.3-i*.17,.42));[[-.24,1.2],[.24,1.2],[0,-1.25]].forEach(p=>add(b,new T.CylinderGeometry(.055,.055,.05,18),stl,p[0],p[1],-.37,Math.PI/2));
+const bo=part('botao',0,.45,.4,-1.45,1.6,0);add(bo,rbox(.24,.46,.14,.1),redm);
+const lf=part('fixa',0,1.82,.1,0,3.95,0);add(lf,rbox(1.34,.24,.14,.04),chrome);teeth(lf,26,.22,chrome,.02,1.3,.11);[-1,1].forEach(q=>add(lf,new T.CylinderGeometry(.06,.06,.05,18),gold,q*.36,-.02,.09,Math.PI/2));
+const lm=part('movel',0,1.8,-.05,0,3.2,0);add(lm,rbox(1.04,.24,.12,.04),stl);teeth(lm,18,.18,stl,.01,1.0,.11);
+const su=part('suporte',0,1.58,0,0,2.45,0);add(su,rbox(.96,.26,.5,.08),chrome);add(su,rbox(.5,.3,.3,.06),black,0,-.06);
+const e=part('eixo',0,1.1,0,0,1.65,0);add(e,new T.CylinderGeometry(.19,.19,.14,36),mt('#e8e4da',.1,.4));add(e,new T.CylinderGeometry(.055,.055,.3,18),stl,.08,.2);
+motorzinho(part('motor',0,.5,0,0,.6,0),.27,.78);
+const pl=part('placa',0,-.3,-.2,0,-.65,0);add(pl,rbox(.5,.95,.05,.04),grn);[[-.08,.2,.2,.22],[.1,-.08,.16,.14],[-.08,-.28,.18,.12]].forEach(c=>add(pl,new T.BoxGeometry(c[2],c[3],.07),black,c[0],c[1],.05));[-.15,0,.15].forEach(x=>add(pl,new T.CylinderGeometry(.03,.03,.03,14),gold,x,.4,.03,Math.PI/2));
+const bt=part('bateria',0,-.85,.05,0,-2.0,0);add(bt,new T.CylinderGeometry(.24,.24,.95,36),bat);add(bt,new T.CylinderGeometry(.245,.245,.14,36),mt('#fff6ee',.1,.5),0,.2);add(bt,new T.CylinderGeometry(.1,.1,.1,20),stl,0,.52)}
+/* secador: o eixo do ar fica em x */
+const sec=new T.Group();CG=sec;P=PS;{
+const vm=mt('#b51f2b',.25,.28),esc=new T.MeshStandardMaterial({color:'#23262c',roughness:.4,metalness:.3,side:2}),pf=[[.62,-1.1],[.76,-.85],[.78,-.4],[.66,.4],[.5,.95],[.46,1.0]],lat=(p,a,l)=>new T.LatheGeometry(p.map(q=>new T.Vector2(q[0],q[1])),40,a,l),Z=Math.PI/2;vm.side=2;
+[['frente',-Math.PI/2,-1.65],['tras',Math.PI/2,1.65]].forEach(([k,a,oy])=>{const g=part(k,0,.75,0,-.2,oy,-.3);add(g,lat(pf,a,Math.PI),vm,0,0,0,0,0,Z);add(g,lat(pf.map(q=>[q[0]-.06,q[1]]),a,Math.PI),esc,0,0,0,0,0,Z);});
+const bo=part('bocal',-1.3,.75,0,-3.6,0,0);add(bo,new T.CylinderGeometry(.36,.47,.62,48,1,true),esc,0,0,0,0,0,Z);add(bo,new T.TorusGeometry(.47,.035,12,48),gold,.31,0,0,0,Z);add(bo,new T.TorusGeometry(.36,.03,12,48),stl,-.31,0,0,0,Z);
+const re=part('resistencia',-.5,.75,0,-2.35,0,0);[0,1,2,3].forEach(i=>{const pts=[];for(let q=0;q<=90;q++){const a=q/90*Math.PI*10;pts.push(new T.Vector3(-.36+q/90*.72,(.30+.035*Math.cos(a*3))*Math.cos(a+i*1.57),(.30+.035*Math.cos(a*3))*Math.sin(a+i*1.57)))}add(re,new T.TubeGeometry(new T.CatmullRomCurve3(pts),180,.016,6),new T.MeshStandardMaterial({color:'#e0702a',emissive:'#ff4a10',emissiveIntensity:.55,metalness:.6,roughness:.4}))});[0,1].forEach(i=>add(re,new T.BoxGeometry(.8,.5,.025),mt('#d9d2c0',.05,.7),0,0,0,i*Z));
+const mg=part('motor',.1,.75,0,-1.15,0,0),mm=new T.Group();mm.rotation.z=Z;mg.add(mm);motorzinho(mm,.3,.66);
+const he=part('helice',.55,.75,0,-.05,0,0);add(he,new T.CylinderGeometry(.14,.18,.24,28),black,0,0,0,0,0,Z);for(let i=0;i<7;i++){const w=new T.Group();w.rotation.x=i*Math.PI*2/7;he.add(w);add(w,rbox(.05,.44,.24,.02),mt('#e9edf2',.1,.4),0,.32,0,0,.7,0)}
+const gr=part('grade',1.12,.75,0,1.0,0,0);add(gr,new T.CylinderGeometry(.6,.6,.05,48),black,0,0,0,0,0,Z);[.2,.34,.48,.6].forEach(a=>add(gr,new T.TorusGeometry(a,.03,10,48),stl,.05,0,0,0,Z));
+const ca=part('cabo',.25,-.75,0,2.2,-.1,0);add(ca,rbox(.52,1.9,.46,.2),black,0,0,0,0,0,.12);add(ca,new T.CylinderGeometry(.09,.12,.3,18),black,.12,-1.05,0,0,0,.12);
+const bt=part('botao',.1,-.35,.27,3.05,-.1,0);add(bt,rbox(.16,.5,.12,.06),gold)}
 /* tesoura */
-const tes=new T.Group(),half=s=>{const g=new T.Group(),sh=new T.Shape();sh.moveTo(-.15,-.35);sh.lineTo(.13,-.35);sh.quadraticCurveTo(.2,1.2,.02,2.6);sh.quadraticCurveTo(-.12,1.4,-.15,-.35);const b=new T.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:true,bevelSize:.025,bevelThickness:.03,bevelSegments:3});add(g,b,chrome,0,0,s*.06-.025);
- const cu=new T.CatmullRomCurve3([[0,-.2],[-.04,-.8],[-.16,-1.3]].map(p=>new T.Vector3(p[0],p[1],s*.05)));add(g,new T.TubeGeometry(cu,24,.1,14),chrome);add(g,new T.TorusGeometry(.42,.1,18,48),gold,-.34,-1.72,s*.05);g.scale.x=s;g.rotation.z=s*-.24;tes.add(g);return g},h1=half(1),h2=half(-1);add(tes,new T.CylinderGeometry(.13,.13,.26,28),gold,0,0,0,Math.PI/2);
-/* pente ao fundo */
-const pen=new T.Group();add(pen,rbox(3,.42,.16,.12),blue);for(let i=0;i<24;i++)add(pen,rbox(.06,.95,.1,.025),blue,-1.38+i*.12,-.6);
-const nav=new T.Group();add(nav,rbox(.34,2.5,.24,.15),mt('#5a2a18',.1,.35),0,-1.15);add(nav,new T.CylinderGeometry(.15,.15,.34,28),gold,0,.12,0,Math.PI/2);const bl=add(nav,rbox(.62,2.5,.05,.05),chrome,.12,1.45);bl.rotation.z=-.06;add(nav,rbox(.12,2.42,.1,.04),mt('#aab2bb',1,.25),-.19,1.42,0,0,0,-.06);
-const items=[['Máquina',maq,1,0],['Acabamento',aca,1,.0],['Secador',sec,.95,.0],['Tesoura',tes,.95,.2],['Navalha',nav,.82,-.35],['Pente',pen,1.05,.45]],root=new T.Group();S.add(root);items.forEach(i=>{root.add(i[1]);i[1].scale.setScalar(.001);i[1].traverse(m=>{if(m.material&&m.material.metalness<.5)m.material.envMapIntensity=.7})});
-let cur=0,ry=.5,rx=.08,vy=0,drag=null,w=1,h=1,hand=false,ex0=0,sel='';
-$('tools').innerHTML=items.map((x,i)=>`<button data-i="${i}" aria-pressed="${!i}">${x[0]}</button>`).join('');
-const go=i=>{cur=i;vy=calm?0:.28;[...$('tools').children].forEach((k,q)=>k.setAttribute('aria-pressed',q===cur))};
-const say='Toque no nome de uma peça.',info=[['fixa','Lâmina fixa','Encosta no cabelo e segura os fios.',1],['movel','Lâmina móvel','Vai e volta bem rápido. É ela que corta.',0],['cabeca','Cabeça','Prende as lâminas no corpo.',0],['alavanca','Alavanca','Regula a altura do corte.',1],['eixo','Eixo','Vira o giro do motor em vai e vem.',0],['motor','Motor','Dá a força da máquina.',1],['placa','Placa','Controla a energia do motor.',0],['bateria','Bateria','Faz a máquina trabalhar sem fio.',1],['frente','Carcaça','Protege tudo que está dentro.',0]];
-$('hp').textContent=say;$('pc').innerHTML=info.map(x=>`<button data-k="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('');$('ln').innerHTML=info.map(()=>'<line/>').join('');
-const pb=[...$('pc').children],lines=[...$('ln').children];
-const mark=k=>{sel=sel===k?'':k;pb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===sel));$('hp').textContent=sel?info.find(x=>x[0]===sel)[2]:say};
+const tes=new T.Group();CG=tes;P=PT;const lam=(k,s,ox)=>{const p=part(k,0,0,0,ox,.1,0),g=new T.Group(),sh=new T.Shape();sh.moveTo(-.15,-.35);sh.lineTo(.13,-.35);sh.quadraticCurveTo(.2,1.2,.02,2.6);sh.quadraticCurveTo(-.12,1.4,-.15,-.35);add(g,new T.ExtrudeGeometry(sh,{depth:.05,bevelEnabled:true,bevelSize:.025,bevelThickness:.03,bevelSegments:3}),chrome,0,0,s*.06-.025);
+ const cu=new T.CatmullRomCurve3([[0,-.2],[-.04,-.8],[-.16,-1.3]].map(p=>new T.Vector3(p[0],p[1],s*.05)));add(g,new T.TubeGeometry(cu,24,.1,14),chrome);add(g,new T.TorusGeometry(.42,.1,18,48),gold,-.34,-1.72,s*.05);g.scale.x=s;p.add(g);return g},h1=lam('la',1,-1.25),h2=lam('lb',-1,1.25);{
+const pa=part('parafuso',0,0,.14,0,2.6,0);add(pa,new T.CylinderGeometry(.2,.2,.1,32),gold,0,0,0,Math.PI/2);add(pa,new T.BoxGeometry(.28,.045,.03),black,0,0,.05);add(pa,new T.CylinderGeometry(.075,.075,.3,20),stl,0,0,-.18,Math.PI/2);
+const ar=part('arruela',0,0,.02,0,1.7,0);add(ar,new T.TorusGeometry(.16,.055,12,36),stl);
+const po=part('porca',0,0,-.12,0,.85,0);add(po,new T.CylinderGeometry(.2,.2,.13,6),gold,0,0,0,Math.PI/2);add(po,new T.CylinderGeometry(.09,.09,.14,20),black,0,0,0,Math.PI/2);
+const ba=part('batente',0,-1.35,0,0,-.2,0);add(ba,new T.CylinderGeometry(.09,.09,.24,20),redm,0,0,0,0,0,Math.PI/2);
+const an=part('aneis',0,-1.72,0,0,-2.9,0);[-1,1].forEach(q=>add(an,new T.TorusGeometry(.31,.05,14,44),redm,q*.36,0,0))}
+/* navalha */
+const nav=new T.Group();CG=nav;P=PN;{const md=mt('#5a2a18',.1,.35);
+[['frente',.09,-1.4],['tras',-.09,1.4]].forEach(([k,z,ox])=>{const g=part(k,0,-1.15,z,ox,-1.1,0);add(g,rbox(.34,2.5,.1,.15),md);[-.95,.95].forEach(y=>add(g,new T.CylinderGeometry(.05,.05,.12,18),gold,0,y,0,Math.PI/2))});
+const pi=part('pino',0,.12,0,0,-.4,0);add(pi,new T.CylinderGeometry(.15,.15,.34,28),gold,0,0,0,Math.PI/2);add(pi,new T.CylinderGeometry(.06,.06,.36,18),black,0,0,0,Math.PI/2);
+const su=part('suporte',-.12,1.42,0,.75,2.2,0);add(su,rbox(.3,2.5,.14,.05),mt('#aab2bb',1,.25),0,0,0,0,0,-.06);
+const la=part('lamina',.16,1.45,0,-.75,2.2,0);add(la,rbox(.46,2.36,.04,.03),chrome,0,0,0,0,0,-.06);[-.7,0,.7].forEach(y=>add(la,rbox(.1,.34,.05,.04),black,-.05+y*.06,y,0,0,0,-.06));
+const tr=part('trava',-.12,.3,.1,0,-1.7,0);add(tr,rbox(.24,.6,.1,.08),redm)}
+/* pente */
+const pen=new T.Group();CG=pen;P=PP;{const g=part('dorso',0,0,0,0,2.3,0);add(g,rbox(3,.42,.16,.12),blue);add(g,rbox(1.1,.12,.03,.05),mt('#fff6ee',.1,.5),0,0,.09);
+const a=part('largos',-.75,-.6,0,-.75,1.0,0),b=part('finos',.72,-.6,0,.72,-.2,0),c=part('pontas',0,-1.07,0,0,-1.5,0);for(let i=0;i<9;i++){add(a,rbox(.09,.95,.1,.03),blue,-.64+i*.16);add(c,new T.SphereGeometry(.05,16,12),gold,-1.39+i*.16)}for(let i=0;i<18;i++){add(b,rbox(.045,.95,.09,.02),blue,-.66+i*.079);add(c,new T.SphereGeometry(.028,12,10),gold,.06+i*.079)}}
+const items=[
+{n:'Máquina',a:'a máquina',t:'A máquina por dentro',g:maq,P:PM,s:1,z:0,i:[['fixa','Lâmina fixa','Encosta no cabelo e segura os fios.',1],['movel','Lâmina móvel','Vai e volta bem rápido. É ela que corta.',0],['cabeca','Cabeça','Prende as lâminas no corpo.',0],['alavanca','Alavanca','Regula a altura do corte.',1],['eixo','Eixo','Vira o giro do motor em vai e vem.',0],['motor','Motor','Dá a força da máquina.',1],['placa','Placa','Controla a energia do motor.',0],['bateria','Bateria','Faz a máquina trabalhar sem fio.',1],['frente','Carcaça','Protege tudo que está dentro.',0]]},
+{n:'Acabamento',a:'o acabamento',t:'Acabamento por dentro',g:aca,P:PA,s:1,z:0,i:[['fixa','Lâmina fixa','Dentes finos, para chegar rente à pele.',1],['movel','Lâmina móvel','Corta no vai e vem, atrás da fixa.',0],['suporte','Suporte','Mantém as duas lâminas alinhadas.',1],['botao','Botão','Liga e desliga.',0],['eixo','Eixo','Leva o movimento do motor até a lâmina.',1],['motor','Motor','Menor e mais leve que o da máquina de corte.',1],['placa','Placa','Controla a energia do motor.',1],['bateria','Bateria','Deixa a mão livre, sem fio.',1],['frente','Carcaça','Corpo fino, para desenhar com firmeza.',0]]},
+{n:'Secador',a:'o secador',t:'O secador por dentro',g:sec,P:PS,s:.95,z:0,zo:-Math.PI/2,xo:.42,i:[['bocal','Bocal','Concentra o ar em um ponto só.',1],['resistencia','Resistência','Esquenta o ar que passa.',0],['motor','Motor','Gira a hélice.',1],['helice','Hélice','Puxa o ar e joga para a frente.',0],['grade','Grade','Por onde o ar entra. Precisa ficar limpa.',1],['frente','Carcaça','Fecha tudo e protege do calor.',0],['cabo','Cabo','Onde você segura.',0],['botao','Botão','Escolhe a força do vento e o calor.',1]]},
+{n:'Tesoura',a:'a tesoura',t:'A tesoura em partes',g:tes,P:PT,s:.95,z:.2,i:[['la','Lâmina fixa','Fica parada e apoia a mecha.',0],['lb','Lâmina móvel','É a que o polegar movimenta.',1],['parafuso','Parafuso','Regula o aperto da tesoura.',1],['arruela','Arruela','Deixa o movimento macio.',0],['porca','Porca','Trava o parafuso por trás.',1],['batente','Batente','Amortece quando a tesoura fecha.',0],['aneis','Anéis','Ajustam o encaixe dos dedos.',1]]},
+{n:'Navalha',a:'a navalha',t:'A navalha em partes',g:nav,P:PN,s:.82,z:-.35,i:[['lamina','Lâmina','Descartável: uma nova para cada cliente.',0],['suporte','Suporte','Segura a lâmina no lugar.',1],['pino','Pino','Faz a navalha abrir e fechar.',1],['trava','Trava','Prende a lâmina no suporte.',1],['frente','Cabo','Duas partes, que guardam a lâmina.',0]]},
+{n:'Pente',a:'o pente',t:'O pente em partes',g:pen,P:PP,s:1.05,z:.45,i:[['dorso','Dorso','Onde você segura. Dá firmeza.',1],['largos','Dentes largos','Desembaraçam e separam a mecha.',0],['finos','Dentes finos','Alinham o fio para o corte.',1],['pontas','Pontas','Arredondadas, para não arranhar.',0]]}],root=new T.Group();S.add(root);
+items.forEach(q=>{q.e=0;q.x=0;root.add(q.g);q.g.scale.setScalar(.001);q.g.traverse(m=>{if(m.material&&m.material.metalness<.5)m.material.envMapIntensity=.7})});
+let cur=0,ry=.5,rx=.08,vy=0,drag=null,w=1,h=1,hand=false,sel='',pb=[],lines=[];
+const say='Toque no nome de uma peça.';
+$('tools').innerHTML=items.map((x,i)=>`<button data-i="${i}" aria-pressed="${!i}">${x.n}</button>`).join('');
+const names=()=>{const q=items[cur];sel='';$('hx').firstElementChild.textContent=q.t;$('hp').textContent=say;$('pc').innerHTML=q.i.map(x=>`<button data-k="${x[0]}" aria-pressed="false">${x[1]}</button>`).join('');$('ln').innerHTML=q.i.map(()=>'<line/>').join('');pb=[...$('pc').children];lines=[...$('ln').children]};names();
+const mark=k=>{sel=sel===k?'':k;pb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===sel));$('hp').textContent=sel?items[cur].i.find(x=>x[0]===sel)[2]:say};
 $('pc').onclick=e=>{const b=e.target.closest('button');if(b)mark(b.dataset.k)};
-const hero=$('hero'),prog=()=>Math.min(1,Math.max(0,scrollY/(hero.offsetHeight-innerHeight)));
-const isOpen=()=>cur===0&&(hand||prog()>.12);
-$('op').onclick=()=>{const o=isOpen();if(cur)go(0);hand=!o;if(o&&prog()>.12)scrollTo({top:0,behavior:calm?'auto':'smooth'})};
-$('tools').onclick=e=>{const b=e.target.closest('button');if(b){hand=false;go(+b.dataset.i)}};
-let lp=0;addEventListener('scroll',()=>{const p=prog();if(p>.12&&lp<=.12&&cur)go(0);if(p<.02&&lp>=.02)hand=false;lp=p},{passive:true});
+const hero=$('hero'),prog=()=>Math.min(1,Math.max(0,scrollY/(hero.offsetHeight-innerHeight))),isOpen=()=>hand||prog()>.12;
+let was=null;const word=()=>{$('op').textContent=(isOpen()?'Fechar ':'Abrir ')+items[cur].a;$('op').setAttribute('aria-pressed',isOpen())};
+const go=i=>{if(i===cur)return;cur=i;vy=calm?0:.2;items[i].e=items[i].x=0;$('hs').classList.remove('lab');[...$('tools').children].forEach((k,q)=>k.setAttribute('aria-pressed',q===cur));names();word()};
+$('op').onclick=()=>{const o=isOpen();hand=!o;if(o&&prog()>.12)scrollTo({top:0,behavior:calm?'auto':'smooth'})};
+$('tools').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+let lp=0;addEventListener('scroll',()=>{const p=prog();if(p<.02&&lp>=.02)hand=false;lp=p},{passive:true});
 const gl=$('gl');gl.onpointerdown=e=>{drag=[e.clientX,e.clientY];gl.setPointerCapture(e.pointerId)};gl.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];vy=dx*.009;ry+=vy;rx=Math.max(-.6,Math.min(.6,rx+dy*.004));drag=[e.clientX,e.clientY]};gl.onpointerup=gl.onpointercancel=()=>drag=null;
 const size=()=>{w=gl.clientWidth;h=gl.clientHeight;if(!w)return;R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};new ResizeObserver(size).observe(gl);size();
-const V=new T.Vector3(),ease=x=>x*x*(3-2*x);let was=null;
+const V=new T.Vector3(),ease=x=>x*x*(3-2*x);
 const tick=t=>{requestAnimationFrame(tick);if(scrollY>hero.offsetHeight)return;t/=1000;const wide=w>760,vh=2*13*Math.tan(16*Math.PI/180),vw=vh*w/h,on=isOpen(),p=prog();
- const goal=on?(hand?1:Math.min(1,(p-.12)/.4)):0;ex0+=(goal-ex0)*(calm?1:.09);const e=ease(Math.min(1,Math.max(0,ex0)));
- if(on!==was){was=on;$('hs').classList.toggle('open',on);$('op').textContent=on?'Fechar a máquina':'Abrir a máquina';$('op').setAttribute('aria-pressed',on);if(!on&&sel)mark(sel)}
+ items.forEach((q,i)=>{const goal=i===cur&&on?(hand?1:Math.min(1,(p-.12)/.4)):0;q.x+=(goal-q.x)*(calm?1:.09);q.e=ease(Math.min(1,Math.max(0,q.x)));
+  for(const k in q.P){const g=q.P[k],u=g.userData;g.position.set(...u.c.map((c,n)=>c+(u.o[n]-c)*q.e));const s=i===cur&&(sel===k||(sel==='frente'&&k==='tras'))?1.16:1;g.scale.lerp(V.set(s,s,s),.15)}});
+ const e=items[cur].e;if(on!==was){was=on;$('hs').classList.toggle('open',on);word();if(!on&&sel)mark(sel)}
  const lab=on&&e>.9;$('hs').classList.toggle('lab',lab);
- if(!drag){if(on){ry=Math.atan2(Math.sin(ry),Math.cos(ry));ry+=((calm?.35:.35+.16*Math.sin(t*.7))-ry)*.06}else if(!calm)ry+=.006;ry+=vy;vy*=.9}
- const o=.5+.5*Math.sin(t*(calm?0:2.2));h1.rotation.z=-.10-.22*o;h2.rotation.z=.10+.22*o;
- for(const k in P){const g=P[k],u=g.userData;g.position.set(...u.c.map((c,i)=>c+(u.o[i]-c)*e));const s=sel===k||(sel==='frente'&&k==='tras')?1.16:1;g.scale.lerp(V.set(s,s,s),.15)}
- if(!calm)lm.position.x+=.05*Math.sin(t*26);if(!calm)ex.rotation.y=t*9;
+ if(!drag){if(on){ry=Math.atan2(Math.sin(ry),Math.cos(ry));ry+=((calm?.35:.3+.16*Math.sin(t*.7))-ry)*.06}else if(!calm)ry+=.006;ry+=vy;vy*=.9}
+ const o=(.5+.5*Math.sin(t*(calm?0:2.2)))*(1-items[3].e);h1.rotation.z=-(.10*(1-items[3].e)+.22*o);h2.rotation.z=-h1.rotation.z;{const E=items[3].e,a=h1.rotation.z,c=Math.cos(a),q=Math.sin(a),X=(-.34*c+1.72*q)*(1-E)-.36*E,Y=(-.34*q-1.72*c+1.72)*(1-E);PT.aneis.children[0].position.set(X,Y,0);PT.aneis.children[1].position.set(-X,Y,0)}
+ if(!calm){const j=.05*Math.sin(t*26);PM.movel.position.x+=j;PA.movel.position.x+=j;PM.eixo.rotation.y=PA.eixo.rotation.y=t*9;PS.helice.rotation.x=t*7}
  const mx=wide?vw*.25:-vw*.15,my=wide?-vh*.16:-vh*.10,k=wide?.76:Math.min(.56,vw/6.2),kx=wide?.80:Math.min(.55,vw/6.6);
- const spot=wide?[[-.09,.10],[-.13,-.20],[.40,.24],[.43,-.12],[.06,-.30]]:[[-.36,.14],[.36,.17],[.37,-.03],[.34,-.20],[.07,-.215]];let q=0;
- items.forEach(([,g,s0,z0],i)=>{let s,x,y,z=0;if(i===cur){s=(k+(kx-k)*e)*s0;x=mx*(1-e)+(wide?vw*.10:0)*e;y=my*(1-e)+(wide?-.42*kx:-.22)*e;y+=calm?0:.06*Math.sin(t*1.1)*(1-e)}else{const v=spot[q++];x=v[0]*vw;y=v[1]*vh+(calm?0:.07*Math.sin(t*.9+i*2));s=(wide?.30:.21)*s0*(1-e)+.0005;z=-.5}
+ const spot=wide?[[-.09,.10],[-.13,-.20],[.40,.24],[.43,-.12],[.06,-.30]]:[[-.36,.14],[.36,.17],[.37,-.03],[.34,-.20],[.07,-.215]];let n=0;
+ items.forEach((q,i)=>{const g=q.g;let s,x,y,z=0;if(i===cur){s=k*q.s*(1-e)+kx*e;x=mx*(1-e)+(wide?vw*.10:0)*e;y=my*(1-e)+(wide?-.42*kx:-.22)*e;y+=calm?0:.06*Math.sin(t*1.1)*(1-e)}else{const v=spot[n++];x=v[0]*vw;y=v[1]*vh+(calm?0:.07*Math.sin(t*.9+i*2));s=(wide?.30:.21)*q.s*(1-e)+.0005;z=-.5}
   g.scale.lerp(V.set(s,s,s),.12);g.visible=g.scale.x>.01;g.position.lerp(V.set(x,y,z),.12);
-  if(i===cur)g.rotation.set(rx*(1-.4*e),ry,(z0-.2)*(1-e));else g.rotation.set(.15,(calm?.5:t*.5)+i,z0+.25)});
+  if(i===cur)g.rotation.set(rx*(1-.4*e)+(q.xo||0)*e,ry,(q.z-.2)*(1-e)+(q.zo||0)*e);else g.rotation.set(.15,(calm?.5:t*.5)+i,q.z+.25)});
  R.render(S,C);
- if(lab){const L=[],Rr=[];info.forEach((x,i)=>{P[x[0]].getWorldPosition(V).project(C);(x[3]?Rr:L).push([i,(V.x+1)*w/2,(1-V.y)*h/2])});
+ if(lab){const L=[],Rr=[];items[cur].i.forEach((x,i)=>{items[cur].P[x[0]].getWorldPosition(V).project(C);(x[3]?Rr:L).push([i,(V.x+1)*w/2,(1-V.y)*h/2])});
   [[L,0],[Rr,1]].forEach(([A,side])=>{A.sort((a,b)=>a[2]-b[2]);let y=-99;A.forEach(a=>{y=Math.max(a[2],y+50);const b=pb[a[0]],bw=b.offsetWidth,left=side?(wide?w*.60+w*.17:w-bw-8):(wide?w*.60-w*.17-bw:8);b.style.left=left+'px';b.style.top=y+'px';const l=lines[a[0]];l.setAttribute('x1',side?left:left+bw);l.setAttribute('y1',y);l.setAttribute('x2',a[1]);l.setAttribute('y2',a[2])})})}
 };requestAnimationFrame(tick);
 }catch(e){$('gl').hidden=true;$('tools').hidden=$('op').hidden=true;$('hero').style.height='100svh'}
