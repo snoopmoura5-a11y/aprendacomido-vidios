@@ -54,13 +54,13 @@ def sethair(Lm,mask,lev=0.,foam=None):
     Lm=Lm*mask; th=np.where(mask,.004+.0105*np.clip(Lm,0,30)+.004*np.clip(Lm-30,0,80),-.05); th=th*(1+.10*NOI*(Lm>12))
     th=np.where(foam,.055+.02*NOI,th) if foam is not None else th; n=HN+A((0,.10,.55))*np.clip((Lm-12)/20,0,1)[...,None]*(VV>.75)[...,None]; P=HP+HN*th[...,None]*.75+n*th[...,None]*.25
     if lev is not 0.: P=P+lev
-    HAIR.data.vertices.foreach_set('co',(P if PAPEL else base_casca(P,th,mask,foam)).astype(np.float32).ravel()); k=np.clip(Lm/9,0,1)**(.55 if PAPEL else .95); k=np.where(mask,(.10 if PAPEL else .03)+.90*k,0); k=np.where(mask,k,np.maximum.reduce([np.roll(k,1,1),np.roll(k,-1,1),np.vstack([k[1:],k[-1:]]),np.vstack([k[:1],k[:-1]])]))[...,None]; c=SK_*(1-k)+HC_*k*(1+.12*NOI[...,None]); 
+    HAIR.data.vertices.foreach_set('co',(P if PAPEL else base_casca(P,th,mask,foam)).astype(np.float32).ravel()); k=np.clip(Lm/9,0,1)**.55 if PAPEL else np.clip(Lm/15,0,1)**.9; k=np.where(mask,(.10 if PAPEL else .03)+.90*k,0); k=np.where(mask,k,np.maximum.reduce([np.roll(k,1,1),np.roll(k,-1,1),np.vstack([k[1:],k[-1:]]),np.vstack([k[:1],k[:-1]])]))[...,None]; c=SK_*(1-k)+HC_*k*(1+.12*NOI[...,None]); 
     if foam is not None: c=np.where(foam[...,None],A((.95,.96,1.)),c)
     CO.data.foreach_set('color',np.concatenate([c,np.ones_like(k)],-1).astype(np.float32).ravel()); HAIR.data.update()
     if not PAPEL: FIO.poe(P,th,np.repeat(np.repeat(HC_[None,None],NE,0),NA,1),mask if foam is None else mask&~foam,0.,.22 if HC_[0]>.5 else 1.)
     return P
 def base_casca(P,th,mask,foam=None):
-    Q=np.where((mask&(th>0))[...,None],HP+(P-HP)*np.where(np.linalg.norm(P-HP-HN*th[...,None],axis=-1)>.12,.55,.30)[...,None],HP-HN*.05); return Q if foam is None else np.where(foam[...,None],P,Q)
+    Q=np.where((mask&(th>0))[...,None],HP+(P-HP)*np.where(np.linalg.norm(P-HP-HN*th[...,None],axis=-1)>.12,.55,.30)[...,None],HP-HN*.05)-HN*(.055*np.clip(1-th/.022,0,1)*(th>0))[...,None]; return Q if foam is None else np.where(foam[...,None],P,Q)
 # linhas-guia vermelhas
 def ponto(phi,v):
     """ponto na superficie: lado x>0, azimute phi (graus), altura v"""

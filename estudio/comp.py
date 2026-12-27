@@ -64,8 +64,8 @@ if K=='zero': LB=['CORTAR DO ZERO','O QUE VOCÊ PRECISA','PENTE 1  =  3 mm','PEN
 else:
     LB=[NM]+['']*(len(_p)-2)
     for n_,s_ in enumerate(passos.S[K]): LB[s_[0]]=f'{n_+1}   '+s_[3]
-    LB[-2]=NM+(' '+conf.A.PRONTO+'!' if conf.A and hasattr(conf.A,'PRONTO') else ' PRONTAS!' if K=='tcamadas' else ' PRONTA!' if K in('barba','selagem') else ' PRONTO!'); LB[-1]='@gersonbarber7_'
-    for q in range(len(LB)): LB[q]=LB[q] or 'NÃO CHEGA NA PELE' if K=='disfarcado' else LB[q] or 'DEGRADÊ BAIXO'
+    LB[-2]=NM+('' if conf.A and getattr(conf.A,'PRONTO',None)=='' else ' '+conf.A.PRONTO+'!' if conf.A and hasattr(conf.A,'PRONTO') else ' PRONTAS!' if K=='tcamadas' else ' PRONTA!' if K in('barba','selagem') else ' PRONTO!'); LB[-1]='@gersonbarber7_'
+    for q in range(len(LB)): LB[q]=LB[q] or 'NÃO CHEGA NA PELE' if K=='disfarcado' else LB[q] or getattr(conf.A,'EXTRA','DEGRADÊ BAIXO')
 TT=[(0 if q==0 else _p[q]+.02,_p[q+1]-.1,170 if q==0 else 735 if q==len(LB)-1 else 128,big(l,'#FFFFFF',(193,53,132,250) if q==len(LB)-1 else VD if q==len(LB)-2 else NG,72 if q in(0,len(LB)-1) else 54)) for q,l in enumerate(LB)]
 HI.clear()
 HI.update({k:'#FFD84A' for k in ('um','quatro','cinco','seis','sete','passo','social','low','fade','disfarçado','moicano','alavanca','tesoura','navalha','pomada','linha','contorno','três','erros','quinze','dias','mês','semana','degradê','foto','baixo','médio','alto','nevou','boné','quente','salva','comenta','barba','raspado','militar','mullet','navalhado','óleo','espuma','botox','selagem','reflexo','rótulo','proibido','anvisa','luva','touca','prancha')})

@@ -9,17 +9,19 @@ Todos os vídeos no estilo CINEMA (liso, cabelo fio a fio, barbearia ao fundo). 
 - [x] 26/12/2026 aula-barba.mp4 — "AULA 11 🧔 Barba do zero, passo a passo. Qual é a sua maior dificuldade na barba? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #barba #barbeiro #barbearia #barbeiroiniciante #barbaterapia"
 - [ ] aula-americano.mp4 — "AULA 18 💈 Corte americano do zero, passo a passo. Você prefere a franja curta ou comprida? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #corteamericano #barbeiro #barbearia #barbeiroiniciante #cortemasculino"
 
-## Refazer no estilo novo antes de postar (o mp4 em ../videos/ ainda é de PAPEL: não postar; rode `bash fazer.sh <nome>`, confira e mova para "Prontos")
+## Em produção no estilo CINEMA (nesta ordem de postagem)
+Só mover para "Prontos" depois de conferir voz, capa e folha e copiar o mp4 novo para ../videos/. Os mp4 de botox, selagem e reflexo que estão em ../videos/ ainda são de PAPEL: não postar esses.
+- [ ] aula-comece.mp4 — "AULA 19 💈 Quer ser barbeiro? Comece por aqui, passo a passo. Em qual passo você tá hoje? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #barbeiro #barbeiroiniciante #cursodebarbeiro #barbearia #cortemasculino"
 - [ ] aula-botox.mp4 — "AULA 15 💜 Botox capilar, passo a passo. Seu cabelo arma muito? Comenta aí! 👇 Siga sempre o rótulo e faça o teste de mecha. Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #botoxcapilar #cabelo #barbeiro #barbearia #barbeiroiniciante"
+- [ ] aula-marca.mp4 — "AULA 20 🔥 Como tirar a marca do degradê, passo a passo. A sua fica mais embaixo ou mais em cima? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #degrade #fade #barbeiro #barbeiroiniciante #barbearia"
+- [ ] aula-taper.mp4 — "AULA 21 ✂️ Taper fade do zero, passo a passo. Você prefere ele ou o degradê alto? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #taperfade #degrade #barbeiro #barbeiroiniciante #barbearia"
 - [ ] aula-selagem.mp4 — "AULA 16 🧡 Selagem capilar do zero, passo a passo. Você sabe a diferença entre selagem e botox? Comenta aí! 👇 Formol pra alisar é proibido: confira o rótulo. Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #selagem #selagemcapilar #barbeiro #barbearia #barbeiroiniciante"
+- [ ] aula-midfade.mp4 — "AULA 22 💈 Mid fade do zero, passo a passo. Você prefere o baixo, o médio ou o alto? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #midfade #degrade #barbeiro #barbeiroiniciante #barbearia"
 - [ ] aula-reflexo.mp4 — "AULA 17 ✨ Reflexo na touca, passo a passo. Você prefere mais aberto ou mais fechado? Comenta aí! 👇 Faça o teste de alergia e de mecha antes. Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #reflexo #reflexonatouca #barbeiro #barbearia #barbeiroiniciante"
 
-## Temas para produzir (numeração continua da AULA 19)
+## Temas para produzir (numeração continua da AULA 23)
 - [ ] manutenção do nevou em casa (vídeo de nevou foi o que mais rendeu)
-- [ ] mid fade (degradê médio)
 - [ ] high fade (degradê alto)
-- [ ] taper fade (só costeleta e nuca)
-- [ ] como tirar a marca do degradê
 - [ ] corte infantil: como cortar criança com calma
 - [ ] degradê com franja texturizada (crop)
 - [ ] topete (pompadour)

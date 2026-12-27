@@ -23,7 +23,7 @@ for p,g in zip(P,GAP):
     for (i0,_,s0),(i1,e1,_) in zip(anc,anc[1:]):
         z=np.array([0]+list(np.cumsum(wt[i0:i1])))/sum(wt[i0:i1])*(e1-s0)+s0
         for j in range(i0,i1): st[j],en[j]=z[j-i0],z[j-i0+1]
-    sh=p.replace('feide','fade').replace('bâz','buzz').replace('Múlet','Mullet').split()
+    sh=p.replace('feide','fade').replace('bâz','buzz').replace('Têiper','Taper').replace('têiper','taper').replace('Múlet','Mullet').split()
     for w,a_,b_ in zip(sh,st,en): W.append([w,round(t+a_,3),round(t+b_-.02,3)])
     PH.append([round(t,3),round(t+d,3)]); print(PH[-1],[f'{w[0]}@{w[1]:.2f}' for w in W[-len(ws):]],len(anc)-2)
     out+= [x,np.zeros(int(g*sr))]; t+=d+g
