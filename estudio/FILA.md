@@ -12,11 +12,11 @@ Todos os vídeos no estilo CINEMA (liso, cabelo fio a fio, barbearia ao fundo). 
 - [ ] aula-selagem.mp4 — "AULA 16 🧡 Selagem capilar do zero, passo a passo. Você sabe a diferença entre selagem e botox? Comenta aí! 👇 Formol pra alisar é proibido: confira o rótulo. Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #selagem #selagemcapilar #barbeiro #barbearia #barbeiroiniciante"
 - [ ] aula-comece.mp4 — "AULA 19 💈 Quer ser barbeiro? Comece por aqui, passo a passo. Em qual passo você tá hoje? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #barbeiro #barbeiroiniciante #cursodebarbeiro #barbearia #cortemasculino"
 - [ ] aula-marca.mp4 — "AULA 20 🔥 Como tirar a marca do degradê, passo a passo. A sua fica mais embaixo ou mais em cima? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #degrade #fade #barbeiro #barbeiroiniciante #barbearia"
+- [ ] aula-taper.mp4 — "AULA 21 ✂️ Taper fade do zero, passo a passo. Você prefere ele ou o degradê alto? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #taperfade #degrade #barbeiro #barbeiroiniciante #barbearia"
 
 ## Em produção no estilo CINEMA (nesta ordem de postagem)
 Só mover para "Prontos" depois de conferir voz, capa e folha e copiar o mp4 novo para ../videos/. O mp4 de reflexo que está em ../videos/ ainda é de PAPEL: não postar esse.
 Ordem de postagem combinada: americano 27/12, comece 28, botox 29, marca 30, taper 31, selagem 01/01, midfade 02, reflexo 03. Se o do dia não estiver pronto, posta o próximo pronto.
-- [ ] aula-taper.mp4 — "AULA 21 ✂️ Taper fade do zero, passo a passo. Você prefere ele ou o degradê alto? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #taperfade #degrade #barbeiro #barbeiroiniciante #barbearia"
 - [ ] aula-midfade.mp4 — "AULA 22 💈 Mid fade do zero, passo a passo. Você prefere o baixo, o médio ou o alto? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #midfade #degrade #barbeiro #barbeiroiniciante #barbearia"
 - [ ] aula-reflexo.mp4 — "AULA 17 ✨ Reflexo na touca, passo a passo. Você prefere mais aberto ou mais fechado? Comenta aí! 👇 Faça o teste de alergia e de mecha antes. Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #reflexo #reflexonatouca #barbeiro #barbearia #barbeiroiniciante"
 
