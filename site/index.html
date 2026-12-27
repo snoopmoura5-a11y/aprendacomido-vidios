@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Moura Studio barbearia</title>
+<meta name="claude:search" content="Site cinematográfico de barbearia em português. Abre como cena de filme com um personagem animado, mostra um degradê sendo feito conforme a pessoa rola a tela, apresenta os serviços em cenas de tela cheia e termina com o contato no Instagram. Barbershop landing page, movie-style scroll site.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--red:#c4202c;--white:#fff6ee;--night:#07141a;--sea:#123740}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--white);font:18px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,8vw,92px)}h2{font-size:clamp(40px,6.4vw,76px)}p{margin:0;max-width:44ch}
+a{color:inherit}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:6px;background:var(--red);color:#fff;font-weight:600;text-decoration:none}
+.btn:hover{background:#dc2c39}
+header{position:fixed;z-index:9;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:10px max(5vw,18px);background:linear-gradient(#07141ae6,#07141a00)}
+header b{font:400 24px/1 Anton,Impact,sans-serif}header .btn{min-height:44px;padding:0 18px;font-size:16px}
+.film,.sc{position:relative;height:100svh;min-height:600px;overflow:hidden}
+.bg{position:absolute;inset:-6%;background:url(img/fundo.webp) center 60%/cover}
+.m{position:absolute;bottom:-4%;right:5%;height:84%;width:auto}
+.film::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07141ae6,#07141a33 55%,#07141a00),linear-gradient(0deg,#07141a,#07141a00 26%)}
+.t{position:absolute;z-index:2;left:max(5vw,18px);bottom:12%;display:grid;gap:18px;justify-items:start;max-width:min(560px,48vw)}
+.cut{height:460vh;position:relative}.st{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(circle at 50% 42%,#2f6d74,var(--sea) 38%,var(--night) 75%)}
+#sq{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(100vw,80svh);aspect-ratio:1}
+.cap{position:absolute;left:0;right:0;bottom:7%;text-align:center;padding:0 18px;display:grid;gap:6px;justify-items:center}
+.bar{position:absolute;left:0;bottom:0;height:6px;background:var(--red);width:100%;transform-origin:0 0;transform:scaleX(0)}
+.sc{position:sticky;top:0;background:radial-gradient(circle at 72% 45%,var(--b),var(--a) 62%)}
+.sc:nth-child(even){background:radial-gradient(circle at 28% 45%,var(--b),var(--a) 62%)}
+.sc:nth-child(even) .m{right:auto;left:5%}.sc:nth-child(even) .t{left:auto;right:max(5vw,18px)}
+.sc .t{bottom:auto;top:50%;transform:translateY(-50%)}
+.ig{position:relative;background:var(--red);padding:clamp(64px,10vw,130px) max(5vw,18px)}
+.ig div{max-width:1180px;margin:auto;display:grid;gap:20px;justify-items:start}.ig .btn{background:var(--white);color:#7d0f1a}.ig h2{overflow-wrap:anywhere}
+.film.end{position:relative}.end .m{right:50%;transform:translateX(50%);height:62%;bottom:-3%}
+.end::after{background:linear-gradient(#07141a 18%,#07141a55 50%,#07141a00)}.end .t{left:0;right:0;top:92px;bottom:auto;max-width:none;justify-items:center;text-align:center;padding:0 18px}
+footer{position:relative;padding:22px max(5vw,18px);background:#000;font-size:15px}
+@media(max-width:760px){.m,.sc:nth-child(even) .m{left:50%;right:auto;transform:translateX(-50%);height:62%;bottom:27%}
+.film::after{background:linear-gradient(0deg,#07141a 24%,#07141a00 58%)}
+.t,.sc .t,.sc:nth-child(even) .t{left:18px;right:18px;top:auto;bottom:6%;transform:none;max-width:none;gap:12px}
+.sc,.sc:nth-child(even){background:linear-gradient(0deg,var(--a) 34%,#0000 60%),radial-gradient(circle at 50% 36%,var(--b),var(--a) 70%)}
+.sc::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--a) 28%,#0000 46%)}
+.end .m{left:50%;right:auto;transform:translateX(-50%);bottom:-2%;height:56%}.end::after{background:linear-gradient(#07141a 24%,#07141a00 60%)}.end .t{top:84px;bottom:auto}}
+</style></head><body>
+<header><b>Moura Studio</b><a class="btn" href="#agendar">Agendar</a></header>
+<main>
+<section class="film"><div class="bg" id="bg"></div><img class="m" id="mo" src="img/comece.webp" alt="Barbeiro animado da Moura Studio com máquina e pente" width="810" height="1020"><div class="t"><h1>Cada corte é uma cena</h1><p>Role a tela e veja o degradê acontecer.</p><a class="btn" href="#agendar">Agendar horário</a></div></section>
+<section class="cut" id="cut"><div class="st"><canvas id="sq" width="600" height="600" aria-label="Cabelo sendo cortado conforme a tela rola"></canvas><div class="cap"><h2 id="ch">Chegou assim</h2><p id="cp">Cabelo cheio, sem forma.</p></div><div class="bar" id="bar"></div></div></section>
+<section id="cenas"></section>
+<section class="ig"><div><h2>Os cortes de verdade estão no @gersonbarber7_</h2><p>Veja os trabalhos da barbearia e chame por lá.</p><a class="btn" href="https://www.instagram.com/gersonbarber7_/">Abrir o Instagram</a></div></section>
+<section class="film end" id="agendar"><div class="bg"></div><img class="m" src="img/taper.webp" alt="Barbeiro animado da Moura Studio" width="810" height="1020"><div class="t"><h2>Agora é a sua vez</h2><p>Chame no Instagram e marque seu horário.</p><a class="btn" href="https://www.instagram.com/gersonbarber7_/">Marcar pelo @gersonbarber7_</a></div></section>
+</main>
+<footer>Moura Studio. Personagem e cenas em animação 3D.</footer>
+<script>{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('cenas').innerHTML=[['marca','Degradê sem marca','Baixo, médio ou alto. A transição some na pele.','#4d0d18','#c33a4c'],['nevoucasa','Nevou','Branco de verdade, com matização para tirar o amarelo.','#22134f','#7a58cf'],['reflexo','Reflexo','Mechas puxadas na touca, fio por fio.','#0b3a37','#22958a'],['botox','Botox e selagem','Menos volume e fio alinhado.','#4d230a','#c9762e']].map(x=>`<article class="sc" style="--a:${x[3]};--b:${x[4]}"><img class="m" src="img/${x[0]}.webp" alt="Barbeiro animado, cena ${x[1]}" width="810" height="1020"><div class="t"><h2>${x[1]}</h2><p>${x[2]}</p></div></article>`).join('');
+const N=72,fr=[];let last=-1;const cx=$('sq').getContext('2d');
+const steps=[[0,'Chegou assim','Cabelo cheio, sem forma.'],[.2,'Pente 3','Tira o volume da lateral.'],[.38,'Sem pente','Marca a primeira linha.'],[.56,'Subindo','Pente 1, depois pente 2.'],[.76,'Sem marca','A ponta da máquina apaga tudo.'],[.93,'Mid fade pronto','Saiu assim.']];
+function film(){const r=$('cut').getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight))),y=scrollY;
+ if(!calm&&y<innerHeight)$('bg').style.transform=`translateY(${y*.35}px) scale(${1+y*.0002})`;
+ $('bar').style.transform=`scaleX(${p})`;
+ let n=Math.round(p*(N-1));while(n>0&&!(fr[n]&&fr[n].naturalWidth))n--;
+ if(n!==last&&fr[n]&&fr[n].naturalWidth){last=n;cx.clearRect(0,0,600,600);cx.drawImage(fr[n],0,0)}
+ const s=steps.filter(s=>s[0]<=p+.001).pop();if($('ch').textContent!=s[1]){$('ch').textContent=s[1];$('cp').textContent=s[2]}}
+addEventListener('scroll',film,{passive:true});addEventListener('resize',film);
+const j=document.createElement('script');j.src='seq.js';j.onload=()=>SEQ.forEach((u,i)=>{const m=new Image();m.onload=()=>{last=-1;film()};m.src=u;fr[i]=m});document.body.append(j);
+}</script></body></html>
