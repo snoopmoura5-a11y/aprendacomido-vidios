@@ -16,6 +16,7 @@ if K!='zero':
         for fn in(passos.U(13,.80),passos.FADE(.10,.60,0,11),passos.TOP(20)): Lm=np.minimum(Lm,fn(VV,ax))
     if K=='barba': Lm=np.minimum(L0,np.minimum(passos.U(10,.80)(VV,ax),passos.FADE(.13,.45,1.5,10)(VV,ax)))
     if K=='tcamadas': kb=sm(PHI,62,100)*sm(-hz,-.55,.25)*FULL; lev=(A((0,-.02,-1.))+HN*.10)*(kb*.24)[...,None]+(A((.35,-.30,.75))*(1+.35*np.sin(az*17))[None,:,None])*(sm(VV,.62,.95)*np.clip((.25-HP[...,1])/.8,0,1)*.36)[...,None]; Lm=np.where(kb>.3,np.maximum(Lm,20),Lm)
+    if K=='topete': lev=topete(1.)
     if K=='tclassico': lev=(A((.35,-.22,.75))*(1+.2*np.sin(az*17))[None,:,None])*(sm(VV,.62,.95)*np.clip((.2-HP[...,1])/.8,0,1)*.25)[...,None]
     if K=='mullet': kb=sm(PHI,105,130)*sm(-hz,-.45,.30)*IN0; lev=(A((0,-.03,-.62))+HN*.12)*kb[...,None]; Lm=np.where(PHI>112,np.maximum(Lm,24),Lm)
     if K=='moicano':

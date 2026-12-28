@@ -49,7 +49,7 @@ hm_=mat('hcor','#FFFFFF',.75,attr='Col'); f_=[(j*NA+i,j*NA+(i+1)%NA,(j+1)*NA+(i+
 HAIR=mesh('hsh',HP.reshape(-1,3),f_,hm_,MAN,True); CO=HAIR.data.color_attributes.new('Col','FLOAT_COLOR','POINT')
 SK_,HC_=srgb('#C4926B' if PAPEL else '#B27E59'),srgb('#2B2320')
 if not PAPEL:
-    HAIR.data.shade_smooth(); hf_=mat('fiocor','#FFFFFF',.36,attr='Col'); cmb=np.where((VV>.78)[...,None],A((.12,.80,.15)),A((0,.42,-.85))); cmb=np.where(((VV>.78)&(hy<-.25))[...,None],A((.75,-.15,.25)),cmb); FIO=Fios(HP,HN,cmb,52000,hf_,HAIR)
+    HAIR.data.shade_smooth(); hf_=mat('fiocor','#FFFFFF',.36,attr='Col'); cmb=np.where((VV>.78)[...,None],A((.12,.80,.15)),A((0,.42,-.85))); cmb=np.where(((VV>.78)&(hy<-.25))[...,None],A((0,.55,.80) if K=='topete' else (.75,-.15,.25)),cmb); FIO=Fios(HP,HN,cmb,52000,hf_,HAIR)
 def sethair(Lm,mask,lev=0.,foam=None):
     Lm=Lm*mask; th=np.where(mask,.004+.0105*np.clip(Lm,0,30)+.004*np.clip(Lm-30,0,80),-.05); th=th*(1+.10*NOI*(Lm>12))
     th=np.where(foam,.055+.02*NOI,th) if foam is not None else th; n=HN+A((0,.10,.55))*np.clip((Lm-12)/20,0,1)[...,None]*(VV>.75)[...,None]; P=HP+HN*th[...,None]*.75+n*th[...,None]*.25
@@ -104,6 +104,8 @@ def corte(cur,fn,q,topo):
         x=q; fr=1-VV*0; pos=(hy+.95)/1.9; m=pos<x; return np.where(m,new,cur),('t',-0.95+1.9*x)
     u=q*NS; j=int(u); fz=u-j; fz=min(1,fz/.8); vm=float(np.max(np.where(new<cur-.5,VV,0))); vv=fz*(vm+.03)
     m=(PHI<SL[j])|((PHI<SL[j+1])&(VV<vv)); return np.where(m,new,cur),('l',(SL[j]+SL[j+1])/2,min(vv,vm))
+NAV=.50 if K=='navalhado' else getattr(conf.A,'NAV',None) if conf.A else None
+def topete(k): return A((0,-.10,1.))*(sm(VV,.76,.98)*np.clip((.45-hy)/1.1,0,1)*(1+.10*np.sin(az*17))[None]*.42*k)[...,None]
 QM=K in('botox','selagem','reflexo','nevoucasa')
 if QM: exec(open('quim.py').read())
 YA=[(0,-52)]
@@ -147,6 +149,7 @@ def state(t):
         cr=np.clip(1-ax/passos.MOI,0,1)
         if ex=='crista' and q>0: m=(hy+.95)/1.9<q; Lm=np.where((ax<passos.MOI)&m,20+26*cr,Lm)
         if ex=='levanta' and q>0: k=smooth(q,.45,.95); lev=(HN*.35+A((0,-.05,.9)))*((ax<passos.MOI+.02)*(.34*cr**.8)*k*IN1*np.clip((hz+.1)/.5,0,1))[...,None]
+    if K=='topete': lev=topete(smooth(prog(t,5),.1,.95))
     if K=='tcamadas':
         mask=FULL; q2=prog(t,2); done=PHI<58+130*q2; kb=sm(PHI,62,100)*sm(-hz,-.55,.25)*FULL; amp=np.where(done,.36,.66)-.14*smooth(prog(t,3),0,1)
         lev=(A((0,-.02,-1.))+HN*.10)*(kb*amp)[...,None]; Lm=np.where(kb>.3,np.maximum(Lm,20),Lm)
@@ -155,11 +158,11 @@ def state(t):
     if K=='mullet':
         q5=prog(t,5); kb=sm(PHI,110,130)*sm(-hz,-.45,.30)*IN0; lev=(A((0,-.03,-.62))+HN*.04)*(kb*(1-.16*sm(q5,.1,.9)))[...,None]+0.
         Lm=np.where(PHI>120,np.maximum(Lm,24),Lm); k6=smooth(prog(t,6),.5,.95); lev=lev+(HN*.2+A((0,-.02,.5)))*(sm(VV,.80,1.05)*np.clip(-HP[...,1]/.7,0,1)*.24*k6)[...,None]
-    if K=='navalhado' and ativo and ativo[0]=='navalha' and ativo[3]>0:
-        q=ativo[3]; reg_=(VV<.50)&IN1&(PHI>50)
+    if NAV and ativo and ativo[0]=='navalha' and ativo[3]>0:
+        q=ativo[3]; reg_=(VV<NAV)&IN1&(PHI>50)
         if q<.18: foam=reg_&(PHI<50+140*q/.18)
         else:
-            u=(q-.18)/.82*NS; j=min(int(u),NS-1); fz=min(1,(u-j)/.8); vv=.50*(1-fz); foam=reg_&~((PHI<SL[j])|((PHI<SL[j+1])&(VV>vv))); nav=((SL[j]+SL[j+1])/2,max(.04,vv))
+            u=(q-.18)/.82*NS; j=min(int(u),NS-1); fz=min(1,(u-j)/.8); vv=NAV*(1-fz); foam=reg_&~((PHI<SL[j])|((PHI<SL[j+1])&(VV>vv))); nav=((SL[j]+SL[j+1])/2,max(.04,vv))
     P=sethair(Lm,mask,lev,foam); vis(MAN,True); 
     for g in GUIA.values(): vis(g,False)
     for g in RIS: vis(g,False)
@@ -195,6 +198,11 @@ def state(t):
             TES.matrix_basis=Matrix.Translation(Vector(p+n*.38+A((0,0,-.40))+tg*.55))@Matrix((Vector((0,0,1)),Vector(nn),Vector(-tg))).transposed().to_4x4()@Matrix.Scale(.85,4); o_=.10+.25*abs(math.sin(t*8)); TA.rotation_euler=(0,o_,0); TB.rotation_euler=(0,-o_,0); y0=-54-70*smooth(ph_,80,165)
         elif tl=='finaliza':
             e=P_['pomada']; vis(e,q>0); e.parent=None; e.location=(1.35,-.6,2.55); e.scale=(.9*pop(t,T_[si]+.5,.35)+.001,)*3; e.rotation_euler=(.1,0,.3*math.sin(t*2)); y0=-54+30*math.sin((t-a)*1.4)
+        elif tl=='mostra':
+            vis(MAQ,q>0); MAQ.parent=None; MAQ.matrix_basis=Matrix.Translation((1.32,-.6,3.0+.05*math.sin(t*2)))@Matrix.Rotation(-.25+.12*math.sin(t*1.8),4,'Y')@Matrix.Scale(.95*pop(t,T_[si]+.5,.35)+.001,4); y0=-40
+        elif tl=='olha': y0=-54-50*math.sin((t-a)*1.5)
+        elif tl=='secador' and q>0:
+            e=P_['sec']; vis(e,True); e.parent=None; e.location=(1.22+.08*math.sin(t*3),-.7,3.35+.10*math.sin(t*2.2)); e.scale=(.62*pop(t,T_[si]+.45,.35)+.001,)*3; e.rotation_euler=(0,.25+.10*math.sin(t*3),2.6); y0=-40
         elif tl=='tespente' and info and info[0]=='l':
             p,n=at(info[1],max(.05,info[2])); vis(TES,True); TES.parent=MAN; up_=A((0,0,1.)); up_=up_-n*(up_@n); up_/=np.linalg.norm(up_); tg=np.cross(up_,n); xx,yy,zz_=Vector(up_),Vector(n),Vector(-tg)
             TES.matrix_basis=Matrix.Translation(Vector(p+n*.34+tg*.55))@Matrix((xx,yy,zz_)).transposed().to_4x4()@Matrix.Scale(.85,4); o_=.10+.25*abs(math.sin(t*8)); TA.rotation_euler=(0,o_,0); TB.rotation_euler=(0,-o_,0)
