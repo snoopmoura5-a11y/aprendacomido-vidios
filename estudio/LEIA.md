@@ -22,3 +22,4 @@ Faz vídeos 3D verticais (1080x1920, ~40 s) com o personagem da Moura Studio.
 5. Copie `final.mp4` para `../videos/aula-<nome>.mp4` e a capa para `../ref/capa-aula-<nome>.jpg`; commit e push.
 6. Poste pela URL raw do GitHub depois de confirmar que ela responde e é igual ao arquivo. Legenda no modelo da `FILA.md`.
 7. Marque na `FILA.md`, commit e push.
+- `CABECA=.83` no roteiro encolhe só a cabeça do cliente na montagem (cabelo alto ou tesoura no topo não ficam atrás da placa).

@@ -101,6 +101,7 @@ def capa_telas():  # duas telas do site, uma de cada lado da cabeca
     for g,x,rot in((conf.A.CAPA_TELAS[0],-40,9),(conf.A.CAPA_TELAS[1],590,-9)):
         w,h=500,889; q=Image.open(g).convert('RGB').resize((w,h),Image.LANCZOS); b=Image.new('RGBA',(w+28,h+28)); ImageDraw.Draw(b).rounded_rectangle((0,0,w+27,h+27),44,fill=(12,14,17,255),outline=(96,104,112,255),width=3); b.paste(q,(14,14),_mk.resize((w,h))); R.append((b.rotate(rot,expand=True,resample=Image.BICUBIC),(x,520)))
     return R
+CAB=getattr(conf.A,'CABECA',1) if conf.A else 1
 CUTS=[0]+[x-.10 for x in _p[1:-1]]
 CP=Image.open(f'trab/{K}/capa.jpg').convert('RGB') if os.path.exists(f'trab/{K}/capa.jpg') else None
 def frame(i,src=None):
@@ -109,6 +110,8 @@ def frame(i,src=None):
     i-=NC; t=i/T.FPS; j=i//2*2 if PAPEL else i; im=bg(j/T.FPS); c=Image.open(src or next(p for p in(f'trab/{K}/q/{j:05d}.png',f'trab/{K}/q/{j:05d}.webp') if os.path.exists(p))).resize((W,H),Image.LANCZOS)
     if SITE and _p[1]-.1<=t<_p[-2]-.1:
         celular(im,i,dy=int(90*(1-ease((t-_p[1]+.1)/.4)))); k=.80; z=c.resize((int(W*k),int(H*k)),Image.LANCZOS); c=Image.new('RGBA',(W,H)); c.paste(z,((W-z.width)//2,OY))
+    if CAB<1 and _p[1]-.1<=t<_p[-1]-.1:  # encolhe so a cabeca do cliente (cabelo alto nao fica atras da placa)
+        r=(np.asarray(c.getchannel('A'))[1110:1155]>20).sum(1); y=1110+int(np.argmin(r)); q=c.crop((0,0,W,y)).resize((int(W*CAB),int(y*CAB)),Image.LANCZOS); z=Image.new('RGBA',(W,H)); z.paste(q,((W-q.width)//2,1132-int(1132*CAB))); z.alpha_composite(c.crop((0,y,W,H)),(0,y)); c=z
     al=c.getchannel('A'); s=al.resize((W//4,H//4)).filter(ImageFilter.GaussianBlur(7 if PAPEL else 14)).resize((W,H)).point(lambda v:int(v*.38)); im.paste((20,12,14),(22,34) if PAPEL else (0,26),s); im.paste(c,(0,0),c)
     im=im.filter(ImageFilter.UnsharpMask(1.6,50 if PAPEL else 35,2))
     for x in CUTS[1:]:
