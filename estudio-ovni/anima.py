@@ -21,7 +21,7 @@ def aplica(N, fps, efe, env=None, seed=0):
     alvo = efe.get('alvo')
     p0 = cam.location.copy(); fw = cam.matrix_world.to_quaternion() @ Vector((0, 0, -1)); lado = cam.matrix_world.to_quaternion() @ Vector((1, 0, 0))
     mov = efe.get('cam', 'aproxima'); A = efe.get('cam_amt', 1.0)
-    alv = Vector(cam.get('alvo', (p0 + fw * 10)[:])); Dd = (alv - p0).length * A
+    alv = Vector(cam.get('alvo', (p0 + fw * 10)[:])); Dd = min((alv - p0).length, 12) * A
     q0 = cam.rotation_euler.copy()
     for f in range(1, N + 1, 2):
         u = (f - 1) / max(1, N - 1); e = u * u * (3 - 2 * u)
@@ -50,10 +50,36 @@ def aplica(N, fps, efe, env=None, seed=0):
         elif n == 'ser': anima_pessoa(o, N, fps, rnd)
         elif n == 'ovo': anima_disco(o, N, fps, efe, rnd, gira=False)
         elif n == 'chumbo': anima_disco(o, N, fps, efe, rnd, gira=False)
+    anima_generico(N, fps)
+    arr = efe.get('arrasta')
+    if arr:
+        vel = Vector((arr[0], arr[1], 0))
+        for o in list(bpy.data.objects):
+            if o.parent is None and (o.name.split('.')[0] in ('trator', 'carro') or o.type == 'LIGHT' and o.data.type == 'SPOT'):
+                p0 = o.location.copy()
+                for f in range(1, N + 1, 3):
+                    u = (f - 1) / max(1, N - 1); o.location = p0 + vel * u + Vector((0, 0, 0.02 * math.sin(f * 1.3)))
+                    o.keyframe_insert('location', frame=f)
     for o in bpy.data.objects:
         if o.animation_data and o.animation_data.action:
             for fc in o.animation_data.action.fcurves if hasattr(o.animation_data.action, 'fcurves') else []:
                 for kp in fc.keyframe_points: kp.interpolation = 'BEZIER'
+
+def desl(o, u, t):
+    m = o.get('mov')
+    if not m: return Vector((0, 0, 0))
+    b = o.get('bob', 0.0)
+    return Vector(tuple(m)) * u + Vector((0, 0, b * math.sin(t * 2.0 + len(o.name))))
+
+TRATADOS = ('tonico', 'vaca', 'disco', 'et', 'pessoa', 'carro', 'duende', 'ser', 'ovo', 'chumbo')
+
+def anima_generico(N, fps):
+    for o in list(bpy.data.objects):
+        if o.get('mov') is None or o.name.split('.')[0] in TRATADOS: continue
+        p0 = o.location.copy()
+        for f in range(1, N + 1, 2):
+            t = (f - 1) / fps; u = (f - 1) / max(1, N - 1)
+            o.location = p0 + desl(o, u, t); o.keyframe_insert('location', frame=f)
 
 def filho(g, nome):
     for c in g.children:
@@ -61,7 +87,7 @@ def filho(g, nome):
     return None
 
 def anima_tonico(g, N, fps, efe, env, rnd):
-    narr = g.get('sentado', 0) == 1
+    narr = g.get('sentado', 0) == 1 and 'cadeira' in bpy.data.objects
     cab = filho(g, 'cabeca'); be = filho(g, 'braco_e'); bd = filho(g, 'braco_d'); pe = filho(g, 'perna_e'); pd = filho(g, 'perna_d')
     boca = None
     if cab:
@@ -86,14 +112,16 @@ def anima_tonico(g, N, fps, efe, env, rnd):
             boca.scale = (bs.x, bs.y * (0.9 + 0.2 * a), bs.z * (0.3 + 1.6 * a)); boca.keyframe_insert('scale', frame=f)
         if anda:
             dx, dy = anda; e = u
-            g.location = p0 + Vector((dx * e, dy * e, 0.06 * abs(math.sin(t * 7))))
+            g.location = p0 + Vector((dx * e, dy * e, 0.06 * abs(math.sin(t * 7)))) + desl(g, u, t)
             sw = 0.5 * math.sin(t * 7)
             if pe: pe.rotation_euler = (0, sw, 0); pe.keyframe_insert('rotation_euler', frame=f)
             if pd: pd.rotation_euler = (0, -sw, 0); pd.keyframe_insert('rotation_euler', frame=f)
             if be and not efe.get('lanterna_fixa'): be.rotation_euler = (0, -sw * 0.7, 0); be.keyframe_insert('rotation_euler', frame=f)
             if bd: bd.rotation_euler = (0, sw * 0.7, 0); bd.keyframe_insert('rotation_euler', frame=f)
         else:
-            g.location = p0 + Vector((0, 0, 0.015 * math.sin(t * 2.2 + ph))); 
+            arr = efe.get('arrasta') if not narr or 'cadeira' not in bpy.data.objects else None
+            off = Vector((arr[0], arr[1], 0)) * u if efe.get('arrasta') else Vector((0, 0, 0))
+            g.location = p0 + off + desl(g, u, t) + Vector((0, 0, 0.015 * math.sin(t * 2.2 + ph))); 
             if bd and (narr or efe.get('acena')):
                 bd.rotation_euler = (0.35 * math.sin(t * 3.0) if (narr and fala) else 0.25 * math.sin(t * 4), 0, 0); bd.keyframe_insert('rotation_euler', frame=f)
             if be and efe.get('varre'):
@@ -123,25 +151,30 @@ def anima_disco(g, N, fps, efe, rnd, gira=True):
         if efe.get('disco_vai'): p = p0 + Vector((u * u * 18, u * u * 10, u * u * 14))
         elif efe.get('disco_chega'): p = p0 + Vector(((1 - u) ** 2 * -14, (1 - u) ** 2 * 12, (1 - u) ** 2 * 10))
         else: p = p0 + Vector((0.4 * math.sin(t * 0.7), 0, dz))
-        g.location = p; g.keyframe_insert('location', frame=f)
+        g.location = p + desl(g, u, t); g.keyframe_insert('location', frame=f)
         if gira: g.rotation_euler = (r0.x + 0.05 * math.sin(t * 1.4), r0.y, r0.z + t * 1.5); g.keyframe_insert('rotation_euler', frame=f)
 
 def anima_et(g, N, fps, rnd):
     p0 = g.location.copy(); ph = rnd.random() * 6; r0 = g.rotation_euler.z
     for f in range(1, N + 1):
         t = (f - 1) / fps
-        g.location = p0 + Vector((0, 0, 0.12 * abs(math.sin(t * 3 + ph)))); g.rotation_euler.z = r0 + 0.25 * math.sin(t * 1.5 + ph)
+        u = (f - 1) / max(1, N - 1)
+        g.location = p0 + desl(g, u, t) + Vector((0, 0, 0.12 * abs(math.sin(t * 3 + ph)))); g.rotation_euler.z = r0 + 0.25 * math.sin(t * 1.5 + ph)
         g.keyframe_insert('location', frame=f); g.keyframe_insert('rotation_euler', frame=f)
 
 def anima_pessoa(g, N, fps, rnd):
     p0 = g.location.copy(); ph = rnd.random() * 6; r0 = g.rotation_euler.z
     for f in range(1, N + 1, 2):
         t = (f - 1) / fps
-        g.location = p0 + Vector((0, 0, 0.02 * math.sin(t * 2.5 + ph))); g.rotation_euler.z = r0 + 0.35 * math.sin(t * 0.6 + ph)
+        u = (f - 1) / max(1, N - 1)
+        if g.get('mov'):
+            g.location = p0 + desl(g, u, t) + Vector((0, 0, 0.07 * abs(math.sin(t * 9 + ph)))); g.rotation_euler.z = r0
+        else:
+            g.location = p0 + Vector((0, 0, 0.02 * math.sin(t * 2.5 + ph))); g.rotation_euler.z = r0 + 0.35 * math.sin(t * 0.6 + ph)
         g.keyframe_insert('location', frame=f); g.keyframe_insert('rotation_euler', frame=f)
 
 def anima_carro(g, N, fps, efe):
     p0 = g.location.copy(); rz = g.rotation_euler.z; d = efe.get('carro_anda', 0)
     for f in (1, N):
         u = (f - 1) / max(1, N - 1)
-        g.location = p0 + Vector((math.cos(rz) * d * u, math.sin(rz) * d * u, 0)); g.keyframe_insert('location', frame=f)
+        g.location = p0 + Vector((math.cos(rz) * d * u, math.sin(rz) * d * u, 0)) + desl(g, u, 0); g.keyframe_insert('location', frame=f)

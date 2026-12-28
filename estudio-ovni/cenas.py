@@ -12,7 +12,7 @@ def varanda(boca='aberta', olhos='normal', braco=False, extra=None, lua=True):
     C.luz_ponto((3, -10, 3), (0.7, 0.75, 1.0), 260, 2)
     for x in (-9, 9): C.arvore((x, 6, 0), 1.3, seed=x)
     if extra: extra()
-    C.camera((2.2, -10.5, 2.4), (-0.9, -4.4, 1.85), lente=42)
+    C.camera((1.6, -8.6, 2.1), (-1.0, -4.4, 1.75), lente=40)
 
 # ------------------------------------------------------------------ 1) O DESENHO NO TRIGO
 CIRC = [(0, 0, 0, 3.2), (0, 0, 5.2, 6.4), (9.5, 0, 0, 1.6), (-9.5, 0, 0, 1.6), (0, 9.5, 0, 1.6), (0, -9.5, 0, 1.6),
@@ -373,7 +373,7 @@ AVB = dict(camisa=(0.85, 0.82, 0.7), chapeu='palha', bigode=False, pele_cor=(0.7
 def v_trator():
     C.ceu_noite(); C.chao(cor=(0.35, 0.22, 0.12)); C.montanhas()
     C.trator((0, 0, 0), rot=R(20))
-    C.tonico((-0.85, -0.05, 1.05), rot=R(20), sentado=True, **AVB)
+    C.tonico((-0.85, -0.05, 0.85), rot=R(20), sentado=True, **AVB)
     C.luz_spot((1.6, 0.6, 1.25), (12, 5, 0), (1, .95, .8), 1500, ang=50)
     C.camera((3.5, -7.5, 2.0), (0, 0, 1.3), lente=32)
 
