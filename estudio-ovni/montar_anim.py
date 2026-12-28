@@ -221,7 +221,7 @@ if __name__ == '__main__':
         frame(float(sys.argv[4])).save(f'{D}/teste_anim.jpg', quality=88); sys.exit()
     t0, t1 = float(sys.argv[2]), float(sys.argv[3]); out = f'{D}/va_{int(t0 * 100):06d}.mp4'
     p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                          '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+                          '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
     n0 = round(t0 * FPS); n1 = round(t1 * FPS)
     for n in range(n0, n1): p.stdin.write(frame(n / FPS).tobytes())
     p.stdin.close(); p.wait(); print('OK', out)

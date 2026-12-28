@@ -34,7 +34,7 @@ def va_fuga():
     C.camera((0, -14, 2.0), (0, -3, 1.2), lente=30)
 
 def va_militares():
-    tarde(); C.chao(cor=(0.3, 0.3, 0.3), ondas=0.1); B.cidade(22, seed=9, raio=(10, 45), evita=lambda x, y: abs(x) < 7)
+    tarde(); C.chao(cor=(0.3, 0.3, 0.3), ondas=0.1); B.cidade(22, seed=9, raio=(10, 45), evita=lambda x, y: abs(x) < 7 or math.hypot(x - 5.5, y + 9) < 14)
     B.caminhao((0, 4, 0), rot=R(-90)); B.caminhao((0, 16, 0), rot=R(-90))
     B.caminhao((-3.5, -6, 0), rot=R(-90), cor=(0.75, 0.08, 0.06), lona=False)
     for i in range(4): move(B.soldado((2.5 + (i % 2) * 1.1, -1 + i * 2.4, 0), rot=R(180), fuzil=True), (0, 0, 0))
