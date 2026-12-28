@@ -55,7 +55,8 @@ def va_cidade():
     tarde(); C.chao(cor=(0.32, 0.34, 0.3), ondas=0.1); B.cidade(26, seed=11, raio=(14, 50))
     B.caixa_disco((0, 6, 0))
     for i in range(6): B.pessoa_br((-4 + i * 1.6, -3 + (i % 2), 0), rot=R(90 + random.Random(i).uniform(-30, 30)), camisa=[(.9, .3, .3), (.3, .6, .9), (.95, .85, .3), (.3, .8, .4), (.8, .5, .9), (1, .6, .2)][i], seed=i, celular=i % 2 == 0)
-    C.camera((6, -18, 3), (0, 6, 12), lente=24)
+    B.transito(y=-9.5, n=8, seed=7, dur=7.0)
+    C.camera((8, -21, 3.2), (0, 2, 6.5), lente=24)
 
 # ============================================================ NOITE DOS OVNIS 1986
 def _luzes(n=6, seed=3, centro=(0, 40, 22), raio=10, forca=12):
@@ -201,9 +202,9 @@ def mo_jogador():
     C.camera((0.8, -5.5, 1.5), (0, 2, 3.4), lente=26)
 
 def mo_fora():
-    C.ceu_noite(); C.chao(cor=(0.25, 0.25, 0.25), ondas=0.1); B.cidade(20, seed=3, raio=(8, 40), evita=lambda x, y: abs(x) < 6)
+    C.ceu_noite(); C.chao(cor=(0.25, 0.25, 0.25), ondas=0.1); B.cidade(20, seed=3, raio=(8, 40), evita=lambda x, y: abs(x) < 6 or abs(y - 6) < 6)
+    B.transito(y=6, n=8, seed=3, dur=8.0, postes=True)
     for i in range(4): B.pessoa_br((-2 + i * 1.3, -2 + (i % 2), 0), rot=R(90), camisa=[(.9, .3, .3), (.3, .6, .9), (.95, .85, .3), (.3, .8, .4)][i], seed=i)
-    for p in ((-5, -6), (5, 4), (-5, 14)): B.poste((p[0], p[1], 0))
     o = C.orb((0, 70, 30), (1, 1, 0.9), 200, r=4, luz=0)
     C.camera((3, -12, 1.8), (0, 30, 10), lente=26)
 

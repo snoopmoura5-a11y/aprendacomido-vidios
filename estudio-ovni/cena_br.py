@@ -79,7 +79,7 @@ def cidade(n=10, seed=4, raio=(18, 45), evita=None):
         a = rnd.uniform(0, 6.28); r = rnd.uniform(*raio); x, y = math.cos(a) * r, math.sin(a) * r
         if evita and evita(x, y): continue
         w, d, h = rnd.uniform(2.5, 4.5), rnd.uniform(2.5, 4), rnd.uniform(2.5, 6)
-        cubo((x, y, h / 2), (w, d, h / 2), mat('pred', rnd.choice(cores), 0.9), rot=(0, 0, rnd.uniform(0, 3)))
+        cubo((x, y, h / 2), (w, d, h / 2), predio_mat(rnd.choice(cores), rnd.random()), rot=(0, 0, rnd.uniform(0, 3)))
         cubo((x, y, h + 0.25), (w + 0.2, d + 0.2, 0.25), mat('telh', (0.6, 0.25, 0.15), 0.8), rot=(0, 0, 0))
 
 def torre_controle(loc):
@@ -251,3 +251,43 @@ def satelite(loc, esc=0.3, brilho=0):
     ob = [cubo((0, 0, 0), (0.6, 0.3, 0.1), m), cubo((0, 1.3, 0), (0.5, 0.9, 0.02), pn)]
     if brilho: ob.append(esfera((0, 0, 0), (0.25,) * 3, emissor('satb', (1, 1, 0.95), brilho), seg=8))
     return grupo('sat', ob, loc, 0, esc)
+
+
+# ---------------- prédios com janelas emissivas (geração procedural) ----------------
+def predio_mat(cor, sd):
+    m = bpy.data.materials.new('predio'); m.use_nodes = True; nt = m.node_tree; N = nt.nodes; L = nt.links
+    b = N['Principled BSDF']; b.inputs['Roughness'].default_value = 0.85
+    tc = N.new('ShaderNodeTexCoord'); sx = N.new('ShaderNodeSeparateXYZ'); L.new(tc.outputs['Object'], sx.inputs[0])
+    ad = N.new('ShaderNodeMath'); ad.operation = 'ADD'; L.new(sx.outputs['X'], ad.inputs[0]); L.new(sx.outputs['Y'], ad.inputs[1])
+    cx = N.new('ShaderNodeCombineXYZ'); L.new(ad.outputs[0], cx.inputs['X']); L.new(sx.outputs['Z'], cx.inputs['Y'])
+    br = N.new('ShaderNodeTexBrick'); br.offset = 0.0
+    br.inputs['Scale'].default_value = 3.2; br.inputs['Mortar Size'].default_value = 0.09; br.inputs['Brick Width'].default_value = 0.5; br.inputs['Row Height'].default_value = 0.6
+    br.inputs['Color1'].default_value = (1.0, 0.72, 0.35, 1); br.inputs['Color2'].default_value = (0.03, 0.04, 0.06, 1); br.inputs['Bias'].default_value = -0.25 + sd * 0.4
+    br.inputs['Mortar'].default_value = (*cor, 1); L.new(cx.outputs[0], br.inputs['Vector'])
+    L.new(br.outputs['Color'], b.inputs['Base Color']); L.new(br.outputs['Color'], b.inputs['Emission Color'])
+    inv = N.new('ShaderNodeMath'); inv.operation = 'SUBTRACT'; inv.inputs[0].default_value = 1.0; L.new(br.outputs['Fac'], inv.inputs[1])
+    mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = 3.0; L.new(inv.outputs[0], mu.inputs[0]); L.new(mu.outputs[0], b.inputs['Emission Strength'])
+    return m
+
+# ---------------- simulação de tráfego: rua, faixas, postes e carros com faróis ----------------
+def transito(y=-8.0, x0=-45, x1=45, n=8, seed=5, dur=8.0, larg=7.0, postes=True):
+    rnd = random.Random(seed)
+    asf = mat('asfalto', (0.07, 0.07, 0.08), 0.55); fx = mat('faixa', (0.95, 0.9, 0.6), 0.5)
+    cubo(((x0 + x1) / 2, y, 0.03), ((x1 - x0) / 2 + 10, larg / 2, 0.03), asf)
+    for x in range(int(x0) - 10, int(x1) + 10, 4): cubo((x, y, 0.065), (0.9, 0.08, 0.01), fx)
+    cubo(((x0 + x1) / 2, y - larg / 2 - 0.8, 0.1), ((x1 - x0) / 2 + 10, 0.8, 0.1), mat('calcada', (0.55, 0.53, 0.5), 0.9))
+    cubo(((x0 + x1) / 2, y + larg / 2 + 0.8, 0.1), ((x1 - x0) / 2 + 10, 0.8, 0.1), mat('calcada', (0.55, 0.53, 0.5), 0.9))
+    if postes:
+        for x in range(int(x0), int(x1) + 1, 14): poste((x, y + larg / 2 + 1.2, 0))
+    cores = [(0.8, 0.1, 0.1), (0.1, 0.25, 0.7), (0.9, 0.9, 0.92), (0.1, 0.1, 0.1), (0.85, 0.7, 0.1), (0.3, 0.55, 0.3)]
+    fr = emissor('farol', (1, 0.95, 0.8), 25); lt = emissor('lanterna', (1, 0.05, 0.03), 18)
+    for i in range(n):
+        sent = 1 if i % 2 == 0 else -1; vel = rnd.uniform(7, 11)
+        x = rnd.uniform(x0, x1) - sent * vel * dur * 0.5; yy = y - sent * larg / 4
+        m = mat('carro', rnd.choice(cores), 0.25, metal=0.6); v = mat('vid', (0.08, 0.1, 0.14), 0.05, metal=0.2); p = mat('pneu', (0.03, 0.03, 0.03), 0.8)
+        ob = [cubo((0, 0, 0.7), (2.0, 0.85, 0.4), m, bev=0.15), cubo((-0.2, 0, 1.3), (1.1, 0.78, 0.35), v, bev=0.12)]
+        for xx in (-1.3, 1.3):
+            for y2 in (-0.85, 0.85): ob.append(cil((xx, y2, 0.38), 0.38, 0.25, p, rot=(math.pi / 2, 0, 0), v=16))
+        for y2 in (-0.55, 0.55): ob.append(cubo((2.02, y2, 0.75), (0.03, 0.18, 0.1), fr)); ob.append(cubo((-2.02, y2, 0.8), (0.03, 0.2, 0.08), lt))
+        g = grupo('transito', ob, (x, yy, 0), 0 if sent > 0 else math.pi)
+        g['mov'] = [sent * vel * dur, 0, 0]

@@ -1,3 +1,4 @@
+import os
 # Biblioteca de cenários 3D da série "Causos do Seu Tonico" (Blender via bpy)
 import bpy, math, random, bmesh
 from mathutils import Vector, Euler
@@ -33,7 +34,31 @@ def mat(nome, cor, rough=0.8, emis=None, ei=0.0, alpha=1.0, metal=0.0):
         b.inputs['Emission Color'].default_value = (*emis, 1); b.inputs['Emission Strength'].default_value = ei
     if alpha < 1:
         b.inputs['Alpha'].default_value = alpha
+    elif os.environ.get('PBR', '1') == '1': pbr(m, b, cor, rough)
     return m
+
+def _sock(lst, ident):
+    for x in lst:
+        if x.identifier == ident: return x
+    raise KeyError(ident)
+
+def pbr(m, b, cor, rough):
+    # textura PBR procedural: variação de cor (sujeira), rugosidade irregular e relevo (bump) em coordenadas do objeto
+    nt = m.node_tree; N = nt.nodes; L = nt.links
+    tc = N.new('ShaderNodeTexCoord')
+    n1 = N.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 0.9; n1.inputs['Detail'].default_value = 4
+    n2 = N.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = 3.5; n2.inputs['Detail'].default_value = 6
+    n3 = N.new('ShaderNodeTexNoise'); n3.inputs['Scale'].default_value = 14; n3.inputs['Detail'].default_value = 8
+    for n in (n1, n2, n3): L.new(tc.outputs['Object'], n.inputs['Vector'])
+    mr = N.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = 0.8; mr.inputs['To Max'].default_value = 1.12
+    L.new(n1.outputs['Fac'], mr.inputs['Value'])
+    mx = N.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'; mx.inputs[0].default_value = 1.0
+    _sock(mx.inputs, 'A_Color').default_value = (*cor, 1)
+    L.new(mr.outputs['Result'], _sock(mx.inputs, 'B_Color')); L.new(_sock(mx.outputs, 'Result_Color'), b.inputs['Base Color'])
+    rr = N.new('ShaderNodeMapRange'); rr.inputs['To Min'].default_value = max(0.04, rough - 0.2); rr.inputs['To Max'].default_value = min(1, rough + 0.12)
+    L.new(n2.outputs['Fac'], rr.inputs['Value']); L.new(rr.outputs['Result'], b.inputs['Roughness'])
+    bp = N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.18; bp.inputs['Distance'].default_value = 0.02
+    L.new(n3.outputs['Fac'], bp.inputs['Height']); L.new(bp.outputs['Normal'], b.inputs['Normal'])
 
 def emissor(nome, cor, forca, alpha=None):
     m = bpy.data.materials.new(nome); m.use_nodes = True; nt = m.node_tree

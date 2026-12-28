@@ -38,13 +38,41 @@ for lin in PAL:
         if w[0][-1] in '.,!?:' : BLOCOS.append(cur); cur = []
     if cur: BLOCOS.append(cur)
 
+# ---------- color grading cinematográfico + bloom das luzes emissivas ----------
+def grade(im):
+    a = np.asarray(im).astype(np.float32) / 255.0
+    lum = a @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    # bloom: só o que brilha forte espalha luz
+    sm = im.resize((W // 4, H // 4), Image.BILINEAR)
+    sa = np.asarray(sm).astype(np.float32) / 255.0; sl = sa @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    br = sa * np.clip((sl - 0.62) / 0.38, 0, 1)[..., None]
+    bi = Image.fromarray((br * 255).astype(np.uint8))
+    b1 = np.asarray(bi.filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255.0
+    b2 = np.asarray(bi.filter(ImageFilter.GaussianBlur(22)).resize((W, H), Image.BILINEAR)).astype(np.float32) / 255.0
+    a = 1 - (1 - a) * (1 - np.clip(b1 * 0.55 + b2 * 0.6, 0, 1))
+    # split toning: sombras azul-petróleo, luzes quentes
+    sh = (1 - lum)[..., None] ** 2; hi = lum[..., None] ** 2
+    a = a + sh * np.array([-0.03, 0.035, 0.07], np.float32) * 0.9 + hi * np.array([0.06, 0.025, -0.04], np.float32)
+    # curva S + saturação
+    a = np.clip(a, 0, 1); a = a + 0.5 * (a - a * a) * (2 * a - 1)
+    a = np.clip((a - 0.04) / 0.94, 0, 1); a = 0.5 + (a - 0.5) * 1.16
+    g = (a @ np.array([0.2126, 0.7152, 0.0722], np.float32))[..., None]; a = g + (a - g) * 1.3
+    return Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+
+_GR = None
+def grao(im, t):
+    global _GR
+    if _GR is None: _GR = [np.random.RandomState(s).normal(0, 3.2, (H // 2, W // 2, 1)).astype(np.float32) for s in range(4)]
+    g = np.repeat(np.repeat(_GR[int(t * 30) % 4], 2, 0), 2, 1)
+    return Image.fromarray(np.clip(np.asarray(im).astype(np.float32) + g, 0, 255).astype(np.uint8))
+
 _cache = {}
 def quadro(i, j):
     j = max(1, min(NFR[i], j)); key = (i, j)
     if key in _cache: return _cache[key]
     f = f'{D}/anim/{i:02d}/{j:04d}.png'
     im = Image.open(f).convert('RGB').resize((W, H), Image.LANCZOS)
-    im = ImageEnhance.Color(im).enhance(1.25); im = ImageEnhance.Contrast(im).enhance(1.07)
+    im = grade(im)
     if len(_cache) > 6: _cache.clear()
     _cache[key] = im; return im
 
@@ -180,6 +208,7 @@ def frame(t):
         im = Image.blend(prev, im, tl / 0.2)
     if efe.get('cctv'): im = cctv(im, tl)
     if efe.get('flash') and tl < 0.5: im = Image.blend(im, Image.new('RGB', (W, H), (255, 255, 240)), 0.8 * (1 - tl / 0.5))
+    im = grao(im, t)
     im.paste((0, 0, 0), (0, 0), vinheta())
     d = ImageDraw.Draw(im)
     abertura(im, d, t)
