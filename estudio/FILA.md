@@ -18,13 +18,13 @@ Todos os vídeos no estilo CINEMA (liso, cabelo fio a fio, barbearia ao fundo). 
 - [ ] aula-nevoucasa.mp4 — "AULA 26 💜 Como manter o nevou branco em casa, passo a passo. O seu fica amarelo com quantos dias? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #animação #animação3d #historia #historiaanimada #finalinesperado #entretenimentoemdobro"
 - [ ] aula-highfade.mp4 — "AULA 23 🔥 High fade do zero, passo a passo. Você teria coragem de usar tão alto? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #animação #animação3d #historia #historiaanimada #finalinesperado #entretenimentoemdobro"
 - [ ] aula-alavanca.mp4 — "AULA 24 💈 Como usar a alavanca da máquina no degradê. Você usa mais aberta ou fechada? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #animação #animação3d #historia #historiaanimada #finalinesperado #entretenimentoemdobro"
+- [ ] aula-crop.mp4 — "AULA 25 ✂️ Corte crop com franja texturizada, passo a passo. Você usaria a franja curta assim? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #animação #animação3d #historia #historiaanimada #finalinesperado #entretenimentoemdobro"
 
 ## Em produção no estilo CINEMA (nesta ordem de postagem)
 Só mover para "Prontos" depois de conferir voz, capa e folha e copiar o mp4 novo para ../videos/.
 Ao postar: is_brand_organic true e is_ai_generated true (a voz e a animação são de IA; o TikTok pede o selo).
 2 vídeos por dia às ~17h40 (pedido de 27/12). Toda legenda termina com as 6 hashtags que ele mandou em 27/12: #animação #animação3d #historia #historiaanimada #finalinesperado #entretenimentoemdobro. O TikTok só conta as 5 primeiras; se recusar por causa disso, tirar a última e tentar mais uma vez.
 Ordem de postagem: 28/12 botox + marca; 29/12 taper + selagem; 30/12 midfade + reflexo; depois os novos, na ordem em que ficarem prontos.
-- [ ] aula-crop.mp4 — "AULA 25 ✂️ Corte crop com franja texturizada, passo a passo. Você usaria a franja curta assim? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #animação #animação3d #historia #historiaanimada #finalinesperado #entretenimentoemdobro"
 
 ## Temas para produzir (numeração continua da AULA 27)
 - [ ] corte infantil: como cortar criança com calma
