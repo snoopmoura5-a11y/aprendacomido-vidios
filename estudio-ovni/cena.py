@@ -140,7 +140,7 @@ def mira(o, alvo):
 
 def camera(loc, alvo, lente=35):
     bpy.ops.object.camera_add(location=loc); c = bpy.context.object; c.data.lens = lente
-    mira(c, alvo); bpy.context.scene.camera = c; c.data.clip_end = 600; return c
+    mira(c, alvo); bpy.context.scene.camera = c; c.data.clip_end = 600; c['alvo'] = list(alvo); return c
 
 # ---------------- terreno e plantação ----------------
 def chao(cor=(0.12, 0.28, 0.08), tam=400, ondas=1.2, buraco=None):
@@ -381,7 +381,33 @@ def tonico(loc=(0, 0, 0), rot=0.0, esc=1.0, pose='pe', boca='fechada', olhos='no
     else:
         ob.append(cil((0, 0, zh + 0.27), 0.62, 0.04, pa, v=32)); ob.append(cil((0, 0, zh + 0.42), 0.3, 0.3, pa, v=24, r2=0.26))
         ob.append(cil((0, 0, zh + 0.33), 0.305, 0.08, fa, v=24))
-    return grupo('tonico', ob, loc, rot, esc)
+    if boca == 'fechada':
+        ob.append(esfera((0.32, 0, zh - 0.25), (0.03, 0.085, 0.06), mat('boca', (0.35, 0.05, 0.05), 0.5), seg=12))
+    g = grupo('tonico', ob, (0, 0, 0), 0, 1.0)
+    rig_tonico(g, zt, sentado)
+    g.location = loc; g.rotation_euler = (0, 0, rot); g.scale = (esc, esc, esc); g['sentado'] = int(sentado)
+    return g
+
+def _pivo(g, nome, p, filhos):
+    e = bpy.data.objects.new(nome, None); bpy.context.collection.objects.link(e)
+    e.parent = g; e.location = p
+    for c in filhos:
+        c.parent = e; c.location = Vector(c.location) - Vector(p)
+    return e
+
+def rig_tonico(g, zt, sentado):
+    kids = list(g.children); cab, pe, pd, be, bd = [], [], [], [], []
+    for c in kids:
+        x, y, z = c.location
+        if c.data and c.data.materials and c.data.materials[0].name.startswith('boca'): c.name = 'boca'
+        if z > zt + 0.93: cab.append(c)
+        elif not sentado and z < zt - 0.06 and abs(y) < 0.3: (pe if y < 0 else pd).append(c)
+        elif abs(y) > 0.36 and z > zt - 0.05: (be if y < 0 else bd).append(c)
+    _pivo(g, 'cabeca', (0, 0, zt + 0.95), cab)
+    if pe: _pivo(g, 'perna_e', (0, -0.17, zt - 0.02), pe)
+    if pd: _pivo(g, 'perna_d', (0, 0.17, zt - 0.02), pd)
+    if be: _pivo(g, 'braco_e', (0.05, -0.45, zt + 0.78), be)
+    if bd: _pivo(g, 'braco_d', (0.05, 0.45, zt + 0.78), bd)
 
 def xadrez():
     m = bpy.data.materials.new('xadrez'); m.use_nodes = True; nt = m.node_tree; b = nt.nodes['Principled BSDF']
