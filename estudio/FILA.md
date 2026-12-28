@@ -19,6 +19,7 @@ Todos os vídeos no estilo CINEMA (liso, cabelo fio a fio, barbearia ao fundo). 
 - [ ] aula-highfade.mp4 — "AULA 23 🔥 High fade do zero, passo a passo. Você teria coragem de usar tão alto? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #animação #animação3d #historia #historiaanimada #finalinesperado #entretenimentoemdobro"
 - [ ] aula-alavanca.mp4 — "AULA 24 💈 Como usar a alavanca da máquina no degradê. Você usa mais aberta ou fechada? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #animação #animação3d #historia #historiaanimada #finalinesperado #entretenimentoemdobro"
 - [ ] aula-crop.mp4 — "AULA 25 ✂️ Corte crop com franja texturizada, passo a passo. Você usaria a franja curta assim? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #animação #animação3d #historia #historiaanimada #finalinesperado #entretenimentoemdobro"
+- [ ] aula-infantil.mp4 — "AULA 27 👦 Corte infantil sem choro, passo a passo. Seu filho fica quietinho ou dá trabalho? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #animação #animação3d #historia #historiaanimada #finalinesperado #entretenimentoemdobro"
 
 ## Em produção no estilo CINEMA (nesta ordem de postagem)
 Só mover para "Prontos" depois de conferir voz, capa e folha e copiar o mp4 novo para ../videos/.
@@ -26,7 +27,6 @@ Ao postar: is_brand_organic true e is_ai_generated true (a voz e a animação s�
 2 vídeos por dia às ~17h40 (pedido de 27/12). Toda legenda termina com as 6 hashtags que ele mandou em 27/12: #animação #animação3d #historia #historiaanimada #finalinesperado #entretenimentoemdobro. O TikTok só conta as 5 primeiras; se recusar por causa disso, tirar a última e tentar mais uma vez.
 Ordem de postagem: 29/12 taper + selagem; 30/12 midfade + reflexo; depois os novos, na ordem em que ficarem prontos.
 
-- [ ] aula-infantil.mp4 — "AULA 27 👦 Corte infantil sem choro, passo a passo. Seu filho fica quietinho ou dá trabalho? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #animação #animação3d #historia #historiaanimada #finalinesperado #entretenimentoemdobro"
 - [ ] aula-pezinho.mp4 — "AULA 28 📏 Pezinho na régua, passo a passo. Você prefere a nuca reta ou arredondada? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #animação #animação3d #historia #historiaanimada #finalinesperado #entretenimentoemdobro"
 - [ ] aula-erros.mp4 — "AULA 29 ❌ 6 erros que deixam o degradê marcado. Qual desses você já cometeu? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #animação #animação3d #historia #historiaanimada #finalinesperado #entretenimentoemdobro"
 - [ ] aula-topete.mp4 — "AULA 30 🔥 Topete do zero, passo a passo. Você usa mais alto ou mais baixo? Comenta aí! 👇 Quer aprender mais? Instagram: gersonbarber7_ | Animação feita com IA. #animação #animação3d #historia #historiaanimada #finalinesperado #entretenimentoemdobro"
