@@ -105,7 +105,7 @@ def corte(cur,fn,q,topo):
     u=q*NS; j=int(u); fz=u-j; fz=min(1,fz/.8); vm=float(np.max(np.where(new<cur-.5,VV,0))); vv=fz*(vm+.03)
     m=(PHI<SL[j])|((PHI<SL[j+1])&(VV<vv)); return np.where(m,new,cur),('l',(SL[j]+SL[j+1])/2,min(vv,vm))
 NAV=.50 if K=='navalhado' else getattr(conf.A,'NAV',None) if conf.A else None
-def topete(k): return A((0,-.10,1.))*(sm(VV,.76,.98)*np.clip((.45-hy)/1.1,0,1)*(1+.10*np.sin(az*17))[None]*.42*k)[...,None]
+def topete(k): return A((0,-.10,1.))*(sm(VV,.76,.98)*np.clip((.45-hy)/1.1,0,1)*(1+.10*np.sin(az*17))[None]*.29*k)[...,None]
 QM=K in('botox','selagem','reflexo','nevoucasa')
 if QM: exec(open('quim.py').read())
 if K=='topete': _q=open('quim.py').read().split('\ndef _pra')[0]; exec(_q); reg('sec',_sec)
@@ -200,10 +200,10 @@ def state(t):
         elif tl=='finaliza':
             e=P_['pomada']; vis(e,q>0); e.parent=None; e.location=(1.35,-.6,2.55); e.scale=(.9*pop(t,T_[si]+.5,.35)+.001,)*3; e.rotation_euler=(.1,0,.3*math.sin(t*2)); y0=-54+30*math.sin((t-a)*1.4)
         elif tl=='mostra':
-            vis(MAQ,q>0); MAQ.parent=None; MAQ.matrix_basis=Matrix.Translation((1.32,-.6,3.0+.05*math.sin(t*2)))@Matrix.Rotation(-.25+.12*math.sin(t*1.8),4,'Y')@Matrix.Scale(.95*pop(t,T_[si]+.5,.35)+.001,4); y0=-40
+            vis(MAQ,q>0); MAQ.parent=None; MAQ.matrix_basis=Matrix.Translation((1.48,-.6,2.95+.05*math.sin(t*2)))@Matrix.Rotation(-.25+.12*math.sin(t*1.8),4,'Y')@Matrix.Scale(.95*pop(t,T_[si]+.5,.35)+.001,4); y0=-40
         elif tl=='olha': y0=-54-50*math.sin((t-a)*1.5)
         elif tl=='secador' and q>0:
-            e=P_['sec']; vis(e,True); e.parent=None; zz_=Vector((.86,-.25,-.10+.18*math.sin(t*2.6))).normalized(); yy=Vector((0,0,-1)); yy=(yy-zz_*yy.dot(zz_)).normalized(); e.matrix_basis=Matrix.Translation((.72+.10*math.sin(t*3.1),-1.25,4.02+.08*math.sin(t*2.2)))@Matrix((yy.cross(zz_),yy,zz_)).transposed().to_4x4()@Matrix.Scale(.80*pop(t,T_[si]+.45,.35)+.001,4); y0=-40
+            e=P_['sec']; vis(e,True); e.parent=None; zz_=Vector((.86,-.25,-.10+.18*math.sin(t*2.6))).normalized(); yy=Vector((0,0,-1)); yy=(yy-zz_*yy.dot(zz_)).normalized(); e.matrix_basis=Matrix.Translation((1.0+.10*math.sin(t*3.1),-1.30,3.95+.08*math.sin(t*2.2)))@Matrix((yy.cross(zz_),yy,zz_)).transposed().to_4x4()@Matrix.Scale(.80*pop(t,T_[si]+.45,.35)+.001,4); y0=-40
         elif tl=='tespente' and info and info[0]=='l':
             p,n=at(info[1],max(.05,info[2])); vis(TES,True); TES.parent=MAN; up_=A((0,0,1.)); up_=up_-n*(up_@n); up_/=np.linalg.norm(up_); tg=np.cross(up_,n); xx,yy,zz_=Vector(up_),Vector(n),Vector(-tg)
             TES.matrix_basis=Matrix.Translation(Vector(p+n*.34+tg*.55))@Matrix((xx,yy,zz_)).transposed().to_4x4()@Matrix.Scale(.85,4); o_=.10+.25*abs(math.sin(t*8)); TA.rotation_euler=(0,o_,0); TB.rotation_euler=(0,-o_,0)
