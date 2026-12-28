@@ -115,7 +115,62 @@ def final(im, d, t):
     d.text((W / 2, y + 135), '+ SEGUIR', font=MONT(46, 'Black'), fill=(255, 255, 255), anchor='mm')
     d.text((W / 2, 1560), 'Fatos de reportagens. Animação e voz feitas com IA.', font=MONT(28, 'SemiBold'), fill=(235, 235, 235), anchor='mm', stroke_width=3, stroke_fill=(0, 0, 0))
 
+# capa (1º quadro = capa do TikTok): cena do caso + faixa colorida low-poly + chamada pequena + título grande amarelo
+CAPA = {  # caso: (cena, posição, zoom, cor de fundo, chamada, título)
+ 'agroglifos': (2, 0.5, 1.15, (40, 150, 60), 'MISTÉRIO NO SUL', 'AGROGLIFOS'),
+ 'villasboas': (5, 0.4, 1.0, (200, 40, 50), 'LEVADO PARA UM', 'DISCO VOADOR'),
+ 'varginha': (2, 0.6, 1.2, (120, 50, 170), 'CASO REAL', 'ET DE VARGINHA'),
+ 'noiteovnis': (4, 0.5, 1.1, (30, 90, 200), 'A FAB PERSEGUIU', 'OVNIS NO CÉU'),
+ 'colares': (2, 0.5, 1.15, (220, 110, 20), 'O ATAQUE DAS LUZES', 'CHUPA-CHUPA'),
+ 'morenao': (3, 0.5, 1.1, (20, 140, 120), 'MILHARES VIRAM', 'OVNI NO ESTÁDIO'),
+ 'campolargo': (4, 0.6, 1.15, (60, 70, 100), 'ELE FILMOU TUDO', 'LUZES NO PARANÁ'),
+ 'bichara': (4, 0.5, 1.2, (170, 30, 90), 'SUMIU DO QUARTEL', 'O SOLDADO'),
+ 'mascaras': (2, 0.5, 1.15, (90, 90, 90), 'MISTÉRIO EM NITERÓI', 'MÁSCARAS DE CHUMBO'),
+ 'trenzinho': (2, 0.5, 1.1, (230, 70, 140), 'OVNI OU SATÉLITE?', 'TREM DE LUZES'),
+}
+CAPA_T = 0.1
+def _lowpoly(cor, w, h, seed):
+    import random; r = random.Random(seed); im = Image.new('RGB', (w, h), cor); d = ImageDraw.Draw(im)
+    pts = {}
+    for gy in range(0, 9):
+        for gx in range(0, 7): pts[gx, gy] = (gx * w / 6 + r.uniform(-50, 50) * (0 < gx < 6), gy * h / 8 + r.uniform(-40, 40) * (0 < gy < 8))
+    for gy in range(8):
+        for gx in range(6):
+            a, b, c, e = pts[gx, gy], pts[gx + 1, gy], pts[gx, gy + 1], pts[gx + 1, gy + 1]
+            for tri in ((a, b, e), (a, e, c)):
+                f = r.uniform(0.78, 1.22); d.polygon(tri, fill=tuple(min(255, int(v * f)) for v in cor))
+    return im
+def _ajusta(txt, fonte, tam, larg):
+    while tam > 40 and ImageDraw.Draw(Image.new('L', (1, 1))).textlength(txt, font=fonte(tam)) > larg: tam -= 4
+    return tam
+def capa():
+    i, f, z, cor, cham, tit = CAPA.get(k, (1, 0.5, 1.1, (200, 40, 50), 'CASO REAL', C.get('titulo', '').upper()))
+    i = min(i, len(PH) - 1)
+    cena = quadro(i, max(1, int(NFR[i] * f))).copy()
+    cena = ImageEnhance.Contrast(ImageEnhance.Color(cena).enhance(1.2)).enhance(1.1)
+    if z > 1:
+        cw, ch = int(W / z), int(H / z); x0 = (W - cw) // 2; y0 = int((H - ch) * 0.65)
+        cena = cena.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.LANCZOS)
+    fundo = _lowpoly(cor, W, H, hash(k) % 1000)
+    y = np.mgrid[0:H, 0:W][0]
+    m = np.clip((y - 430) / 260, 0, 1)  # topo colorido, cena aparece de 430 px pra baixo
+    im = Image.composite(cena, fundo, Image.fromarray((m * 255).astype(np.uint8)))
+    v = vinheta().point(lambda x: int(x * 0.5)); im.paste((0, 0, 0), (0, 0), v)
+    d = ImageDraw.Draw(im)
+    ts = _ajusta(cham, lambda s: MONT(s, 'Black'), 74, 900)
+    d.text((W / 2, 150), cham, font=MONT(ts, 'Black'), fill=(255, 255, 255), anchor='mm', stroke_width=9, stroke_fill=(20, 15, 10))
+    linhas = [tit]
+    if len(tit) > 12 and ' ' in tit:
+        ws = tit.split(); md = len(ws) // 2 if len(ws) > 2 else 1; linhas = [' '.join(ws[:md]), ' '.join(ws[md:])]
+    tt = min(_ajusta(l, ANTON, 230, 1000) for l in linhas)
+    for n, l in enumerate(linhas):
+        yy = 300 + n * tt * 1.02
+        d.text((W / 2 + 8, yy + 10), l, font=ANTON(tt), fill=(20, 15, 10), anchor='mm', stroke_width=16, stroke_fill=(20, 15, 10))
+        d.text((W / 2, yy), l, font=ANTON(tt), fill=(255, 214, 20), anchor='mm', stroke_width=14, stroke_fill=(25, 18, 12))
+    return im
+
 def frame(t):
+    if t < CAPA_T: return capa()
     i = max(j for j in range(len(JAN)) if JAN[j][0] <= t + 1e-6)
     a, b = JAN[i]; tl = t - a; efe = falas[i][2]
     im = quadro(i, int(tl * FPSR) + 1).copy()
