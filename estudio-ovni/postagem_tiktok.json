@@ -1,17 +1,55 @@
 {
  "conta": "Fatosreais (_000YODao1zloAjrps-d7EemOTH7KannKBDB) - NUNCA postar em 'Previsão ou roteiro?'",
  "url_base": "https://raw.githubusercontent.com/snoopmoura5-a11y/aprendacomido-vidios/claude/cool-clarke-o8o6y3/videos/ovni/caso-{k}-animado.mp4",
- "ordem": ["agroglifos","villasboas","varginha","noiteovnis","colares","morenao","campolargo","bichara","mascaras","trenzinho"],
- "postados": {"agroglifos": "2026-12-28", "villasboas": "2026-12-28"},
+ "ordem": [
+  "agroglifos",
+  "villasboas",
+  "varginha",
+  "noiteovnis",
+  "colares",
+  "morenao",
+  "campolargo",
+  "bichara",
+  "mascaras",
+  "trenzinho"
+ ],
+ "postados": {
+  "agroglifos": "2026-12-28",
+  "villasboas": "2026-12-28"
+ },
  "rodape": "\n\nFatos de reportagens. Animação e voz feitas com IA.\n\n",
  "legendas": {
-  "varginha": ["O ET de Varginha 👽 Em 1996, três jovens disseram ter visto uma criatura estranha em Minas Gerais. Até hoje o caso divide opiniões! Você acredita? Siga @fatosreais0 para mais casos reais.", "#etdevarginha #varginha #ovni #alienigenas #casoreal #misterio #brasil #ufo #fatosreais #fyp"],
-  "noiteovnis": ["A Noite Oficial dos OVNIs 🛸✈️ Em 1986, caças da FAB foram atrás de luzes misteriosas sobre SP, RJ, MG e GO. Até o ministro falou sobre o caso! Siga @fatosreais0 para mais casos reais.", "#noiteoficialdosovnis #fab #ovni #alienigenas #casoreal #misterio #brasil #ufo #fatosreais #fyp"],
-  "colares": ["O Chupa-Chupa de Colares 🔦🛸 Em 1977, moradores do Pará relataram luzes que atacavam pessoas. A Aeronáutica investigou na Operação Prato! Siga @fatosreais0 para mais casos reais.", "#chupachupa #colares #operacaoprato #ovni #alienigenas #casoreal #misterio #brasil #fatosreais #fyp"],
-  "morenao": ["OVNI no estádio! ⚽🛸 Em 1982, milhares de torcedores viram luzes no céu durante um jogo no Morenão, em Campo Grande (MS). Siga @fatosreais0 para mais casos reais.", "#morenao #campogrande #ovni #futebol #alienigenas #casoreal #misterio #brasil #fatosreais #fyp"],
-  "campolargo": ["Luzes misteriosas sobre uma chácara no Paraná 🌌 O morador filmou tudo e a FAB se pronunciou. O que eram essas luzes? Siga @fatosreais0 para mais casos reais.", "#campolargo #parana #ovni #luzesnoceu #alienigenas #casoreal #misterio #brasil #fatosreais #fyp"],
-  "bichara": ["O soldado que sumiu do quartel 🪖🛸 Três Corações (MG), 1962: um relato que até hoje intriga quem ouve. Siga @fatosreais0 para mais casos reais.", "#trescoracoes #soldado #ovni #alienigenas #abducao #casoreal #misterio #brasil #fatosreais #fyp"],
-  "mascaras": ["O caso das máscaras de chumbo 🕵️ Niterói (RJ), 1966: dois homens encontrados no Morro do Vintém com máscaras e um bilhete misterioso. Siga @fatosreais0 para mais casos reais.", "#mascarasdechumbo #niteroi #misterio #ovni #casoreal #crimereal #brasil #curiosidades #fatosreais #fyp"],
-  "trenzinho": ["O trenzinho de luzes no céu do Paraná ✨ Muita gente achou que era OVNI... mas a explicação surpreendeu! Siga @fatosreais0 para mais casos reais.", "#trenzinhodeluzes #satelites #starlink #ovni #luzesnoceu #casoreal #misterio #brasil #fatosreais #fyp"]
+  "varginha": [
+   "O ET de Varginha 👽 Em 1996, três jovens disseram ter visto uma criatura estranha em Minas Gerais. Até hoje o caso divide opiniões! Você acredita? Siga @fatosreais0 para mais casos reais.",
+   "#etdevarginha #varginha #ovni #alienigenas #casoreal #misterio #brasil #ufo #fatosreais #fyp #viral #videosvirais #viralizou #foryou #paravoce #fy #tiktokbrasil"
+  ],
+  "noiteovnis": [
+   "A Noite Oficial dos OVNIs 🛸✈️ Em 1986, caças da FAB foram atrás de luzes misteriosas sobre SP, RJ, MG e GO. Até o ministro falou sobre o caso! Siga @fatosreais0 para mais casos reais.",
+   "#noiteoficialdosovnis #fab #ovni #alienigenas #casoreal #misterio #brasil #ufo #fatosreais #fyp #viral #videosvirais #viralizou #foryou #paravoce #fy #tiktokbrasil"
+  ],
+  "colares": [
+   "O Chupa-Chupa de Colares 🔦🛸 Em 1977, moradores do Pará relataram luzes que atacavam pessoas. A Aeronáutica investigou na Operação Prato! Siga @fatosreais0 para mais casos reais.",
+   "#chupachupa #colares #operacaoprato #ovni #alienigenas #casoreal #misterio #brasil #fatosreais #fyp #viral #videosvirais #viralizou #foryou #paravoce #fy #tiktokbrasil"
+  ],
+  "morenao": [
+   "OVNI no estádio! ⚽🛸 Em 1982, milhares de torcedores viram luzes no céu durante um jogo no Morenão, em Campo Grande (MS). Siga @fatosreais0 para mais casos reais.",
+   "#morenao #campogrande #ovni #futebol #alienigenas #casoreal #misterio #brasil #fatosreais #fyp #viral #videosvirais #viralizou #foryou #paravoce #fy #tiktokbrasil"
+  ],
+  "campolargo": [
+   "Luzes misteriosas sobre uma chácara no Paraná 🌌 O morador filmou tudo e a FAB se pronunciou. O que eram essas luzes? Siga @fatosreais0 para mais casos reais.",
+   "#campolargo #parana #ovni #luzesnoceu #alienigenas #casoreal #misterio #brasil #fatosreais #fyp #viral #videosvirais #viralizou #foryou #paravoce #fy #tiktokbrasil"
+  ],
+  "bichara": [
+   "O soldado que sumiu do quartel 🪖🛸 Três Corações (MG), 1962: um relato que até hoje intriga quem ouve. Siga @fatosreais0 para mais casos reais.",
+   "#trescoracoes #soldado #ovni #alienigenas #abducao #casoreal #misterio #brasil #fatosreais #fyp #viral #videosvirais #viralizou #foryou #paravoce #fy #tiktokbrasil"
+  ],
+  "mascaras": [
+   "O caso das máscaras de chumbo 🕵️ Niterói (RJ), 1966: dois homens encontrados no Morro do Vintém com máscaras e um bilhete misterioso. Siga @fatosreais0 para mais casos reais.",
+   "#mascarasdechumbo #niteroi #misterio #ovni #casoreal #crimereal #brasil #curiosidades #fatosreais #fyp #viral #videosvirais #viralizou #foryou #paravoce #fy #tiktokbrasil"
+  ],
+  "trenzinho": [
+   "O trenzinho de luzes no céu do Paraná ✨ Muita gente achou que era OVNI... mas a explicação surpreendeu! Siga @fatosreais0 para mais casos reais.",
+   "#trenzinhodeluzes #satelites #starlink #ovni #luzesnoceu #casoreal #misterio #brasil #fatosreais #fyp #viral #videosvirais #viralizou #foryou #paravoce #fy #tiktokbrasil"
+  ]
  }
 }
