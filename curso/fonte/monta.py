@@ -29,7 +29,7 @@ def topo(t):
     return rgba(w+44,52,d)
 def pill(t):
     w=int(F3.getlength(t))
-    def d(D): D.rounded_rectangle((0,0,w+29,35),12,fill=(37,211,102,255));D.text((15,18),t,font=F3,fill=(6,36,15),anchor='lm')
+    def d(D): D.rounded_rectangle((0,0,w+29,35),12,fill=(122,44,240,255));D.text((15,18),t,font=F3,fill=(255,255,255),anchor='lm')
     return rgba(w+30,36,d)
 @functools.lru_cache(400)
 def leg(ws,k):

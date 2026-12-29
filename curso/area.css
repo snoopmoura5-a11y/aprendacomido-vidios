@@ -10,7 +10,7 @@ body.aluno{padding-bottom:0}body.aluno>:not(#area):not(dialog):not(script){displ
 .nv{margin:44px 0 6px;font-size:clamp(26px,3.6vw,38px)}.nv+p{color:var(--mut)}
 .mo{margin:26px 0 12px;font-size:20px;color:var(--dest)}
 .la{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:16px}
-.la button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0 0 14px;text-align:left;color:#fff;font-weight:600}.la button:hover{--fd:#33186b}.la img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 45%;display:block;margin-bottom:12px}.la b{padding-inline:14px;font-size:17px;line-height:1.25}.la small{padding:6px 14px 0;font-size:14px;color:var(--mut)}.la .ok small{color:#5fe894}
+.la button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:0 0 14px;text-align:left;color:#fff;font-weight:600}.la button:hover{--fd:#33186b}.la img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 45%;display:block;margin-bottom:12px}.la b{padding-inline:14px;font-size:17px;line-height:1.25}.la small{padding:6px 14px 0;font-size:14px;color:var(--mut)}.la .ok small{color:var(--dest);font-weight:800}
 .tr{opacity:.62}.up{margin-top:44px;padding:24px;display:grid;gap:12px;justify-items:start}
 .lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}.lg article{padding:0 0 24px}.lg video{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 35%}.lg form,.lg .tx{display:grid;gap:12px;padding:20px 22px 0}.lg .mestre{--dest:#ffd97a;--borda:linear-gradient(150deg,#fff0bf,#e0a93a 25%,#7a2cf0 55%,#ffd97a);--fd:#2b0d62}.lg h2{color:var(--dest)}
 #area input,#area textarea,#area select{width:100%;min-height:50px;border:2px solid #7a2cf0;border-radius:14px;background:#0b0417;color:#fff;font:500 16px/1.45 "Plus Jakarta Sans",sans-serif;padding:11px 14px}#area textarea{min-height:130px;resize:vertical}#area label{font-weight:600;display:grid;gap:6px}#area ::placeholder{color:#a893c9}
@@ -30,3 +30,4 @@ body.aluno{padding-bottom:0}body.aluno>:not(#area):not(dialog):not(script){displ
 .ent2{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:center;margin-top:22px}.ent2 video{width:100%;aspect-ratio:1;display:block}.ent2 p{font-size:19px}
 @media(max-width:480px){.ent2{grid-template-columns:150px 1fr;gap:14px}.ent2 p{font-size:17px}}
 @media(max-width:480px){.at{gap:8px}.at b{font-size:17px;letter-spacing:-.02em}.at button{padding:8px 11px;font-size:14px}}
+#area button:not(.alt):not(.mold):not(#passo button){background:#8f3dff;color:#fff;box-shadow:inset 0 0 0 2px #c79bff}#area button:not(.alt):not(.mold):not(#passo button):hover{background:#a65fff}
