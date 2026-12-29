@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Curso de vídeos em 3D</title>
-<meta name="claude:search" content="Página de venda de um curso em português que ensina a criar vídeos em 3D e em outros estilos de animação. Tem carrossel de quadrinhos animados, 8 conversas em 3D com som, catálogo de 15 estilos com busca e comandos para copiar, plano de 7 dias sobre ganhar dinheiro no TikTok e dois planos pagos por Pix com QR Code. Visual roxo escuro com botões verdes.">
+<meta name="claude:search" content="Página de venda de um curso em português que ensina a criar vídeos em 3D e em outros estilos de animação. Tem carrossel de quadrinhos animados, 10 conversas em 3D com voz, catálogo de 16 estilos com busca e comandos para copiar, plano de 7 dias sobre ganhar dinheiro no TikTok, dois planos pagos por Pix com QR Code e área do aluno com 26 aulas narradas, aberta por código de acesso. Visual roxo escuro com botões verdes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;800&display=swap">
 <style>
@@ -38,7 +38,7 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:12px;paddi
 #busca{width:100%;min-height:54px;border:2px solid #ddd0f3;border-radius:18px;background:#fff;color:var(--tx);font:500 17px "Plus Jakarta Sans",sans-serif;padding:0 18px}#busca::placeholder{color:#6d5f87}
 .cat :focus-visible{outline-color:var(--p4)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}.chips button{min-height:44px;padding:8px 18px;border-radius:99px;font-size:15px;background:var(--p4);color:#fff}.chips [aria-pressed=false]{background:#ece3fb;color:var(--tx)}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,calc(50% - 7px)),1fr));gap:14px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,calc(50% - 7px)),1fr));gap:14px}
 .q,.q:hover{padding:0 0 16px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;border-radius:24px;overflow:hidden;background:#fff;color:var(--tx);text-align:left;box-shadow:inset 0 0 0 2px #e6dcf6}.q div{position:relative;aspect-ratio:4/5;overflow:hidden;margin-bottom:14px}.q video{width:100%;height:100%;object-fit:cover;transition:transform .35s}.q:hover video{transform:scale(1.05)}.q>b{padding-inline:14px;font-size:18px;line-height:1.2}.q small{padding:5px 14px 0;font-size:15px;font-weight:500;line-height:1.4;color:#5d4f78}
 .selos{position:absolute;top:10px;left:10px;display:grid;gap:6px;justify-items:start}.selos i{font-style:normal;font-size:13px;padding:6px 11px;border-radius:10px;background:#1a0b33e8;color:#fff}.selos .alta{background:var(--p4)}
 .nota{font-size:14px;color:var(--mut);margin:20px auto 0;max-width:86ch}
@@ -69,20 +69,34 @@ h1 span{text-shadow:0 .045em 0 #5a1fc0}
 @media(max-width:900px){ol{grid-template-columns:repeat(2,minmax(0,1fr))}.et,.obj{grid-template-columns:minmax(0,250px) 1fr}}
 @media(max-width:640px){.vias,.pl,.dl,.px,.et,.obj{grid-template-columns:minmax(0,1fr)}.palco{aspect-ratio:16/10}.et video,.obj .c{max-width:240px;margin:auto}ol{grid-template-columns:1fr;gap:20px}ol li:last-child{grid-column:auto}.dl>video{height:220px;object-position:50% 40%}#qr{width:210px;margin:auto}.cta{flex-wrap:nowrap}.cta .btn{flex:1;padding-inline:12px;font-size:16px}.fita{gap:14px}.c{width:36vw;min-width:138px}.px{padding:20px;gap:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.rola{overflow-x:auto}}
+nav{flex-wrap:wrap}nav b{margin-right:auto}nav .ent{color:#fff;font-weight:600;padding:12px 6px;text-decoration:none}nav .ent:hover{text-decoration:underline}
+.pp{list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0}.pp li,.pp li:last-child{border:0;background:var(--p0);border-radius:16px;padding:14px;grid-column:auto;font-size:15px;line-height:1.4}.pp b{display:block;font-size:17px;color:var(--li)}
+@media(max-width:640px){.pp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:400px){nav .btn{padding-inline:16px;font-size:15px}nav b{font-size:20px}}
+/* capa clara com o robô */
+.capa{position:relative;background:#a98bff;color:#1a0b33;margin-bottom:34px;border-bottom:6px solid #8b3dff;overflow:hidden;min-height:min(calc(100vh - 120px),calc(52.8vw + 76px));display:grid;grid-template-rows:auto 1fr}
+.capa .cd{position:absolute;inset:76px 0 0;width:100%;height:calc(100% - 76px);object-fit:cover;object-position:72% 60%}.capa .cm{display:none}
+.capa nav,.capa .hero{position:relative;width:100%}.capa nav{background:#f6f0ff;max-width:none;min-height:76px;padding:12px max(4vw,16px,calc(50vw - 590px))}.capa nav b{background:none;color:#2a0b66;filter:none}.capa nav .ent{color:#1a0b33;font-weight:800;margin-right:4px}
+.capa .hero{max-width:1240px;margin:auto;justify-items:start;text-align:left;padding-bottom:48px;align-content:center}.capa .hero>*{max-width:44%}.capa h1{font-size:clamp(34px,4.5vw,68px)}.capa h1 span{color:#fff;text-shadow:0 .05em 0 #5a1fc0,0 .02em .3em #5a1fc0}.capa .pill{background:#fff;color:#4a12a8;font-weight:800}.capa .hero p{font-weight:600}.capa .cta{padding:0;margin-top:8px;justify-content:flex-start}.capa .btn.alt{background:#fff;color:#4a12a8;box-shadow:0 5px 0 #7a2cf0}
+@media(max-width:820px){.capa{min-height:0;background:linear-gradient(#b79dff,#a98bff 60%)}.capa .cd{display:none}.capa .cm{display:block;width:100%;aspect-ratio:720/860;object-fit:cover;object-position:50% 100%;margin-top:-19%}.capa .hero{justify-items:center;text-align:center;padding-bottom:0;z-index:1}.capa .hero>*{max-width:46ch}.capa .cta{justify-content:center;width:100%}.capa h1{font-size:clamp(34px,9.4vw,60px)}}
+@media(max-width:480px){.capa nav .btn{display:none}.capa .pill{font-size:14px;padding:8px 14px}}
 </style>
+<link rel="stylesheet" href="area.css">
 </head>
 <body>
 <header>
-<nav><b>Aprenda Comigo</b><a class="btn" href="#planos">Quero o meu</a></nav>
-<div class="hero"><span class="pill">Curso de vídeos em 3D</span><h1>Sua ideia maluca <span>vira vídeo em 3D</span></h1><p>Crie os bonecos, faça eles conversarem e poste no TikTok. Sem aparecer e sem saber desenhar.</p></div>
+<div class="capa"><video class="cd" src="media/capa.mp4" poster="media/capa.jpg" muted loop playsinline aria-label="Robô branco e roxo acenando ao lado de uma formiga, uma joaninha, uma lagarta, uma abelha e um morango em 3D"></video>
+<nav><b>Aprenda Comigo</b><a class="ent" href="#alunos">Área do aluno</a><a class="btn" href="#planos">Quero o meu</a></nav>
+<div class="hero"><span class="pill">Curso de vídeos em 3D com inteligência artificial</span><h1>Sua ideia maluca <span>vira vídeo em 3D</span></h1><p>Crie os bonecos, faça eles conversarem e poste no TikTok. Sem aparecer e sem saber desenhar.</p><div class="cta"><a class="btn" href="#planos">Quero aprender</a><a class="btn alt" href="#estilos">Ver por dentro</a></div></div>
+<video class="cm" src="media/capam.mp4" poster="media/capam.jpg" muted loop playsinline aria-label="Robô branco e roxo acenando com os bonecos do curso"></video></div>
 <div class="rola"><div class="fita" id="fita"></div></div>
 <button class="alt" id="roda">Pausar</button>
-<div class="cta" style="margin-top:8px"><a class="btn" href="#planos">Quero aprender</a><a class="btn alt" href="#estilos">Ver por dentro</a></div>
 </header>
 <main>
-<section class="preto" id="conversas" style="padding-block:clamp(52px,7vw,96px)"><div class="head" style="padding-inline:16px"><h2>Conversas em 3D para assistir</h2><p>Oito historinhas, cada uma num estilo. Toque para ver com som.</p></div><div class="conv" id="conv"></div></section>
+<section class="preto" id="conversas" style="padding-block:clamp(52px,7vw,96px)"><div class="head" style="padding-inline:16px"><h2>Conversas em 3D para assistir</h2><p>Dez historinhas com voz, cada uma num estilo. Toque para ver com som.</p></div><div class="conv" id="conv"></div></section>
+<section class="band"><div class="in"><div class="head"><h2>Conheça a Turma do Quintal</h2><p>Quatro bichinhos criados para este curso. Eles são os professores das aulas.</p></div><div class="qt"><video class="palco" style="margin:0" src="media/turmabichos.mp4" poster="media/turmabichos.jpg" muted loop playsinline aria-label="Joaninha, formiga, abelha e lagarta em 3D dançando no jardim"></video><ul><li style="--c:#ffb24d"><b>Tuca</b>A formiga trabalhadora que ensina a criar o boneco.</li><li style="--c:#ff5a5f"><b>Nina</b>A joaninha organizada que monta cenas e conversas.</li><li style="--c:#ffd22e"><b>Mel</b>A abelha animada que faz tudo se mexer.</li><li style="--c:#7fe04a"><b>Zeca</b>A lagarta tranquila que cuida da voz e do roteiro.</li></ul></div></div></section>
 <section class="band" id="estilos"><div class="in">
-<div class="head"><h2>15 estilos para você copiar</h2><p>Toque num quadrinho para ver como ele é feito e copiar o comando pronto.</p></div>
+<div class="head"><h2>16 estilos para você copiar</h2><p>Toque num quadrinho para ver como ele é feito e copiar o comando pronto.</p></div>
 <div class="cat"><input id="busca" type="search" placeholder="Buscar um estilo..." aria-label="Buscar um estilo"><div class="chips" id="chips"></div><div class="grade" id="grade"></div><p id="nada" hidden>Nenhum estilo com esse nome. Tente “gato” ou “massinha”.</p></div>
 <p class="nota">Todos os bonecos são originais, feitos para esta página. “Em alta” indica formatos citados em levantamentos de tendências de 2026: <a href="https://en.wikipedia.org/wiki/Fruit_Love_Island">novelas de frutas</a>, <a href="https://www.opus.pro/blog/claymation-ai">massinha</a>, <a href="https://www.opus.pro/blog/ai-talking-object-videos">objetos falantes</a>, <a href="https://tryclico.com/blog/tiktok-ai-video-trends">globo de neve e blocos</a> e <a href="https://virlo.ai/trends">globo de viagem</a>.</p>
 </div></section>
@@ -98,18 +112,19 @@ h1 span{text-shadow:0 .045em 0 #5a1fc0}
 <dt>“Tenho vergonha de aparecer.”</dt><dd>Quem aparece é o boneco, com a voz que você escolher.</dd>
 <dt>“Só tenho celular.”</dt><dd>As aulas usam ferramentas que abrem no navegador e um editor de vídeo no celular.</dd>
 <dt>“Vou gastar com ferramenta?”</dt><dd>Muitas têm versão gratuita com limite de uso. Planos pagos dessas ferramentas não estão incluídos no curso.</dd>
-<dt>“Como recebo o acesso?”</dt><dd>Pague o Pix e mande o comprovante no direct do @aprendacomigo_o. O acesso é liberado depois da conferência.</dd></dl></div></section>
+<dt>“Como recebo o acesso?”</dt><dd>Pague o Pix e mande o comprovante no direct do @aprendacomigo_o. Depois da conferência, você recebe um código só seu, que abre a área do aluno.</dd></dl></div></section>
 <section class="band preto" id="planos"><div class="in"><video class="palco" src="media/turma.mp4" poster="media/turma.jpg" muted loop playsinline aria-label="Bonecos em 3D dançando num palco laranja com um morango, um abacate e uma banana"></video><div class="head"><h2>Escolha seu plano</h2><p>Pagamento por Pix, uma vez só.</p></div>
-<div class="pl"><article><h3>Básico</h3><div class="n">R$ 19</div><p class="mut">Para fazer o primeiro vídeo.</p><ul id="lb"></ul><button data-plano="basico">Comprar o Básico</button></article>
-<article><h3>Saber tudo</h3><div class="n">R$ 36</div><p>Para aprender todos os estilos e começar a vender.</p><ul id="lt"></ul><button data-plano="tudo">Comprar o Saber tudo</button></article></div></div></section>
+<div class="pl"><article><h3>Básico</h3><div class="n">R$ 19,90</div><p class="mut">14 aulas narradas para fazer o primeiro vídeo.</p><ul id="lb"></ul><button data-plano="basico">Comprar o Básico</button></article>
+<article><h3>Saber tudo</h3><div class="n">R$ 36,90</div><p>26 aulas narradas, em três níveis, para dominar todos os estilos e começar a vender.</p><ul id="lt"></ul><button data-plano="tudo">Comprar o Saber tudo</button></article></div></div></section>
 </main>
 <footer><div class="in"><span>Aprenda Comigo, curso de vídeos em 3D</span><a href="https://www.instagram.com/aprendacomigo_o/">Instagram @aprendacomigo_o</a></div></footer>
-<div id="barra"><span><b>R$ 19</b> uma vez só</span><a class="btn" href="#planos">Quero o meu</a></div>
+<div id="barra"><span><b>R$ 19,90</b> uma vez só</span><a class="btn" href="#planos">Quero o meu</a></div>
 <dialog id="filme" aria-labelledby="ct"><video id="cv" controls playsinline></video><div><h2 id="ct"></h2><button id="prox">Próxima</button><button class="alt" data-fecha>Fechar</button></div></dialog>
 <dialog id="ficha" aria-labelledby="ft"><div class="dl"><video id="fv" muted loop playsinline></video><div class="dt"><h2 id="ft"></h2><p id="fd"></p><h3>Comando para copiar</h3><pre id="fp"></pre><p class="mut" id="fm"></p><div class="lin"><button id="copiaCmd">Copiar comando</button><button class="alt" data-fecha>Fechar</button></div></div></div></dialog>
 <dialog id="pix" aria-labelledby="pt"><div class="px"><h2 id="pt"></h2><div id="qr" role="img" aria-label="QR Code do Pix"></div>
 <div><div class="n val" id="pv"></div><p class="mut">Aponte a câmera do app do seu banco ou copie a chave.</p><div class="ch"><span class="mut">Chave Pix (CPF)</span><b id="pk"></b></div><div class="lin"><button id="copiaCod">Copiar Pix copia e cola</button><button class="alt" id="copiaCpf">Copiar só a chave</button></div></div>
-<div class="fim"><p>Antes de confirmar, confira o valor e o nome de quem recebe. Depois mande o comprovante no direct do <a href="https://www.instagram.com/aprendacomigo_o/">@aprendacomigo_o</a> para receber o acesso.</p><button class="alt" data-fecha>Fechar</button></div></div></dialog>
+<div class="fim"><ol class="pp"><li><b>1. Pague</b>Confira o valor e o nome de quem recebe antes de confirmar.</li><li><b>2. Mande o comprovante</b>No direct do <a href="https://www.instagram.com/aprendacomigo_o/">@aprendacomigo_o</a>.</li><li><b>3. Receba o código</b>Ele abre as aulas depois que o pagamento for conferido.</li></ol><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><a class="btn alt" id="jatenho" href="#alunos">Já tenho meu código</a><button class="alt" data-fecha>Fechar</button></div></div></div></dialog>
+<section id="area" aria-live="off"></section>
 <script src="qrcode.js"></script>
 <script src="pix.js"></script>
 <script>
@@ -117,7 +132,8 @@ h1 span{text-shadow:0 .045em 0 #5a1fc0}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 // [arquivo, nome, resumo, em alta?, 3D?, descrição, comando, dica de movimento]
 const BAS=['filme','frutas','objeto'];
-const E=[
+const E=window.ESTILOS=[
+['formiga','Bichinhos do quintal','Formiga, joaninha, abelha e lagarta',0,1,'Um mundo visto bem de perto, com capim gigante. Bichinhos com personalidade servem para humor e para histórias com lição.','Formiguinha 3D original, cabeça grande, olhos enormes e brilhantes, antenas com bolinhas vermelhas, chapéu de palha, macacão azul, carregando uma folha, jardim visto de perto com capim gigante e flores, luz de manhã, vertical 9:16','Movimento: passos curtos e rápidos, com a folha balançando em cima da cabeça.','Essa folha é minha, viu?'],
 ['gato','Animal de terno','O gato que manda na firma',0,1,'Um bicho sério em situação de gente. O contraste entre a cara de bravo e o assunto bobo faz a graça.','Gato preto em 3D de terno azul e gravata vermelha, olhar sério, sentado como chefe, janelas da cidade à noite ao fundo, luz de cinema, vertical 9:16','Movimento: cabeça bem lenta, piscada pesada e boca pequena.','Reunião às oito, humano'],
 ['chuva','E se...?','Uma situação maluca levada a sério',0,1,'Pegue uma ideia absurda e mostre o que aconteceria. Aqui, chove brigadeiro.','Rua colorida em 3D com casas e árvores, chuva de brigadeiros gigantes com granulado, menino feliz correndo, céu azul, vertical 9:16','Movimento: os objetos caem, quicam uma vez e somem para repetir sem corte.','E se chovesse brigadeiro?'],
 ['casal','Romance na chuva','Drama debaixo do guarda-chuva',0,1,'Clima de novela asiática: noite, chuva e luz neon. Serve para história em capítulos.','Casal de bonecos 3D dividindo um guarda-chuva vermelho, rua molhada à noite, letreiros neon, chuva fina, clima romântico, vertical 9:16','Movimento: quase nada se mexe, só a chuva e o olhar.','Fica mais um pouco'],
@@ -143,9 +159,9 @@ const filtra=()=>{const b=sem($('#busca').value.trim());let n=0;$$('.q').forEach
 $('#busca').oninput=filtra;
 $$('#chips button').forEach((b,i)=>b.onclick=()=>{fi=i;$$('#chips button').forEach(x=>x.ariaPressed=x===b);filtra()});
 // carrossel do topo: duas voltas iguais para girar sem emenda
-const TOPO=[['gato','O chefe chegou','Quem mexeu no meu sachê?'],['chuva','Choveu brigadeiro','A rua inteira virou festa'],['frutas','A banana contou tudo','Ele dormiu na fruteira'],['casal','Só tinha um guarda-chuva','Você vai me molhar'],['objeto','A caneca cansou','Hoje eu quero chá'],['massinha','O cachorro sabe','Foi ele que comeu'],['pelucia','O monstro tem medo','Deixa a luz acesa'],['neve','Presos no globo','Está nevando de novo']];
+const TOPO=[['joaninha','Festa no cogumelo','Hoje ninguém dorme cedo'],['lagarta','O Zeca viu a maçã','Só vou dar uma mordida'],['abelha','A Mel se atrasou','Tinha flor no caminho'],['gato','O chefe chegou','Quem mexeu no meu sachê?'],['chuva','Choveu brigadeiro','A rua inteira virou festa'],['frutas','A banana contou tudo','Ele dormiu na fruteira'],['casal','Só tinha um guarda-chuva','Você vai me molhar'],['objeto','A caneca cansou','Hoje eu quero chá'],['massinha','O cachorro sabe','Foi ele que comeu'],['pelucia','O monstro tem medo','Deixa a luz acesa'],['neve','Presos no globo','Está nevando de novo']];
 $('#fita').innerHTML=[0,1].map(k=>TOPO.map((c,i)=>`<div class="c"${k?' aria-hidden="true"':''}>${vid(c[0])}<b>${c[1]}</b>${sub(c[2],i+3)}</div>`).join('')).join('');
-const CV=[['frutas','Fofoca na fruteira','Frutas 3D'],['chefe','Pedindo aumento ao chefe','Animal de terno'],['chuva','Um guarda-chuva só','Romance na chuva'],['objetos','O celular e a caneca','Objetos falantes'],['massinha','O cachorro respondeu','Massinha'],['blocos','A casa sem porta','Blocos'],['monstro','O monstro da cama','Pelúcia'],['lua','Primeiro contato na Lua','Espaço']];
+const CV=[['quintal','A formiga e a lagarta','Turma do Quintal'],['abelha','A abelha atrasada','Turma do Quintal'],['frutas','Fofoca na fruteira','Frutas 3D'],['chefe','Pedindo aumento ao chefe','Animal de terno'],['chuva','Um guarda-chuva só','Romance na chuva'],['objetos','O celular e a caneca','Objetos falantes'],['massinha','O cachorro respondeu','Massinha'],['blocos','A casa sem porta','Blocos'],['monstro','O monstro da cama','Pelúcia'],['lua','Primeiro contato na Lua','Espaço']];
 $('#conv').innerHTML=CV.map((c,i)=>`<button data-c="${i}">${vid('conversa-'+c[0])}<u>Assistir com som</u><b>${c[1]}</b><small>${c[2]}</small></button>`).join('');
 const mostra=n=>{const v=$('#cv'),c=CV[n];v.poster=`media/conversa-${c[0]}.jpg`;v.src=`media/conversa-${c[0]}.mp4`;$('#ct').textContent=c[1];$('#filme').dataset.n=n;v.play().catch(()=>{})};
 $$('#conv button').forEach(b=>b.onclick=()=>{$('#filme').showModal();mostra(+b.dataset.c)});
@@ -163,8 +179,8 @@ $$('#passos button').forEach((b,i)=>b.onclick=()=>{$$('#passos button').forEach(
 $('#dias').innerHTML=[['Escolha um tema','Um assunto só e um estilo só. Salve 10 vídeos que você gostou e anote o começo de cada um.'],['Crie seu boneco','Defina rosto, roupa e cores. Use o mesmo personagem em todos os vídeos.'],['Escreva 3 roteiros','A primeira frase precisa dar curiosidade. O final chama para o próximo episódio.'],['Monte o vídeo 1','Imagem, movimento, voz e legenda. Passe de 1 minuto se quiser mirar nas Recompensas.'],['Publique e responda','Marque o rótulo de IA quando for o caso e responda aos primeiros comentários.'],['Leia os números','Veja em que segundo as pessoas saem. Corrija isso no vídeo 2 e publique.'],['Escolha como ganhar','Compare os três caminhos abaixo. Sem seguidores ainda? Comece oferecendo um vídeo de boneco para um comércio do seu bairro.']].map((d,i)=>`<li><span class="n">Dia ${i+1}</span><h3>${d[0]}</h3><p>${d[1]}</p></li>`).join('');
 $('#vias').innerHTML=[['Vender vídeos','Sem mínimo','Faça animações para lojas, festas e criadores. Você combina o preço direto com o cliente.'],['Afiliado do TikTok Shop','Cerca de 1.000 seguidores','Mostre um produto e receba comissão por venda. Quem define a comissão é o vendedor. Algumas fontes citam 2.000 seguidores.'],['Recompensas para Criadores','10 mil seguidores','E mais 100 mil visualizações nos últimos 30 dias, 18 anos ou mais e vídeos originais com pelo menos 1 minuto.']].map(v=>`<div><h3>${v[0]}</h3><div class="n">${v[1]}</div><p>${v[2]}</p></div>`).join('');
 const li=a=>a.map(x=>`<li>${x}</li>`).join('');
-$('#lb').innerHTML=li(['Criar seu primeiro boneco em 3D','Fazer o boneco se mexer','Colocar voz e legenda','Editar e publicar pelo celular','3 estilos: cinema, frutas e objeto falante']);
-$('#lt').innerHTML=li(['Tudo do Básico','Os 15 estilos desta página, um por um','Manter o mesmo personagem em todos os vídeos','Fazer a boca acompanhar a fala','Roteiro de novela em episódios','O plano de 7 dias explicado passo a passo','Como cobrar e vender vídeos para clientes']);
+$('#lb').innerHTML=li(['Criar seu primeiro boneco em 3D','Fazer o boneco se mexer','Colocar voz e legenda','Editar e publicar pelo celular','3 receitas prontas: cinema, frutas e objeto falante','Área do aluno com vídeo e voz em cada aula']);
+$('#lt').innerHTML=li(['Tudo do Básico','Os 16 estilos desta página, um por um','Manter o mesmo personagem em todos os vídeos','Fazer a boca acompanhar a fala','Conversa entre dois bonecos e novela em episódios','Criar sua turma de bichinhos','Primeiros passos no Blender','O plano de 7 dias explicado passo a passo','Como cobrar e vender vídeos para clientes']);
 const copia=async(b,t)=>{const o=b.dataset.o??=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='Não copiou, selecione o texto'}setTimeout(()=>b.textContent=o,2000)};
 $$('.q').forEach(q=>q.onclick=()=>{const e=E[q.dataset.i],v=$('#fv');v.poster=`media/${e[0]}.jpg`;v.src=`media/${e[0]}.mp4`;$('#ft').textContent=e[1];$('#fd').textContent=e[5];$('#fp').textContent=e[6];$('#fm').textContent=e[7];$('#ficha').showModal();toca(v)});
 $('#copiaCmd').onclick=e=>copia(e.currentTarget,$('#fp').textContent);
@@ -175,10 +191,12 @@ const tl=(i,v)=>i+String(v.length).padStart(2,'0')+v;
 const crc=s=>{let c=0xFFFF;for(const h of s){c^=h.charCodeAt(0)<<8;for(let i=0;i<8;i++)c=(c&0x8000?(c<<1)^0x1021:c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,'0')};
 const br=v=>{const s=tl('00','01')+tl('26',tl('00','br.gov.bcb.pix')+tl('01',PIX.chave))+tl('52','0000')+tl('53','986')+tl('54',v.toFixed(2))+tl('58','BR')+tl('59',PIX.nome)+tl('60',PIX.cidade)+tl('62',tl('05','***'))+'6304';return s+crc(s)};
 const barra=new IntersectionObserver(l=>$('#barra').classList.toggle('some',l[0].isIntersecting));barra.observe($('#planos'));
-const PL={basico:['Básico',19],tudo:['Saber tudo',36]};let cod='';
-$$('[data-plano]').forEach(b=>b.onclick=()=>{const[n,v]=PL[b.dataset.plano],ok=/^\d{11}$/.test(PIX.chave);$('#pt').textContent='Pix do plano '+n;$('#pv').textContent='R$ '+v+',00';$('#pk').textContent=ok?PIX.chave.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):'Chave ainda não configurada';$('#copiaCod').disabled=$('#copiaCpf').disabled=!ok;$('#qr').innerHTML='';if(ok){cod=br(v);const q=qrcode(0,'M');q.addData(cod);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true})}$('#pix').showModal()});
+const PL={basico:['Básico',19.9],tudo:['Saber tudo',36.9]};let cod='';
+window.compra=p=>{const[n,v]=PL[p],ok=/^\d{11}$/.test(PIX.chave);$('#pt').textContent='Pix do plano '+n;$('#pv').textContent='R$ '+v.toFixed(2).replace('.',',');$('#pk').textContent=ok?PIX.chave.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/,'$1.$2.$3-$4'):'Chave ainda não configurada';$('#copiaCod').disabled=$('#copiaCpf').disabled=!ok;$('#qr').innerHTML='';if(ok){cod=br(v);const q=qrcode(0,'M');q.addData(cod);q.make();$('#qr').innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true})}$('#pix').showModal()};$$('[data-plano]').forEach(b=>b.onclick=()=>compra(b.dataset.plano));$('#jatenho').onclick=()=>$('#pix').close();
 $('#copiaCod').onclick=e=>copia(e.currentTarget,cod);$('#copiaCpf').onclick=e=>copia(e.currentTarget,PIX.chave);
 }
 </script>
+<script src="aulas.js"></script>
+<script src="area.js"></script>
 </body>
 </html>
