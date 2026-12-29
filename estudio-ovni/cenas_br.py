@@ -202,7 +202,7 @@ def mo_jogador():
     C.camera((0.8, -5.5, 1.5), (0, 2, 3.4), lente=26)
 
 def mo_fora():
-    C.ceu_noite(); C.chao(cor=(0.25, 0.25, 0.25), ondas=0.1); B.cidade(20, seed=3, raio=(8, 40), evita=lambda x, y: abs(x) < 6 or abs(y - 6) < 6)
+    C.ceu_noite(); C.chao(cor=(0.25, 0.25, 0.25), ondas=0.1); B.cidade(36, seed=3, raio=(8, 40), evita=lambda x, y: abs(x) < 8 or abs(y - 6) < 6 or math.hypot(x - 3, y + 12) < 12)
     B.transito(y=6, n=8, seed=3, dur=8.0, postes=True)
     for i in range(4): B.pessoa_br((-2 + i * 1.3, -2 + (i % 2), 0), rot=R(90), camisa=[(.9, .3, .3), (.3, .6, .9), (.95, .85, .3), (.3, .8, .4)][i], seed=i)
     o = C.orb((0, 70, 30), (1, 1, 0.9), 200, r=4, luz=0)
