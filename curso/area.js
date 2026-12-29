@@ -4,28 +4,45 @@ const ler=(k,p)=>{try{return JSON.parse(localStorage.getItem('ac-'+k))??p}catch{
 const A=$('#area'),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,NOME={b:'Básico',t:'Saber tudo'};
 let S=null,plano='',feito=new Set(ler('feito',[])),ras=ler('rascunho',{});
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),abre=(k,o)=>crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o[0])},k,b64(o[1]));
-async function entra(cod){
-  if(!crypto?.subtle)throw Error('Abra esta página por um endereço https para entrar.');
-  const c=cod.toUpperCase().replace(/[^A-Z0-9]/g,'');
-  const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveBits']);
-  const d=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(COFRE.sal),iterations:COFRE.it},m,384));
-  const r=COFRE.k[[...d.slice(32,38)].map(x=>x.toString(16).padStart(2,'0')).join('')];
-  if(!r)throw Error('Código não encontrado. Confira as letras e os números.');
-  const aes=x=>crypto.subtle.importKey('raw',x,'AES-GCM',false,['decrypt']);
+// O código de cada aluno é feito a partir do Gmail dele: só abre com o mesmo Gmail.
+const SITE='https://claude.ai/artifact/Wkoa6tNxrufuM4VV527X3M',AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',limpo=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'');
+const correio=e=>{e=e.trim().toLowerCase();const[u,d]=e.split('@');return/^(gmail|googlemail)\.com$/.test(d||'')?u.split('+')[0].replace(/\./g,'')+'@gmail.com':e},valido=e=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.trim());
+const deriva=async(t,n)=>{if(!crypto?.subtle)throw Error('Abra esta página por um endereço https para entrar.');const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(t),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(COFRE.sal),iterations:COFRE.it},m,n))};
+const aes=x=>crypto.subtle.importKey('raw',x,'AES-GCM',false,['decrypt']);
+const troca=async(c,email)=>{const m=c.match(/^(BAS|TUDO)([A-HJ-NP-Z2-9]{10})$/);if(!m)return'';const k=await deriva(correio(email)+'|'+m[1],256);return m[1]+[...m[2]].map((x,i)=>AB[AB.indexOf(x)^(k[i]&31)]).join('')};
+async function entra(email,cod){
+  const c=limpo(cod);let d,r;
+  for(const t of[await troca(c,email),c]){if(!t)continue;d=await deriva(t,384);r=COFRE.k[[...d.slice(32,38)].map(x=>x.toString(16).padStart(2,'0')).join('')];if(r)break}
+  if(!r)throw Error('Não abriu. Confira a senha do curso e use o mesmo Gmail que você informou na compra.');
   const chave=await aes(await abre(await aes(d.slice(0,32)),r.slice(1)));
-  S=JSON.parse(new TextDecoder().decode(await abre(chave,COFRE[r[0]])));plano=r[0];grava('codigo',cod);
+  S=JSON.parse(new TextDecoder().decode(await abre(chave,COFRE[r[0]])));plano=r[0];grava('codigo',cod);grava('email',email.trim());
 }
 const copia=async(b,t)=>{const o=b.dataset.o??=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch{b.textContent='Selecione o texto e copie'}setTimeout(()=>b.textContent=o,2000)};
 const toca=()=>{if(!calmo)$$('#area video[loop]').forEach(v=>v.play().catch(()=>{}))},lv=(n,x='')=>`<video src="media/${n}.mp4" poster="media/${n}.jpg" muted loop playsinline ${x}></video>`;
 const topo=()=>`<div class="at"><b>Aprenda Comigo</b><span>Área do aluno: ${NOME[plano]}</span><button class="alt" data-vai="${plano==='t'?'alunos-saber-tudo':'alunos-basico'}">Todas as aulas</button><button class="alt" id="sair">Sair</button></div>`;
 const vai=h=>{if(location.hash==='#'+h)rota();else location.hash=h};
 
-function login(alvo){
+function login(){
   A.className='';
-  const card=(p,cls,v,tx,pr)=>`<article class="mold ${cls}">${lv(v)}<form data-p="${p}"><h2>${NOME[p]}</h2><p>${tx}</p><label for="cod-${p}">Código de acesso<input id="cod-${p}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${p==='b'?'BAS':'TUDO'}-XXXX-XXXX-XX"></label><p class="erro" role="alert"></p><button>Entrar</button></form><div class="tx"><p class="mut">Ainda não comprou? O código chega depois que o Pix de ${pr} for conferido.</p><button class="alt" type="button" data-compra="${p==='b'?'basico':'tudo'}">Comprar o ${NOME[p]}</button></div></article>`;
-  const c=[card('b','','mov_acenar','14 aulas narradas para publicar o seu primeiro vídeo.','R$ 19,90'),card('t','mestre','turmabichos','26 aulas narradas, 16 estilos e as ferramentas de quem quer vender.','R$ 36,90')];
-  A.innerHTML=`<div class="at"><b>Aprenda Comigo</b><span>Área do aluno</span><button class="alt" data-vai="inicio">Voltar ao site</button></div><div class="aw"><h1 style="font-size:clamp(32px,5vw,54px);text-transform:none">Entre com o seu código</h1><p class="mut" style="margin-top:10px">As aulas só abrem para quem já pagou. Cada aluno recebe um código próprio.</p><div class="ent2"><div class="mold"><video src="media/como-entrar.mp4" poster="media/como-entrar.jpg" controls playsinline preload="metadata"></video></div><p>Aperte o play: a Nina explica como receber e usar o seu código.</p></div><div class="lg">${alvo==='t'?c.reverse().join(''):c.join('')}</div></div>`;
-  $$('#area form').forEach(f=>f.onsubmit=async e=>{e.preventDefault();const i=f.querySelector('input'),b=f.querySelector('button'),er=f.querySelector('.erro');er.textContent='';if(!i.value.trim()){er.textContent='Digite o código que você recebeu.';return}b.disabled=true;b.textContent='Abrindo...';try{await entra(i.value);vai(plano==='t'?'alunos-saber-tudo':'alunos-basico')}catch(x){er.textContent=x.message;b.disabled=false;b.textContent='Entrar'}});
+  A.innerHTML=`<div class="at"><b>Aprenda Comigo</b><span>Área do aluno</span><button class="alt" data-vai="inicio">Voltar ao site</button></div><div class="aw"><div class="en"><div><h1>Entre com Gmail e senha</h1><p class="mut" style="margin:10px 0 20px">As aulas só abrem para quem já pagou. Use o Gmail da compra e a senha do curso que você recebeu nele.</p><article class="mold"><form id="fe"><label for="email">Seu Gmail<input id="email" type="email" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="seunome@gmail.com"></label><label for="cod">Senha do curso<input id="cod" type="password" autocomplete="current-password" autocapitalize="characters" spellcheck="false"></label><button type="button" class="alt" id="ver">Mostrar senha</button><p class="erro" role="alert"></p><button type="submit">Entrar</button><p class="mut">Não use a senha da sua conta Google. A senha do curso chegou no seu Gmail.</p></form></article></div><div class="mold"><video src="media/como-entrar.mp4" poster="media/como-entrar.jpg" controls playsinline preload="metadata"></video></div></div>
+  <h2 class="nv">Ainda não comprou?</h2><p>A senha chega no seu Gmail depois que o Pix for conferido.</p><div class="lin" style="margin-top:16px"><button data-compra="basico">Comprar o Básico, R$ 19,90</button><button data-compra="tudo">Comprar o Saber tudo, R$ 36,90</button></div></div>`;
+  $('#email').value=ler('email','');
+  $('#ver').onclick=e=>{const c=$('#cod'),v=c.type==='password';c.type=v?'text':'password';e.currentTarget.textContent=v?'Esconder senha':'Mostrar senha'};
+  $('#fe').onsubmit=async e=>{e.preventDefault();const f=e.target,b=f.querySelector('[type=submit]'),er=f.querySelector('.erro'),m=$('#email').value,c=$('#cod').value;er.textContent=!valido(m)?'Digite o seu Gmail completo.':!c.trim()?'Digite a senha do curso que você recebeu.':'';if(er.textContent)return;b.disabled=true;b.textContent='Abrindo...';try{await entra(m,c);vai(plano==='t'?'alunos-saber-tudo':'alunos-basico')}catch(x){er.textContent=x.message;b.disabled=false;b.textContent='Entrar'}};
+}
+// Painel do dono: cria o código de um aluno a partir do Gmail. A senha do dono abre a chave guardada em COFRE.dono.
+let D=null;const abreDono=async s=>{const d=await deriva(limpo(s),384);D=JSON.parse(new TextDecoder().decode(await abre(await aes(d.slice(0,32)),COFRE.dono)));grava('dono',s)};
+async function dono(){
+  A.className='mestre';const topoD=`<div class="at"><b>Aprenda Comigo</b><span>Painel do dono</span><button class="alt" data-vai="inicio">Voltar ao site</button></div>`;
+  if(!D){const s=ler('dono','');if(s)try{await abreDono(s)}catch{}}
+  if(!D){A.innerHTML=topoD+`<div class="aw"><div class="en so"><div><h1>Painel do dono</h1><article class="mold" style="margin-top:20px"><form id="fdono"><label for="senha">Senha do dono<input id="senha" type="password" autocomplete="current-password"></label><p class="erro" role="alert"></p><button>Abrir painel</button></form></article></div></div></div>`;
+    $('#fdono').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;try{await abreDono($('#senha').value);dono()}catch{e.target.querySelector('.erro').textContent='Senha errada. Tente de novo.';b.disabled=false}};return}
+  A.innerHTML=topoD+`<div class="aw"><h1 style="font-size:clamp(32px,5vw,54px);text-transform:none">Criar senha de aluno</h1><p style="margin-top:10px">Primeiro confira no seu banco se o Pix caiu.</p><div class="en" style="margin-top:22px"><article class="mold"><form id="fg"><label for="ge">Gmail do aluno<input id="ge" type="email" inputmode="email" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="aluno@gmail.com"></label><label for="gp">Plano que ele pagou<select id="gp"><option value="">Escolha o plano</option><option value="b">Básico, R$ 19,90</option><option value="t">Saber tudo, R$ 36,90</option></select></label><p class="erro" role="alert"></p><button>Criar senha</button></form></article><div id="gr"></div></div><h2 class="nv">Senhas que você criou</h2><p>Esta lista fica só neste aparelho. Se perder, digite o mesmo Gmail e plano: a senha sai igual.</p><div class="ls" id="gl"></div></div>`;
+  const lista=()=>{const l=ler('vendas',[]);$('#gl').innerHTML=l.length?l.map(v=>`<div><b>${esc(v[0])}</b><span>${NOME[v[1]]}</span><span>${esc(v[2])}</span><span>${esc(v[3])}</span></div>`).join(''):'<p class="mut">Nenhuma senha criada ainda.</p>'};lista();
+  $('#fg').onsubmit=async e=>{e.preventDefault();const m=$('#ge').value.trim().toLowerCase(),p=$('#gp').value,er=e.target.querySelector('.erro'),b=e.target.querySelector('button');er.textContent=!valido(m)?'Digite o Gmail completo do aluno.':!p?'Escolha o plano que ele pagou.':'';if(er.textContent)return;b.disabled=true;
+    const c=(await troca(D[p],m)).replace(/^([A-Z]+?)(.{4})(.{4})(.{2})$/,(x,...g)=>g.slice(0,4).join('-')),as='Seu acesso ao curso de vídeos em 3D',tx=`Oi! Seu pagamento foi confirmado.\n\nPlano: ${NOME[p]}\nSeu Gmail de acesso: ${m}\nSua senha do curso: ${c}\n\nComo entrar:\n1. Abra ${SITE}#alunos\n2. Digite este mesmo Gmail e a senha do curso.\n3. Toque em Entrar.\n\nEsta senha só funciona com o seu Gmail e não é a senha da sua conta Google. Boas aulas!\nAprenda Comigo`;b.disabled=false;
+    const l=ler('vendas',[]).filter(v=>v[2]!==c);l.unshift([m,p,c,new Date().toLocaleDateString('pt-BR')]);grava('vendas',l);lista();
+    $('#gr').innerHTML=`<div class="cx"><b>Senha criada</b><div class="gr">${c}</div><pre>${esc(tx)}</pre><a class="btn" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(m)}&su=${encodeURIComponent(as)}&body=${encodeURIComponent(tx)}">Abrir no Gmail para enviar</a><button class="alt" id="cm">Copiar mensagem</button><button class="alt" id="ce">Copiar Gmail do aluno</button></div>`;$('#cm').onclick=x=>copia(x.currentTarget,tx);$('#ce').onclick=x=>copia(x.currentTarget,m);if(innerWidth<821)$('#gr').scrollIntoView({behavior:calmo?'auto':'smooth'})};
 }
 const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0');
 const NIVEL=[[1,'Nível 1: Aprendiz','Do zero ao primeiro vídeo publicado.'],[15,'Nível 2: Criador','Personagem fixo, boca sincronizada, novelas e todos os estilos.'],[21,'Nível 3: Mestre','Crescer, vender e nunca ficar sem ideia.']];
@@ -33,7 +50,7 @@ const FERR=[[3,'Contador de roteiro'],[4,'Montador de comando'],[6,'Biblioteca d
 function painel(){
   A.className=plano==='t'?'mestre':'';const n=S.aulas.length,f=S.aulas.filter((_,i)=>feito.has(i+1)).length,prox=S.aulas.findIndex((_,i)=>!feito.has(i+1))+1||n;
   let m='',h='';S.aulas.forEach((a,i)=>{const nv=plano==='t'&&NIVEL.find(x=>x[0]===i+1);if(nv||a.m!==m){if(m)h+='</div>';if(nv)h+=`<h2 class="nv">${nv[1]}</h2><p>${nv[2]}</p>`;m=a.m;h+=`<h3 class="mo">${esc(m)}</h3><div class="la">`}h+=`<button class="mold${feito.has(i+1)?' ok':''}" data-vai="aula-${i+1}"><img src="${a.v}.jpg" alt="" loading="lazy"><b>${i+1}. ${esc(a.t)}</b><small>${feito.has(i+1)?'Concluída':'Vídeo de '+mmss(a.dur)}</small></button>`});h+='</div>';
-  A.innerHTML=topo()+`<div class="aw"><div class="bv"><div class="mold"><video src="${S.bv}.mp4" poster="${S.bv}.jpg" controls playsinline preload="metadata" style="aspect-ratio:1"></video></div><div><h1>${plano==='t'?'Bem-vindo ao Saber tudo':'Bem-vindo ao Básico'}</h1><p>${plano==='t'?'Aqui você vai além do primeiro vídeo: cria uma turma, escreve novela e aprende a vender.':'Siga as aulas em ordem. No fim, você terá um vídeo seu publicado.'}</p><div class="pg" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${f}" aria-label="Aulas concluídas"><i style="width:${f/n*100}%"></i></div><p class="mut">${f} de ${n} aulas concluídas</p><button data-vai="aula-${prox}">${f===n?'Rever o curso':f?'Continuar na aula '+prox:'Começar a aula 1'}</button></div></div>
+  A.innerHTML=topo()+`<div class="aw"><div class="bv"><div class="mold"><video src="${S.bv}.mp4" poster="${S.bv}.jpg" controls playsinline preload="metadata" style="aspect-ratio:1"></video></div><div><h1>${plano==='t'?'Bem-vindo ao Saber tudo':'Bem-vindo ao Básico'}</h1><p>${plano==='t'?'Aqui você vai além do primeiro vídeo: cria uma turma, escreve novela e aprende a vender.':'Siga as aulas em ordem. No fim, você terá um vídeo seu publicado.'}</p><div class="pg" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${f}" aria-label="Aulas concluídas"><i style="width:${f/n*100}%"></i></div><p class="mut">${f} de ${n} aulas concluídas. Você entrou com ${esc(ler('email',''))}</p><button data-vai="aula-${prox}">${f===n?'Rever o curso':f?'Continuar na aula '+prox:'Começar a aula 1'}</button></div></div>
   ${plano==='t'?`<h2 class="nv" style="margin-top:0">Suas ferramentas</h2><p>Atalhos para usar todo dia.</p><div class="lin" style="margin-top:16px">${FERR.map(x=>`<button class="alt" data-vai="aula-${x[0]}" data-fer="1">${x[1]}</button>`).join('')}</div>`:''}${h}
   ${plano==='b'?`<div class="up mold"><h2>Quer ir além?</h2><p>O Saber tudo tem mais 12 aulas: boca acompanhando a fala, conversa entre dois bonecos, novela em episódios, os 16 estilos, Blender e como vender.</p><button data-compra="tudo">Conhecer o Saber tudo, R$ 36,90</button></div>`:''}</div>`;toca();scrollTo(0,0);
 }
@@ -73,11 +90,12 @@ ideias(f){f.innerHTML=sel('ic','Categoria',['Todas',...Object.keys(S.ideias)])+`
 };
 A.addEventListener('click',e=>{const b=e.target.closest('[data-vai],[data-compra],#sair');if(!b)return;if(b.id==='sair'){S=null;plano='';grava('codigo','');vai('alunos');return}if(b.dataset.compra){compra(b.dataset.compra);return}irFer=b.dataset.fer;vai(b.dataset.vai)});
 async function rota(){
-  const h=location.hash.slice(1),al=/^(alunos|aula-)/.test(h);window.speechSynthesis?.cancel();
+  const h=location.hash.slice(1),al=/^(alunos|aula-|painel-dono)/.test(h);window.speechSynthesis?.cancel();
   if(!al){if(document.body.classList.contains('aluno')){document.body.classList.remove('aluno');A.innerHTML='';const x=h&&document.getElementById(h);x?x.scrollIntoView():scrollTo(0,0)}return}
   document.body.classList.add('aluno');$$('body>:not(#area) video').forEach(v=>v.pause());
-  if(!S){const c=ler('codigo','');if(c){A.innerHTML='<div class="aw"><p>Abrindo suas aulas...</p></div>';try{await entra(c)}catch{}}}
-  if(!S){login(h==='alunos-saber-tudo'?'t':'b');toca();scrollTo(0,0);return}
+  if(h==='painel-dono'){A.innerHTML='';await dono();scrollTo(0,0);return}
+  if(!S){const c=ler('codigo','');if(c){A.innerHTML='<div class="aw"><p>Abrindo suas aulas...</p></div>';try{await entra(ler('email',''),c)}catch{}}}
+  if(!S){login();toca();scrollTo(0,0);return}
   const n=+(h.match(/^aula-(\d+)$/)||[])[1];n?aula(n):painel();
 }
 addEventListener('hashchange',rota);rota();
