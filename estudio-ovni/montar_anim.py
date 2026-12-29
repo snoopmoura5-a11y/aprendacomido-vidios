@@ -117,10 +117,10 @@ def legenda(d, t):
 
 def cabecalho(im, d, t):
     # selo "CASO REAL" + título do caso
-    d.rounded_rectangle((W / 2 - 150, 150, W / 2 + 150, 206), 28, fill=(220, 30, 30))
-    d.text((W / 2, 178), 'CASO REAL', font=MONT(36, 'Black'), fill=(255, 255, 255), anchor='mm')
-    texto_c(d, (W / 2, 262), C['titulo'].upper(), ANTON(78), (255, 255, 255), 8)
-    d.text((W / 2, 322), f"{C['onde']}  ·  {C['ano']}", font=MONT(32, 'Bold'), fill=(255, 255, 255), anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0))
+    d.rounded_rectangle((W / 2 - 150, 260, W / 2 + 150, 316), 28, fill=(220, 30, 30))
+    d.text((W / 2, 288), 'CASO REAL', font=MONT(36, 'Black'), fill=(255, 255, 255), anchor='mm')
+    texto_c(d, (W / 2, 372), C['titulo'].upper(), ANTON(78), (255, 255, 255), 8)
+    d.text((W / 2, 432), f"{C['onde']}  ·  {C['ano']}", font=MONT(32, 'Bold'), fill=(255, 255, 255), anchor='mm', stroke_width=4, stroke_fill=(0, 0, 0))
 
 def abertura(im, d, t):
     # gancho nos primeiros 2,2 s
@@ -179,20 +179,21 @@ def capa():
     if z > 1:
         cw, ch = int(W / z), int(H / z); x0 = (W - cw) // 2; y0 = int((H - ch) * 0.65)
         cena = cena.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.LANCZOS)
+    desc = Image.new('RGB', (W, H)); desc.paste(cena, (0, 320)); cena = desc  # cena desce pra ficar abaixo do título
     fundo = _lowpoly(cor, W, H, hash(k) % 1000)
     y = np.mgrid[0:H, 0:W][0]
-    m = np.clip((y - 430) / 260, 0, 1)  # topo colorido, cena aparece de 430 px pra baixo
+    m = np.clip((y - 720) / 300, 0, 1)  # topo colorido, cena aparece de 430 px pra baixo
     im = Image.composite(cena, fundo, Image.fromarray((m * 255).astype(np.uint8)))
     v = vinheta().point(lambda x: int(x * 0.5)); im.paste((0, 0, 0), (0, 0), v)
     d = ImageDraw.Draw(im)
     ts = _ajusta(cham, lambda s: MONT(s, 'Black'), 74, 900)
-    d.text((W / 2, 150), cham, font=MONT(ts, 'Black'), fill=(255, 255, 255), anchor='mm', stroke_width=9, stroke_fill=(20, 15, 10))
+    d.text((W / 2, 400), cham, font=MONT(ts, 'Black'), fill=(255, 255, 255), anchor='mm', stroke_width=9, stroke_fill=(20, 15, 10))
     linhas = [tit]
     if len(tit) > 12 and ' ' in tit:
         ws = tit.split(); md = len(ws) // 2 if len(ws) > 2 else 1; linhas = [' '.join(ws[:md]), ' '.join(ws[md:])]
     tt = min(_ajusta(l, ANTON, 230, 1000) for l in linhas)
     for n, l in enumerate(linhas):
-        yy = 300 + n * tt * 1.02
+        yy = 560 + n * tt * 1.02
         d.text((W / 2 + 8, yy + 10), l, font=ANTON(tt), fill=(20, 15, 10), anchor='mm', stroke_width=16, stroke_fill=(20, 15, 10))
         d.text((W / 2, yy), l, font=ANTON(tt), fill=(255, 214, 20), anchor='mm', stroke_width=14, stroke_fill=(25, 18, 12))
     return im
