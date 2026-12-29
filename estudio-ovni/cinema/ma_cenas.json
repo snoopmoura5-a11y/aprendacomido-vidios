@@ -1,0 +1,32 @@
+[
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/ma/1_pipa.png",
+  "seed": 61,
+  "prompt": "a boy flying a colorful paper kite on a grassy hilltop overlooking Guanabara bay and the city of Niteroi in 1966, seen from behind, late afternoon, tall grass, sea and mountains in the distance"
+ },
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/ma/2_mascaras.png",
+  "seed": 63,
+  "prompt": "two crude handmade metal eye masks made of grey lead lying on the grass of a hilltop next to a folded old raincoat, overcast foggy afternoon, mysterious, close-up, no people"
+ },
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/ma/3_caderno.png",
+  "seed": 75,
+  "prompt": "a small closed old leather notebook lying on the grass of a hilltop, a pencil and a few small white capsules beside it, overcast light, mysterious mood, extreme shallow depth of field, no people, closed cover, no text"
+ },
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/ma/4_bar.png",
+  "seed": 67,
+  "prompt": "inside a small 1960s Brazilian bar at dusk, a nervous man in a grey suit seen from behind sitting at the counter looking at his wristwatch, a waitress blurred in the background, warm tungsten light, vintage"
+ },
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/ma/5_laudo.png",
+  "seed": 69,
+  "prompt": "a 1960s forensic laboratory, an old brass microscope, glass test tubes and a closed manila folder on a metal table, dim cold light, mysterious, no people, no readable text"
+ },
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/ma/6_luz.png",
+  "seed": 77,
+  "prompt": "two men in raincoats seen from behind as silhouettes on a dark hilltop at night, above them a huge brilliant glowing white sphere of light floating in the cloudy night sky, rays of light, city lights of Niteroi far below, cinematic, mysterious"
+ }
+]

@@ -1,0 +1,27 @@
+[
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/tr/1_ceu.png",
+  "seed": 81,
+  "prompt": "a straight line of about twenty small bright white dots of light crossing the starry night sky in a perfect row above a small town in the countryside of Parana Brazil, a few people standing on a street seen from behind looking up and pointing, street lamps, cinematic night"
+ },
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/tr/2_festa.png",
+  "seed": 83,
+  "prompt": "a Christmas party in a backyard in Brazil at night with warm string lights, a long table, guests seen from behind looking up in awe at a row of small bright lights crossing the sky, festive and magical"
+ },
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/tr/3_observatorio.png",
+  "seed": 85,
+  "prompt": "a white astronomical observatory dome with the slit open and a large telescope pointing at a clear starry night sky, Milky Way, in the hills of southern Brazil, no people"
+ },
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/tr/4_satelites.png",
+  "seed": 87,
+  "prompt": "view from space of a long train of small flat internet satellites flying in a perfect line in low orbit above the curved Earth, sunlight glinting on solar panels, blue atmosphere, realistic space photography"
+ },
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/tr/5_espalham.png",
+  "seed": 89,
+  "prompt": "view from space of many small flat satellites spreading apart from each other in orbit high above the Earth, thrusters glowing faintly, the planet below with clouds and city lights at night, realistic space photography"
+ }
+]
