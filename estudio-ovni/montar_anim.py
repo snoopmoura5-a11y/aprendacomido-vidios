@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 H0 = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H0)
 import roteiros
-k = sys.argv[1]; C = roteiros.CAUSOS[k]; D = f'{H0}/trab/{k}'
+k = sys.argv[1]; C = roteiros.CAUSOS[k]; D = os.environ.get('DIRK') or f'{H0}/trab/{k}'
 T = json.load(open(f'{D}/tempos.json')); PH = T['PH']; CTA = T['CTA']; DUR = T['dur']
 FPSR = int(os.environ.get('FPS', 15)); FPS = 30; W, H = 1080, 1920
 F = f'{H0}/fonts/'
@@ -72,7 +72,7 @@ def quadro(i, j):
     if key in _cache: return _cache[key]
     f = f'{D}/anim/{i:02d}/{j:04d}.png'
     im = Image.open(f).convert('RGB').resize((W, H), Image.LANCZOS)
-    im = grade(im)
+    im = grade(im) if not os.environ.get('LEVE') else ImageEnhance.Contrast(ImageEnhance.Color(im).enhance(1.04)).enhance(1.04)
     if len(_cache) > 6: _cache.clear()
     _cache[key] = im; return im
 
@@ -174,8 +174,10 @@ def _ajusta(txt, fonte, tam, larg):
 def capa():
     i, f, z, cor, cham, tit = CAPA.get(k, (1, 0.5, 1.1, (200, 40, 50), 'CASO REAL', C.get('titulo', '').upper()))
     i = min(i, len(PH) - 1)
+    if os.environ.get('LEVE'): z = 1.0
     cena = quadro(i, max(1, int(NFR[i] * f))).copy()
-    cena = ImageEnhance.Contrast(ImageEnhance.Color(cena).enhance(1.2)).enhance(1.1)
+    if not os.environ.get('LEVE'): cena = ImageEnhance.Contrast(ImageEnhance.Color(cena).enhance(1.2)).enhance(1.1)
+    else: cena = ImageEnhance.Brightness(cena).enhance(1.35)
     if z > 1:
         cw, ch = int(W / z), int(H / z); x0 = (W - cw) // 2; y0 = int((H - ch) * 0.65)
         cena = cena.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.LANCZOS)

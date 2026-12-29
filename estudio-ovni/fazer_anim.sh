@@ -1,6 +1,6 @@
 #!/bin/bash
 # bash fazer_anim.sh <causo>  — depois que os quadros 3D existem: monta 4 pedaços, junta e põe o áudio.
-k=$1; H=/tmp/claude-0/s/600753034898/scratchpad/hq; D=$H/trab/$k; cd $H
+k=$1; H=/tmp/claude-0/s/600753034898/scratchpad/hq; D=${DIRK:-$H/trab/$k}; cd $H
 dur=$(python3 -c "import json;print(json.load(open('$D/tempos.json'))['dur'])")
 rm -f $D/va_*.mp4
 for c in 0 1 2 3; do

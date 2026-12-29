@@ -1,0 +1,33 @@
+[
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/va/1_meninas.png",
+  "seed": 21,
+  "rosto": true,
+  "prompt": "three Brazilian women in their twenties wearing 1990s clothes walking side by side on a muddy vacant lot in a small Brazilian town in the late afternoon after rain, seen from behind, puddles reflecting golden sunset, brick wall, houses with clay roof tiles"
+ },
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/va/2_criatura.png",
+  "seed": 5,
+  "prompt": "a strange small alien creature crouching next to an old brick wall in a muddy vacant lot, dark brown oily wet skin, oversized bald head with three bumps on top, large glowing red eyes, thin arms, sci-fi movie creature, eerie golden sunset light, close-up"
+ },
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/va/3_fuga.png",
+  "seed": 31,
+  "prompt": "three young women fully dressed in modest 1990s clothes, long-sleeve shirts and long skirts and jeans, running away in panic down a wet dirt street of a small Brazilian town at dusk, seen from behind, distant, puddles splashing, houses with clay roof tiles, dramatic stormy sky, family friendly"
+ },
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/va/4_militares.png",
+  "seed": 41,
+  "prompt": "a calm convoy of Brazilian army trucks with olive green canvas covers and one red fire department truck parked on a quiet street of a small Brazilian town in 1996, a few soldiers standing beside the trucks, overcast sky, wet asphalt, no fire, no smoke, no explosions, wide shot"
+ },
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/va/5_inquerito.png",
+  "seed": 53,
+  "prompt": "a single vintage typewriter on a dark wooden desk in a dim 1990s military office, a closed brown cardboard folder next to it, a brass desk lamp glowing, blank paper, extreme shallow depth of field, moody, no people, no readable text"
+ },
+ {
+  "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/va/6_caixa.png",
+  "seed": 3,
+  "prompt": "a large water tower shaped like a flying saucer on a tall column in a town square of a small Brazilian city, palm trees, colorful houses, warm sunset sky, wide shot"
+ }
+]
