@@ -154,7 +154,7 @@ CAPA = {  # caso: (cena, posição, zoom, cor de fundo, chamada, título)
  'campolargo': (4, 0.6, 1.15, (60, 70, 100), 'ELE FILMOU TUDO', 'LUZES NO PARANÁ'),
  'bichara': (4, 0.5, 1.2, (170, 30, 90), 'SUMIU DO QUARTEL', 'O SOLDADO'),
  'mascaras': (2, 0.5, 1.15, (90, 90, 90), 'MISTÉRIO EM NITERÓI', 'MÁSCARAS DE CHUMBO'),
- 'trenzinho': (2, 0.5, 1.1, (230, 70, 140), 'OVNI OU SATÉLITE?', 'TREM DE LUZES'),
+ 'trenzinho': (1, 0.5, 1.1, (230, 70, 140), 'OVNI OU SATÉLITE?', 'TREM DE LUZES'),
 }
 CAPA_T = 0.1
 def _lowpoly(cor, w, h, seed):

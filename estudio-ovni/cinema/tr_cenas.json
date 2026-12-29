@@ -6,8 +6,8 @@
  },
  {
   "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/tr/2_festa.png",
-  "seed": 83,
-  "prompt": "a Christmas party in a backyard in Brazil at night with warm string lights, a long table, guests seen from behind looking up in awe at a row of small bright lights crossing the sky, festive and magical"
+  "seed": 93,
+  "prompt": "a Christmas party in a backyard in Brazil at night with warm string lights, a group of guests seen from behind, standing and looking up at the dark night sky, backs to the camera, no faces visible, a long table with candles, festive and magical, wide shot"
  },
  {
   "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/tr/3_observatorio.png",
@@ -21,7 +21,7 @@
  },
  {
   "out": "/tmp/claude-0/s/600753034898/scratchpad/ia/tr/5_espalham.png",
-  "seed": 89,
-  "prompt": "view from space of many small flat satellites spreading apart from each other in orbit high above the Earth, thrusters glowing faintly, the planet below with clouds and city lights at night, realistic space photography"
+  "seed": 95,
+  "prompt": "realistic photo from the International Space Station of the curved Earth at night with clouds and the thin blue atmosphere glowing on the horizon, a few tiny bright satellites scattered far apart in the black sky above, stars"
  }
 ]
