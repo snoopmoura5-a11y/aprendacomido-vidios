@@ -1,7 +1,7 @@
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const real = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+const real = v => v == null ? '[COLOCAR preço]' : 'R$ ' + v.toFixed(2).replace('.', ',');
 const zap = m => 'https://wa.me/' + (CASA.ddd ? '55' + CASA.ddd + CASA.fone : '') + '?text=' + encodeURIComponent(m);
 $$('[data-z]').forEach(a => { a.href = zap(a.dataset.z); a.target = '_blank'; a.rel = 'noopener'; });
 
@@ -21,7 +21,7 @@ function toca() {
   if (toca.ja) return; toca.ja = 1;
   fi.muted = false; fi.volume = 1;
   const ok = () => requestAnimationFrame(olha);
-  fi.play().then(() => { comSom = true; ok(); }).catch(() => { fi.muted = true; fi.play().then(ok).catch(() => fecha(true)); });
+  fi.play().then(() => { comSom = ouviu = true; ok(); }).catch(() => { fi.muted = true; fi.play().then(ok).catch(() => fecha(true)); });
 }
 if (calmo) fecha(true);
 else {
@@ -32,12 +32,44 @@ else {
   setTimeout(toca, 1500);                                  // aparelhos que só carregam ao tocar
   setTimeout(() => { if (fi.currentTime === 0) fecha(true); }, 9000); // internet ruim: não prende ninguém
 }
+/* ---------- som dos hambúrgueres caindo ---------- */
+if (navigator.audioSession) try { navigator.audioSession.type = 'playback'; } catch {}
+let mesa = null; const sons = {};
+function ligaMesa() {                      // só funciona a partir de um toque
+  if (mesa) { if (mesa.state !== 'running') mesa.resume().catch(() => {}); return; }
+  const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+  mesa = new A(); mesa.resume().catch(() => {});
+  ['tum1', 'tum2', 'cai'].forEach(n => { sons[n] = fetch(`v/${n}.mp3`).then(r => r.arrayBuffer()).then(b => new Promise((o, e) => mesa.decodeAudioData(b, o, e))); sons[n].catch(() => {}); });
+}
+function som(n, vol = 1, tom = 1) {
+  if (!mesa || !sons[n]) return; const t = performance.now();
+  sons[n].then(b => {
+    if (performance.now() - t > 400) return;
+    const s = mesa.createBufferSource(), g = mesa.createGain(); s.buffer = b; s.playbackRate.value = tom; g.gain.value = vol;
+    s.connect(g).connect(mesa.destination); s.start(); (window.tocados ||= []).push(n);
+  }).catch(() => {});
+}
+['pointerup', 'click', 'keydown'].forEach(e => addEventListener(e, ligaMesa, true));
 /* navegador bloqueou o som: entra sozinho no primeiro toque */
 const eventos = ['pointerup', 'touchend', 'click', 'keydown'];
 let brasa = null;
-const primeiro = () => {
+let caindo = false, ouviu = false;
+function caiComSom() {
+  if (caindo || ouviu || calmo || !fi.ended) return; caindo = true; fi.muted = false;
+  fi.play().then(() => {
+    comSom = ouviu = true; solta(); ab.classList.remove('parou', 'treme'); requestAnimationFrame(olha);
+    fi.addEventListener('ended', () => { ab.classList.add('parou'); caindo = false; }, { once: true });
+  }).catch(() => { caindo = false; fi.muted = true; });
+}
+/* rolou antes de tocar? ao voltar para a capa, a queda acontece com som */
+if (window.IntersectionObserver) new IntersectionObserver(e => { if (e[0].isIntersecting && mesa) caiComSom(); }, { threshold: .7 }).observe(ab);
+const primeiro = ev => {
   if (comSom || calmo) return solta();
-  if (!fi.ended && !fi.paused) { fi.muted = false; if (fi.paused) { fi.muted = true; fi.play().catch(() => {}); return; } comSom = true; solta(); }
+  if (!fi.ended && !fi.paused) { fi.muted = false; if (fi.paused) { fi.muted = true; fi.play().catch(() => {}); return; } comSom = ouviu = true; solta(); }
+  else if (fi.ended && scrollY < innerHeight * .5 && !ev.target.closest?.('a,button')) {   // a queda acontece de novo, agora com som
+    caiComSom();
+  }
+  else if (ev.target.closest?.('.cz')) solta();                                           // o cartaz já tem o som dele
   else { if (brasa) return; brasa = new Audio('v/brasa.mp3'); brasa.volume = .7; brasa.play().then(() => { comSom = true; solta(); }).catch(() => { brasa = null; }); }
 };
 const solta = () => eventos.forEach(e => removeEventListener(e, primeiro, true));
@@ -75,12 +107,22 @@ const NOME = ['Base do pão', 'Carne na brasa', 'Cheddar', 'Bacon', 'Tomate', 'C
 const pc = $('#cena3 canvas'), cx = pc.getContext('2d');
 $('#cena3').insertAdjacentHTML('beforeend', NOME.map((n, i) => `<b class="${i % 2 ? 'd' : 'e'}" style="top:${(CAMADA[i].alt * 100).toFixed(1)}%">${n}</b>`).join(''));
 let abre = 0, visto = false;
+/* cada pedaço sobe e cai na sua vez: o pão de cima é o último a encostar */
+const solto = i => { const k = Math.max(0, Math.min(1, (abre - (8 - i) / 8 * .5) / .5)); return k * k * (3 - 2 * k); };
+const noAr = Array(9).fill(false);
+function quedas() {
+  for (let i = 1; i < 9; i++) {
+    const s = solto(i);
+    if (s > .25) noAr[i] = true;
+    else if (noAr[i] && s < .03) { noAr[i] = false; if (visto) i === 8 ? som('cai', .9) : som(i % 2 ? 'tum2' : 'tum1', .8, .9 + i * .04); }
+  }
+}
 const desenha = t => {
   if (fotos.filter(f => f && f.complete && f.naturalWidth).length < 9) return;
   const a = abre * abre * (3 - 2 * abre); cx.clearRect(0, 0, 640, 1152);
   fotos.forEach((f, i) => {
     const c = CAMADA[i], v = calmo ? 0 : a * Math.sin(t / 900 + i * 1.3) * 5, g = calmo ? 0 : a * Math.sin(t / 1300 + i * 2.1) * .012;
-    cx.save(); cx.translate(c.x + f.naturalWidth / 2, c.y + f.naturalHeight / 2 + (1 - a) * (c.fecha - 205) + v); cx.rotate(g);
+    cx.save(); cx.translate(c.x + f.naturalWidth / 2, c.y + f.naturalHeight / 2 + (1 - solto(i)) * c.fecha - (1 - a) * 205 + v); cx.rotate(g);
     cx.drawImage(f, -f.naturalWidth / 2, -f.naturalHeight / 2); cx.restore();
   });
 };
@@ -90,13 +132,13 @@ const rola = () => {
   const s = $('#prota'), r = s.getBoundingClientRect(), H = innerHeight, p = Math.max(0, Math.min(1, -r.top / (r.height - H || 1)));
   if (r.bottom > -H && r.top < 2 * H) {
     abre = calmo ? 1 : p < .46 ? p / .46 : p < .7 ? 1 : 1 - (p - .7) / .3;
-    s.style.setProperty('--a', (abre * abre * (3 - 2 * abre)).toFixed(3)); $('#cena3').classList.toggle('aberto', abre > .93); if (calmo) desenha(0);
+    quedas(); s.style.setProperty('--a', (abre * abre * (3 - 2 * abre)).toFixed(3)); $('#cena3').classList.toggle('aberto', abre > .93); if (calmo) desenha(0);
   }
   const l = $('#salao').getBoundingClientRect();
   if (!calmo && l.bottom > 0 && l.top < H) $('#salao video').style.transform = `scale(${(1 + (H - l.top) / (H + l.height) * .12).toFixed(4)})`;
   const f = $('#fim').getBoundingClientRect();
   if (!calmo && f.top < H) $('#rolo').style.transform = `translate3d(0,${Math.max(0, (f.top / H)) * 150}px,0)`;
-  const ap = $('#pedir'), d = f.top < H * .45; ap.classList.toggle('off', scrollY < H * .7 || d);
+  const ap = $('#pedir'), d = f.top < H * .45; ap.classList.toggle('off', !pedido.length && (scrollY < H * .7 || d));
 };
 let pede = 0; const ag = () => { if (!pede) pede = requestAnimationFrame(() => { pede = 0; rola(); }); };
 addEventListener('scroll', ag, { passive: true }); addEventListener('resize', ag);
@@ -105,9 +147,42 @@ function camadas() { PECA.forEach((n, i) => { const f = fotos[i] = new Image(); 
 /* ---------- cardápio ---------- */
 const ABAS = [['Tradicionais', TRAD], ['Linha Taberna', LINHA], ['Combos', COMBOS], ['Adicionais', ADIC], ['Bebidas', BEB], ['Sobremesas', []]];
 let aba = 1, podeFoto = false;
-const lista = v => `<ul class="lis">${v.map(([n, p]) => `<li>${n}<b>${real(p)}</b></li>`).join('')}</ul>`;
+/* pedido: cada linha é { k, n, p, ex: [[nome, preço, quantidade]], q } */
+let pedido = []; try { pedido = JSON.parse(sessionStorage.getItem('pedido')) || []; } catch {}
+const MAX = 20;
+const qt = (id, q, nome, min = 0) => `<span class="qt" data-id="${id}" role="group" aria-label="Quantidade de ${nome}"><button type="button" data-d="-1" aria-label="Menos ${nome}"${q <= min ? ' disabled' : ''}>−</button><output>${q}</output><button type="button" data-d="1" aria-label="Mais ${nome}"${q >= MAX ? ' disabled' : ''}>+</button></span>`;
+const poeQt = (el, q, min = 0) => { el.children[1].textContent = q; el.children[0].disabled = q <= min; el.children[2].disabled = q >= MAX; };
+const cada = l => l.p + l.ex.reduce((a, x) => a + x[1] * x[2], 0);
+const somaTudo = () => pedido.reduce((a, l) => a + cada(l) * l.q, 0);
+const tem = k => pedido.find(l => l.k === k)?.q || 0;
+function muda(l, d) {
+  const a = pedido.find(x => x.k === l.k);
+  if (a) a.q = Math.min(MAX, a.q + d); else if (d > 0) pedido.push({ ...l, q: Math.min(MAX, d) });
+  pedido = pedido.filter(x => x.q > 0); guarda();
+}
+const falta = () => pedido.some(l => l.p == null), val = l => l.p == null ? 'preço a confirmar' : real(cada(l) * l.q);
+function guarda() {
+  try { sessionStorage.setItem('pedido', JSON.stringify(pedido)); } catch {}
+  const n = pedido.reduce((a, l) => a + l.q, 0);
+  $('#pedir').textContent = n ? `Meu pedido (${n}) ${real(somaTudo())}` : 'Pedir agora'; ag();
+}
+const lista = v => `<ul class="lis">${v.map(([n, p], i) => `<li>${n}<b${p == null ? ' class="np"' : ''}>${real(p)}</b>${qt(i, tem(n), n)}</li>`).join('')}</ul>`;
 $('.abas').innerHTML = ABAS.map(([n], i) => `<button role="tab" id="aba${i}" aria-controls="lista">${n}</button>`).join('');
 const tam = n => { const m = Math.max(...n.split(/[ ]/).map(w => w.length)); return `--fs:clamp(30px,min(${(98 / m).toFixed(1)}vw,14vw),${Math.min(84, 520 / m).toFixed(0)}px)`; };
+/* os cartazes caem um por um quando aparecem na tela */
+let olho = null;
+function cartazes() {
+  if (olho) olho.disconnect(); if (calmo || !window.IntersectionObserver) return;
+  const v = $$('#lista .cz'); v.forEach(c => c.classList.add('espera'));
+  olho = new IntersectionObserver(es => es.filter(e => e.isIntersecting).forEach((e, i) => {
+    olho.unobserve(e.target);
+    setTimeout(() => {
+      if (!e.target.isConnected) return; e.target.classList.replace('espera', 'cai');
+      setTimeout(() => som(i % 2 ? 'tum2' : 'tum1', .6, .9 + i * .05), 270);
+    }, i * 150);
+  }), { threshold: .3 });
+  v.forEach(c => olho.observe(c));
+}
 function mostra() {
   $$('.abas button').forEach((b, i) => { b.setAttribute('aria-selected', i === aba); b.tabIndex = i === aba ? 0 : -1; });
   $('#lista').setAttribute('aria-labelledby', 'aba' + aba);
@@ -117,19 +192,48 @@ function mostra() {
     : aba === 3 ? lista(v)
     : aba === 4 ? `<div class="beb"><img alt="Copo de refrigerante gelado" ${podeFoto ? 'src' : 'data-f'}="i/copo.webp">${lista(v)}</div>`
     : `<ul class="lis"><li>[COLOCAR sobremesas]<b>[COLOCAR preço]</b></li></ul>`;
+  if (aba < 3) cartazes();
 }
 const pinta = () => { podeFoto = true; $$('img[data-f]').forEach(i => { i.src = i.dataset.f; }); };
 $('.abas').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; aba = +b.id.slice(3); mostra(); b.scrollIntoView({ inline: 'center', block: 'nearest' }); });
 $('.abas').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; aba = (aba + d + ABAS.length) % ABAS.length; mostra(); $('#aba' + aba).focus(); });
-const dl = $('#det');
+const dl = $('#det'), dp = $('#ped');
 $('#lista').addEventListener('click', e => {
-  const b = e.target.closest('.cz'); if (!b) return; const [n, p, i, f] = ABAS[aba][1][b.dataset.k], combo = /combo/i.test(n);
-  const op = [...(combo ? [] : [[`Virar combo, com batata e refri`, MAIS_COMBO]]), ...ADIC];
-  dl.innerHTML = `<button class="fx" aria-label="Fechar">×</button><div class="det"><img src="i/${i}.webp" alt="Imagem ilustrativa: ${n}"><div><h3>${n}</h3><em>${f}</em><p>Ingredientes: [COLOCAR]</p><p style="margin:16px 0 4px"><b>Quer incrementar?</b></p>${op.map(([q, v], k) => `<label for="op${k}"><input type="checkbox" id="op${k}" data-k="${k}">${q}<span>+ ${real(v)}</span></label>`).join('')}<a class="bt" target="_blank" rel="noopener"></a></div></div>`;
-  const soma = () => { const s = [...dl.querySelectorAll('input:checked')].map(x => op[x.dataset.k]), t = s.reduce((a, x) => a + x[1], p), a = dl.querySelector('.bt'); a.textContent = `Pedir por ${real(t)}`; a.href = zap(`Olá, Taberna Carioca! Quero pedir:\n1 ${n} (${real(p)})${s.map(x => `\n+ ${x[0]} (${real(x[1])})`).join('')}\nTotal: ${real(t)}`); };
-  dl.onchange = soma; soma(); dl.showModal(); dl.scrollTop = 0;
+  const m = e.target.closest('.qt button');
+  if (m) { const g = m.parentNode, [n, p] = ABAS[aba][1][g.dataset.id]; muda({ k: n, n, p, ex: [] }, +m.dataset.d); poeQt(g, tem(n)); return; }
+  const b = e.target.closest('.cz'); if (!b) return;
+  const [n, p, i, f] = ABAS[aba][1][b.dataset.k], op = /combo/i.test(n) ? ADIC : [['Virar combo, com batata e refri', MAIS_COMBO], ...ADIC];
+  const q = op.map(() => 0); let un = 1;
+  dl.innerHTML = `<button class="fx" aria-label="Fechar">×</button><div class="det"><img class="cai" src="i/${i}.webp" alt="Imagem ilustrativa: ${n}"><div><h3>${n}</h3><em>${f}</em><p>Ingredientes: [COLOCAR]</p><p style="margin:16px 0 4px"><b>Adicionais em cada lanche</b></p>${op.map(([o, v], k) => `<div class="ln">${o}<span>+ ${real(v)}</span>${qt(k, 0, o)}</div>`).join('')}<div class="fim-p">${qt('un', 1, n, 1)}<button class="bt" type="button"></button></div></div></div>`;
+  const linha = () => ({ n, p, ex: op.map((o, k) => [o[0], o[1], q[k]]).filter(x => x[2]) });
+  const soma = () => { dl.querySelector('.fim-p .bt').textContent = `Adicionar ${real(cada(linha()) * un)}`; };
+  dl.onclick = ev => {
+    const c = ev.target.closest('.qt button');
+    if (c) {
+      const g = c.parentNode, id = g.dataset.id, d = +c.dataset.d;
+      if (id === 'un') { un = Math.max(1, Math.min(MAX, un + d)); poeQt(g, un, 1); }
+      else { const teto = op[id][1] === MAIS_COMBO ? 1 : MAX; q[id] = Math.max(0, Math.min(teto, q[id] + d)); poeQt(g, q[id]); if (q[id] >= teto) g.children[2].disabled = true; }
+      soma();
+    } else if (ev.target.closest('.fim-p .bt')) { const l = linha(); muda({ ...l, k: n + '|' + aba + JSON.stringify(l.ex) }, un); dl.close(); abrePedido(); }
+    else if (ev.target === dl || ev.target.closest('.fx')) dl.close();
+  };
+  soma(); ligaMesa(); som('cai', 1); dl.showModal(); dl.scrollTop = 0;
 });
-dl.addEventListener('click', e => { if (e.target === dl || e.target.closest('.fx')) dl.close(); });
+/* ---------- meu pedido ---------- */
+function desenhaPedido() {
+  dp.innerHTML = `<button class="fx" aria-label="Fechar">×</button><div class="ped"><h3>Meu pedido</h3>${pedido.length ? `<ul>${pedido.map((l, i) => `<li><strong>${l.n}</strong>${l.ex.length ? `<small>${l.ex.map(x => `+ ${x[2]}x ${x[0]}`).join('<br>')}</small>` : ''}<span class="pr">${val(l)}</span>${qt(i, l.q, l.n)}</li>`).join('')}</ul>` : '<p style="padding:18px 0">Seu pedido está vazio.</p>'}<div class="tot">${pedido.length ? `<p aria-live="polite"><span>Total${falta() ? ' parcial' : ''}</span><span>${real(somaTudo())}</span></p><a class="bt" target="_blank" rel="noopener">Enviar no WhatsApp</a>` : ''}<button class="mais" type="button">Escolher mais itens</button></div></div>`;
+  const a = dp.querySelector('a.bt');
+  if (a) a.href = zap(`Olá, Taberna Carioca! Quero fazer este pedido:\n${pedido.map(l => `\n${l.q}x ${l.n} (${val(l)})${l.ex.map(x => `\n   + ${x[2]}x ${x[0]}${l.q > 1 ? ' em cada' : ''}`).join('')}`).join('')}\n\nTotal: ${real(somaTudo())}${falta() ? ' + itens a confirmar' : ''}`);
+}
+function abrePedido() { desenhaPedido(); dp.showModal(); dp.scrollTop = 0; }
+dp.addEventListener('click', e => {
+  const c = e.target.closest('.qt button');
+  if (c) { const id = c.parentNode.dataset.id, d = c.dataset.d, y = dp.scrollTop; muda(pedido[id], +d); desenhaPedido(); dp.scrollTop = y; (dp.querySelector(`.qt[data-id="${id}"] [data-d="${d}"]:not(:disabled)`) || dp.querySelector('.fx')).focus(); }
+  else if (e.target === dp || e.target.closest('.fx,.mais')) { const m = e.target.closest('.mais'); dp.close(); if (m) $('#elenco').scrollIntoView(); }
+});
+dp.addEventListener('close', () => { if (aba > 2) mostra(); });
+$$('[data-z]').forEach(a => { if (/pedido/.test(a.dataset.z)) a.addEventListener('click', e => { if (pedido.length) { e.preventDefault(); abrePedido(); } }); });
+guarda();
 mostra();
 
 /* ---------- crítica e créditos ---------- */
