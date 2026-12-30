@@ -2,7 +2,6 @@
 const CASA = {
   ddd: '',                       // [COLOCAR] só os 2 números do DDD
   fone: '970155717',             // 9 7015-5717
-  endereco: '[COLOCAR endereço]',
   horario: '[COLOCAR horário]',
   avaliacoes: [                  // [COLOCAR] só avaliações reais de clientes
     ['[COLOCAR avaliação real]', '[COLOCAR nome do cliente]'],
