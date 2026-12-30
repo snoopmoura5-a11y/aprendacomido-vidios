@@ -15,13 +15,13 @@ function fecha(rapido) {
   document.body.classList.add('pronto');
   setTimeout(depois, rapido ? 0 : 500);
 }
-const FECHO = 3.02;                       // instante em que o pão de cima encosta
+const FECHO = 2.24;                       // instante em que o pão de cima encosta
 const olha = () => { if (fi.currentTime >= FECHO || fi.ended) { ab.classList.add('fim', 'treme'); document.body.classList.add('pronto'); } else if (!fi.ended) requestAnimationFrame(olha); };
 function toca() {
   if (toca.ja) return; toca.ja = 1;
   fi.muted = false; fi.volume = 1;
   const ok = () => requestAnimationFrame(olha);
-  fi.play().then(() => { comSom = ouviu = true; ok(); }).catch(() => { fi.muted = true; fi.play().then(ok).catch(() => fecha(true)); });
+  fi.play().then(() => { comSom = true; ok(); }).catch(() => { fi.muted = true; fi.play().then(ok).catch(() => fecha(true)); });
 }
 if (calmo) fecha(true);
 else {
@@ -50,44 +50,44 @@ function som(n, vol = 1, tom = 1, ini = 0) {
   }).catch(() => {});
 }
 ['pointerup', 'click', 'keydown'].forEach(e => addEventListener(e, ligaMesa, true));
-/* navegador bloqueou o som: entra sozinho no primeiro toque */
-const eventos = ['pointerup', 'touchend', 'click', 'keydown'];
-let brasa = null;
-let caindo = false, ouviu = false;
-function caiComSom() {
-  if (caindo || ouviu || calmo || !fi.ended) return; caindo = true; fi.muted = false;
-  fi.play().then(() => {
-    comSom = ouviu = true; solta(); ab.classList.remove('parou', 'treme'); requestAnimationFrame(olha);
-    fi.addEventListener('ended', () => { ab.classList.add('parou'); caindo = false; }, { once: true });
-  }).catch(() => { caindo = false; fi.muted = true; });
+/* som da capa: se o navegador não deixou tocar sozinho, entra no primeiro toque; tocar na capa faz o hambúrguer cair de novo, com som */
+const sq = new Audio(); sq.preload = 'auto'; let caindo = false;
+const somDaQueda = t => { fi.muted = true; sq.volume = 1; try { sq.currentTime = t; } catch {} return sq.play().then(() => { comSom = true; if (Math.abs(sq.currentTime - fi.currentTime) > .12) sq.currentTime = fi.currentTime; }).catch(() => {}); };
+function deNovo() {
+  if (caindo) return; caindo = true; ab.classList.remove('parou', 'treme'); fi.muted = true; fi.currentTime = 0;
+  somDaQueda(0); fi.play().then(() => requestAnimationFrame(olha)).catch(() => { ab.classList.add('parou'); caindo = false; });
 }
-/* rolou antes de tocar? ao voltar para a capa, a queda acontece com som */
-if (window.IntersectionObserver) new IntersectionObserver(e => { if (e[0].isIntersecting && mesa) caiComSom(); }, { threshold: .7 }).observe(ab);
-const primeiro = ev => {
-  if (comSom || calmo) return solta();
-  if (!fi.ended && !fi.paused) { fi.muted = false; if (fi.paused) { fi.muted = true; fi.play().catch(() => {}); return; } comSom = ouviu = true; solta(); }
-  else if (fi.ended && scrollY < innerHeight * .5 && !ev.target.closest?.('a,button')) {   // a queda acontece de novo, agora com som
-    caiComSom();
-  }
-  else if (ev.target.closest?.('.cz,#cena3')) solta();                                           // estes já têm o som deles
-  else { if (brasa) return; brasa = new Audio('v/brasa.mp3'); brasa.volume = .7; brasa.play().then(() => { comSom = true; solta(); }).catch(() => { brasa = null; }); }
-};
-const solta = () => eventos.forEach(e => removeEventListener(e, primeiro, true));
-eventos.forEach(e => addEventListener(e, primeiro, true));
+fi.addEventListener('ended', () => { ab.classList.add('parou'); caindo = false; });
+ab.addEventListener('click', e => {
+  if (calmo || e.target.closest('a,button')) return;
+  if (fechou) deNovo(); else if (!comSom && !fi.paused) somDaQueda(fi.currentTime);
+});
 
 /* ---------- tudo que só carrega depois da abertura ---------- */
 function depois() {
+  if (!calmo) sq.src = 'v/queda.mp3';
   $$('img[data-src]').forEach(i => { i.decoding = 'async'; i.src = i.dataset.src; });
-  $$('.cena').forEach(c => {
-    c.poster = c.dataset.capa; if (calmo) return;
-    new IntersectionObserver(e => {
-      if (!e[0].isIntersecting) return c.pause();
-      c.play().catch(() => {});
-    }, { rootMargin: '40px' }).observe(c);
-    const l = new IntersectionObserver(e => { if (e[0].isIntersecting) { l.disconnect(); c.preload = 'auto'; c.src = c.dataset.src; } }, { rootMargin: '900px' }); l.observe(c);
-  });
+  $$('.cena').forEach(fogo);
   if (!calmo) faiscas();
   camadas(); pinta();
+}
+/* o fogo nunca fica parado: se o aparelho não deixar o vídeo tocar (economia de bateria, por exemplo), entra a versão em imagem animada */
+function fogo(c) {
+  c.poster = c.dataset.capa; if (calmo) return;
+  let visto = false, trocou = false, conta = 0;
+  const troca = () => { if (trocou) return; trocou = true; const g = new Image(); g.alt = c.getAttribute('aria-label'); g.className = 'cena'; g.onload = () => { c.pause(); c.replaceWith(g); }; g.onerror = () => { trocou = false; }; g.src = c.dataset.anima; };
+  const toca = () => {
+    if (!visto || trocou || !c.src) return; c.muted = true;
+    c.play().catch(e => { if (e.name === 'NotAllowedError') troca(); });
+    clearTimeout(conta); const t = c.currentTime; conta = setTimeout(() => { if (visto && c.currentTime === t) troca(); }, 2500);
+  };
+  const carrega = () => { if (!c.src) { c.preload = 'auto'; c.src = c.dataset.src; } };
+  c.addEventListener('loadeddata', toca);
+  c.addEventListener('error', troca);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) toca(); });
+  addEventListener('pageshow', toca);
+  new IntersectionObserver(e => { visto = e[e.length - 1].isIntersecting; if (visto) { carrega(); toca(); } else { clearTimeout(conta); c.pause(); } }, { rootMargin: '80px' }).observe(c);
+  setTimeout(carrega, 600);
 }
 /* faíscas leves */
 function faiscas() {
@@ -116,7 +116,7 @@ function desenha() {
   });
   c3.classList.toggle('aberto', aberto); pil.setAttribute('aria-expanded', aberto);
 }
-function vira() { aberto = !aberto; desenha(); ligaMesa(); if (aberto) som('tum2', .55, 1.35); else som('cai', 1, 1, .14); }
+function vira() { aberto = !aberto; desenha(); }
 c3.addEventListener('click', vira);
 pil.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); vira(); } });
 /* medidas guardadas: rolar a página não precisa medir nada de novo */
@@ -199,7 +199,7 @@ $('#lista').addEventListener('click', e => {
   const b = e.target.closest('.cz'); if (!b) return;
   const [n, p, i, f] = ABAS[aba][1][b.dataset.k], op = /combo/i.test(n) ? ADIC : [['Virar combo, com batata e refri', MAIS_COMBO], ...ADIC];
   const q = op.map(() => 0); let un = 1;
-  dl.innerHTML = `<button class="fx" aria-label="Fechar">×</button><div class="det"><img class="cai" src="i/${i}.webp" alt="Imagem ilustrativa: ${n}"><div><h3>${n}</h3><em>${f}</em><p>Ingredientes: [COLOCAR]</p><p style="margin:16px 0 4px"><b>Adicionais em cada lanche</b></p>${op.map(([o, v], k) => `<div class="ln">${o}<span>+ ${real(v)}</span>${qt(k, 0, o)}</div>`).join('')}<div class="fim-p">${qt('un', 1, n, 1)}<button class="bt" type="button"></button></div></div></div>`;
+  dl.innerHTML = `<button class="fx" aria-label="Fechar">×</button><div class="det"><div class="foto"><img class="cai" src="i/${i}.webp" alt="Imagem ilustrativa: ${n}"></div><div><h3>${n}</h3><em>${f}</em><p>Ingredientes: [COLOCAR]</p><p style="margin:16px 0 4px"><b>Adicionais em cada lanche</b></p>${op.map(([o, v], k) => `<div class="ln">${o}<span>+ ${real(v)}</span>${qt(k, 0, o)}</div>`).join('')}<div class="fim-p">${qt('un', 1, n, 1)}<button class="bt" type="button"></button></div></div></div>`;
   const linha = () => ({ n, p, ex: op.map((o, k) => [o[0], o[1], q[k]]).filter(x => x[2]) });
   const soma = () => { dl.querySelector('.fim-p .bt').textContent = `Adicionar ${real(cada(linha()) * un)}`; };
   dl.onclick = ev => {
@@ -212,8 +212,57 @@ $('#lista').addEventListener('click', e => {
     } else if (ev.target.closest('.fim-p .bt')) { const l = linha(); muda({ ...l, k: n + '|' + aba + JSON.stringify(l.ex) }, un); dl.close(); abrePedido(); }
     else if (ev.target === dl || ev.target.closest('.fx')) dl.close();
   };
-  soma(); ligaMesa(); som('cai', 1); dl.showModal(); dl.scrollTop = 0;
+  soma(); ligaMesa(); som('cai', 1); dl.showModal(); dl.scrollTop = 0; gira(dl.querySelector('.foto'), i);
 });
+/* ---------- o hambúrguer gira com o dedo (é a própria foto que corre em volta dele) ---------- */
+let paraGiro = () => {};
+dl.addEventListener('close', () => paraGiro());
+const GV = 'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+const GF = `precision highp float;varying vec2 u;uniform sampler2D foto,volta,luz,mas,raio;uniform float rot,ini,c,ya,n,er,asp;
+void main(){vec3 o=texture2D(foto,u).rgb;float k=(u.y-ya)/n;if(k<0.||k>1.){discard;}
+vec4 q=texture2D(raio,vec2(k,.5));float r=q.r*.6;float s=(u.x-c)/r;if(abs(s)>1.){discard;}
+float t=asin(s),w=clamp(k*4.,0.,1.),h=u.y-er*cos(t)*w;
+vec3 g=texture2D(volta,vec2((t+rot)/1.5707963+.5,(h-ya+er)/(n+er)),-.6).rgb*2.3182*texture2D(luz,u).rgb;
+gl_FragColor=vec4(mix(o,g,texture2D(mas,u).r*ini),1.);}`;
+const GB = 'precision mediump float;varying vec2 u;uniform sampler2D foto;void main(){gl_FragColor=vec4(texture2D(foto,u).rgb,1.);}';
+function gira(caixa, nome) {
+  paraGiro(); const dados = window.GIRO || (typeof GIRO !== 'undefined' && GIRO), D = dados && dados[nome]; if (!D) return;
+  const im = caixa.querySelector('img'), cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) return;
+  let vivo = true, quadro = 0; paraGiro = () => { vivo = false; cancelAnimationFrame(quadro); gl.getExtension('WEBGL_lose_context')?.loseContext(); paraGiro = () => {}; };
+  const pega = u => new Promise((o, e) => { const x = new Image(); x.onload = () => o(x); x.onerror = e; x.src = u; });
+  Promise.all([`i/${nome}`, `gira/${nome}-luz`, `gira/${nome}-mas`, ...D.map((_, j) => `gira/${nome}${j || ''}`)].map(f => pega(f + '.webp'))).then(I => {
+    if (!vivo) return;
+    const W = cv.width = I[0].naturalWidth, H = cv.height = I[0].naturalHeight; gl.viewport(0, 0, W, H);
+    const prog = f => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, GV], [gl.FRAGMENT_SHADER, f]].forEach(([t, c]) => { const x = gl.createShader(t); gl.shaderSource(x, c); gl.compileShader(x); gl.attachShader(p, x); }); gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); return p; };
+    const tex = (img, rep) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); img.length ? gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, 64, 1, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, img) : gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, rep ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      if (rep) gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, rep ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); return t; };
+    const pf = prog(GB), pg = prog(GF), U = n => gl.getUniformLocation(pg, n), L = {}; ['foto', 'volta', 'luz', 'mas', 'raio', 'rot', 'ini', 'c', 'ya', 'n', 'er'].forEach(n => { L[n] = U(n); });
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const F = tex(I[0]), Z = tex(I[1]), M = tex(I[2]), B = D.map((d, j) => [tex(I[3 + j], 1), tex(Uint8Array.from(d.r, x => Math.round(x / .6 * 255)))]);
+    const liga = (i, t) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); };
+    gl.useProgram(pg); ['foto', 'volta', 'luz', 'mas', 'raio'].forEach((n, i) => gl.uniform1i(L[n], i)); liga(0, F); liga(2, Z); liga(3, M);
+    let rot = 0, vel = 0, ini = 0, ult = 0, dedo = null; const LENTO = calmo ? 0 : .42;
+    const pinta = () => {
+      gl.useProgram(pf); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.useProgram(pg); gl.uniform1f(L.ini, ini);
+      D.forEach((d, j) => { liga(1, B[j][0]); liga(4, B[j][1]); gl.uniform1f(L.rot, j % 2 ? -rot : rot); ['c', 'ya', 'n', 'er'].forEach(k => gl.uniform1f(L[k], d[k])); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); });
+    };
+    const anda = t => {
+      if (!vivo) return; const dt = Math.min(.05, (t - ult) / 1000 || 0); ult = t;
+      if (!dedo) { vel += (LENTO * (vel < 0 ? -1 : 1) - vel) * Math.min(1, dt * 1.7); rot += vel * dt; }
+      if (rot || dedo) ini = Math.min(1, ini + dt * 5);
+      pinta(); if (LENTO || dedo || Math.abs(vel) > .01) quadro = requestAnimationFrame(anda); else quadro = 0;
+    };
+    const acorda = () => { if (!quadro && vivo) { ult = performance.now(); quadro = requestAnimationFrame(anda); } };
+    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', im.alt); pinta(); caixa.append(cv);
+    caixa.addEventListener('pointerdown', e => { dedo = { x: e.clientX, t: e.timeStamp }; vel = 0; caixa.setPointerCapture?.(e.pointerId); caixa.classList.add('pega'); acorda(); });
+    caixa.addEventListener('pointermove', e => { if (!dedo) return; const d = -(e.clientX - dedo.x) / caixa.clientWidth * 4.2, q = Math.max(1, e.timeStamp - dedo.t) / 1000; rot += d; vel = vel * .5 + Math.max(-14, Math.min(14, d / q)) * .5; dedo = { x: e.clientX, t: e.timeStamp }; });
+    const solta = e => { if (dedo && e.timeStamp - dedo.t > 90) vel = 0; dedo = null; caixa.classList.remove('pega'); };
+    ['pointerup', 'pointercancel'].forEach(n => caixa.addEventListener(n, solta));
+    setTimeout(() => { if (vivo) { cv.classList.add('ja'); im.style.visibility = 'hidden'; acorda(); } }, calmo ? 0 : Math.max(0, 640 - (performance.now() - abriu)));
+  }).catch(() => paraGiro());
+  const abriu = performance.now();
+}
 /* ---------- meu pedido ---------- */
 function desenhaPedido() {
   dp.innerHTML = `<button class="fx" aria-label="Fechar">×</button><div class="ped"><h3>Meu pedido</h3>${pedido.length ? `<ul>${pedido.map((l, i) => `<li><strong>${l.n}</strong>${l.ex.length ? `<small>${l.ex.map(x => `+ ${x[2]}x ${x[0]}`).join('<br>')}</small>` : ''}<span class="pr">${val(l)}</span>${qt(i, l.q, l.n)}</li>`).join('')}</ul>` : '<p style="padding:18px 0">Seu pedido está vazio.</p>'}<div class="tot">${pedido.length ? `<p aria-live="polite"><span>Total${falta() ? ' parcial' : ''}</span><span>${real(somaTudo())}</span></p><a class="bt" target="_blank" rel="noopener">Enviar no WhatsApp</a>` : ''}<button class="mais" type="button">Escolher mais itens</button></div></div>`;
