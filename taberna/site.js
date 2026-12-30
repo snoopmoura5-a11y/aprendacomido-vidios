@@ -46,12 +46,15 @@ eventos.forEach(e => addEventListener(e, primeiro, true));
 /* ---------- tudo que só carrega depois da abertura ---------- */
 function depois() {
   $$('img[data-src]').forEach(i => { i.src = i.dataset.src; });
-  const c = $('#chapa'); c.poster = 'i/fogo.webp';
-  if (!calmo) {
-    c.src = c.dataset.src;
-    new IntersectionObserver(e => e[0].isIntersecting ? c.play().catch(() => {}) : c.pause(), { rootMargin: '200px' }).observe(c);
-    faiscas();
-  }
+  $$('.cena').forEach(c => {
+    c.poster = c.dataset.capa; if (calmo) return;
+    new IntersectionObserver(e => {
+      if (!e[0].isIntersecting) return c.pause();
+      if (!c.src) c.src = c.dataset.src;
+      c.play().catch(() => {});
+    }, { rootMargin: '300px' }).observe(c);
+  });
+  if (!calmo) faiscas();
   camadas(); pinta();
 }
 /* faíscas leves */
@@ -66,23 +69,38 @@ function faiscas() {
     p.forEach((o, i) => { o.y -= o.v * d; o.x += Math.sin(t / 700 + o.f) * 14 * d; if (o.y < H * .1) p[i] = nova(); x.globalAlpha = o.a * Math.min(1, o.y / H) * (.6 + .4 * Math.sin(t / 130 + o.f)); x.fillStyle = o.r > 1.6 ? '#ffc169' : '#ff7a33'; x.beginPath(); x.arc(o.x, o.y, o.r, 0, 7); x.fill(); });
     requestAnimationFrame(q); };
 }
-/* ---------- protagonista ---------- */
-const N = 36, qd = [], cx = $('#cena3 canvas').getContext('2d'), NOME = ['Base do pão', 'Carne na brasa', 'Cheddar', 'Bacon', 'Tomate', 'Cebola roxa', 'Alface', 'Molho', 'Pão com gergelim'];
-$('#cena3').insertAdjacentHTML('beforeend', NOME.map((n, i) => `<b class="${i % 2 ? 'd' : 'e'}" style="top:${(ALT[i] * 100).toFixed(1)}%">${n}</b>`).join(''));
-let atual = -1;
-const desenha = f => { let k = f; while (k >= 0 && !(qd[k]?.complete && qd[k].naturalWidth)) k--; if (k < 0) return; if (k === atual) return; atual = k; cx.clearRect(0, 0, 600, 960); cx.drawImage(qd[k], 0, 0, 600, 960); };
+/* ---------- protagonista: cada ingrediente é uma foto que flutua ---------- */
+const PECA = ['base', 'carne', 'queijo', 'bacon', 'tomate', 'cebola', 'alface', 'molho', 'topo'], fotos = [];
+const NOME = ['Base do pão', 'Carne na brasa', 'Cheddar', 'Bacon', 'Tomate', 'Cebola roxa', 'Alface', 'Molho', 'Pão com gergelim'];
+const pc = $('#cena3 canvas'), cx = pc.getContext('2d');
+$('#cena3').insertAdjacentHTML('beforeend', NOME.map((n, i) => `<b class="${i % 2 ? 'd' : 'e'}" style="top:${(CAMADA[i].alt * 100).toFixed(1)}%">${n}</b>`).join(''));
+let abre = 0, visto = false;
+const desenha = t => {
+  if (fotos.filter(f => f && f.complete && f.naturalWidth).length < 9) return;
+  const a = abre * abre * (3 - 2 * abre); cx.clearRect(0, 0, 640, 1152);
+  fotos.forEach((f, i) => {
+    const c = CAMADA[i], v = calmo ? 0 : a * Math.sin(t / 900 + i * 1.3) * 5, g = calmo ? 0 : a * Math.sin(t / 1300 + i * 2.1) * .012;
+    cx.save(); cx.translate(c.x + f.naturalWidth / 2, c.y + f.naturalHeight / 2 + (1 - a) * (c.fecha - 205) + v); cx.rotate(g);
+    cx.drawImage(f, -f.naturalWidth / 2, -f.naturalHeight / 2); cx.restore();
+  });
+};
+const anima = t => { if (!visto) return; desenha(t); requestAnimationFrame(anima); };
+if (!calmo) new IntersectionObserver(e => { const v = e[0].isIntersecting; if (v && !visto) { visto = true; requestAnimationFrame(anima); } visto = v; }).observe(pc);
 const rola = () => {
   const s = $('#prota'), r = s.getBoundingClientRect(), H = innerHeight, p = Math.max(0, Math.min(1, -r.top / (r.height - H || 1)));
-  if (r.bottom > -H && r.top < 2 * H) { const a = calmo ? 1 : p < .46 ? p / .46 : p < .66 ? 1 : 1 - (p - .66) / .34; desenha(Math.round(a * (N - 1))); $('#cena3').style.setProperty('--a', (a * a * (3 - 2 * a)).toFixed(3)); $('#cena3').classList.toggle('aberto', a > .93); }
+  if (r.bottom > -H && r.top < 2 * H) {
+    abre = calmo ? 1 : p < .46 ? p / .46 : p < .7 ? 1 : 1 - (p - .7) / .3;
+    s.style.setProperty('--a', (abre * abre * (3 - 2 * abre)).toFixed(3)); $('#cena3').classList.toggle('aberto', abre > .93); if (calmo) desenha(0);
+  }
   const l = $('#salao').getBoundingClientRect();
-  if (!calmo && l.bottom > 0 && l.top < H) { const q = (H - l.top) / (H + l.height); $$('#salao .c').forEach(c => { const k = +c.dataset.p; c.style.transform = k > 1 ? `translate3d(${(q - .5) * -3}%,${(1 - q) * 9}%,0) scale(${1.02 + q * .16})` : `translate3d(${(q - .5) * 2}%,0,0) scale(${1.02 + q * .07})`; }); }
+  if (!calmo && l.bottom > 0 && l.top < H) $('#salao video').style.transform = `scale(${(1 + (H - l.top) / (H + l.height) * .12).toFixed(4)})`;
   const f = $('#fim').getBoundingClientRect();
   if (!calmo && f.top < H) $('#rolo').style.transform = `translate3d(0,${Math.max(0, (f.top / H)) * 150}px,0)`;
   const ap = $('#pedir'), d = f.top < H * .45; ap.classList.toggle('off', scrollY < H * .7 || d);
 };
 let pede = 0; const ag = () => { if (!pede) pede = requestAnimationFrame(() => { pede = 0; rola(); }); };
 addEventListener('scroll', ag, { passive: true }); addEventListener('resize', ag);
-function camadas() { const ordem = [0, 35, 18, 9, 27, ...Array(N).keys()]; ordem.forEach(k => { if (qd[k]) return; const i = qd[k] = new Image(); i.onload = () => { atual = -1; ag(); }; i.src = `p/${String(k).padStart(2, '0')}.webp`; }); }
+function camadas() { PECA.forEach((n, i) => { const f = fotos[i] = new Image(); f.onload = ag; f.src = `peca/${n}.webp`; }); }
 
 /* ---------- cardápio ---------- */
 const ABAS = [['Tradicionais', TRAD], ['Linha Taberna', LINHA], ['Combos', COMBOS], ['Adicionais', ADIC], ['Bebidas', BEB], ['Sobremesas', []]];

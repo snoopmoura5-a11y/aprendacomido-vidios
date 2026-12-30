@@ -35,5 +35,5 @@ const COMBOS = [
 const ADIC = [['Blend 100g', 5], ['Queijo coalho', 4], ['Calabresa', 3.5], ['Cebola caramelizada', 3], ['Bacon', 2.5], ['Geleia de pimenta', 1.5], ['Ovo', 2], ['Porção de batata frita', 5]];
 const BEB = [['Refri 350ml', 6], ['Refri 1L', 10]];
 const MAIS_COMBO = 8;
-// altura de cada camada no hambúrguer aberto (não mexer)
-const ALT = [0.873, 0.766, 0.654, 0.59, 0.512, 0.434, 0.347, 0.268, 0.158];
+// posição de cada ingrediente no hambúrguer que abre (não mexer)
+const CAMADA = [{"x": 103, "y": 932, "fecha": 0, "alt": 0.879}, {"x": 116, "y": 768, "fecha": 56, "alt": 0.746}, {"x": 112, "y": 656, "fecha": 168, "alt": 0.632}, {"x": 74, "y": 556, "fecha": 222, "alt": 0.534}, {"x": 131, "y": 464, "fecha": 262, "alt": 0.447}, {"x": 157, "y": 324, "fecha": 298, "alt": 0.346}, {"x": 56, "y": 222, "fecha": 394, "alt": 0.268}, {"x": 131, "y": 191, "fecha": 420, "alt": 0.198}, {"x": 107, "y": 70, "fecha": 420, "alt": 0.115}];

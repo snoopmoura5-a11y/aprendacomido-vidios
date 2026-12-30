@@ -33,7 +33,8 @@ def cena(t,plano):
     return im
 def sombra(t):
     # sombra e reflexo do hamburguer na mesa
-    f=sum(1 for x in tl if t>=x)/9; s=np.exp(-(((xx-CX)/(la*1.05))**2+((yy-CHAO+4)/(26*E))**2)**1.1)*(.86 if t>=tl[0] else .0); return bg*(1-s[...,None])
+    f=sum(1 for x in tl if t>=x)/9; s=np.exp(-(((xx-CX)/(la*1.05))**2+((yy-CHAO+4)/(26*E))**2)**1.1)*(.86 if t>=tl[0] else .0); l=bg.max(2,keepdims=True); q=.5+.14*math.sin(t*17)+.10*math.sin(t*29+1)+.08*math.sin(t*43+2); fogo=np.clip((bg[...,2:3]-bg[...,:1]*1.7-.25)*3,0,1)
+    b=bg*(.50+.42*l)*(1+fogo*(q-.35)*1.1)*(1-.75*sm(yy,CHAO+70*E,CHAO+150*E))[...,None]; s2=np.exp(-(((xx-CX)/(la*1.5))**2+((yy-CHAO-10*E)/(70*E))**2))*(.5 if t>=tl[0] else 0); return b*(1-s[...,None])*(1-s2[...,None])
 def grad(im,f):
     im=np.clip(im,0,None); hal=cv2.GaussianBlur(np.clip(im-.62,0,1),(0,0),16*W/720); im=im+hal*np.float32([.18,.42,.85])
     im=im*np.float32([.97,.99,1.05]); l=im.mean(2,keepdims=True); im=im+(1-np.clip(l*3,0,1))*np.float32([.016,.009,.0]); im=1-np.exp(-im*1.28); im=im**1.04*1.17
