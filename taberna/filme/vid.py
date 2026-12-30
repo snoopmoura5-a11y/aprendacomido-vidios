@@ -10,12 +10,16 @@ else:
     from diffusers import LTXImageToVideoPipeline,LTXVideoTransformer3DModel,AutoencoderKLLTXVideo,FlowMatchEulerDiscreteScheduler
     from PIL import Image
     f='ltx/ltxv-2b-0.9.8-distilled.safetensors';c='ltx/cfg';d=torch.bfloat16
-    P=LTXImageToVideoPipeline(FlowMatchEulerDiscreteScheduler.from_pretrained(c+'/scheduler'),AutoencoderKLLTXVideo.from_single_file(f,config=c+'/vae',torch_dtype=d),None,None,LTXVideoTransformer3DModel.from_single_file(f,config=c+'/transformer',torch_dtype=d));P.set_progress_bar_config(mininterval=5)
+    import diffusers.pipelines.ltx.pipeline_ltx_image2video as pl
+    SG=[1.,.9937,.9875,.9812,.975,.9094,.725]
+    def rt(sch,n=None,device=None,timesteps=None,sigmas=None,**k): sch.set_timesteps(sigmas=SG,device=device,mu=0.); return sch.timesteps,len(sch.timesteps)
+    pl.retrieve_timesteps=rt
+    P=LTXImageToVideoPipeline(FlowMatchEulerDiscreteScheduler(use_dynamic_shifting=False,shift=1.),AutoencoderKLLTXVideo.from_single_file(f,config=c+'/vae',torch_dtype=d),None,None,LTXVideoTransformer3DModel.from_single_file(f,config=c+'/transformer',torch_dtype=d));P.set_progress_bar_config(mininterval=5)
     P.vae.enable_tiling()
     for j in J:
         for s in j['s']:
             o=f"{j['n']}-{s}.mp4"
             if os.path.exists(o): continue
             t=time.time();z=np.load(f"emb/v_{j['n']}.npz");im=Image.open(j['i']).convert('RGB');w,h=j['w'],j['h'];k=max(w/im.width,h/im.height);im=im.resize((round(im.width*k),round(im.height*k)),3);x,y=(im.width-w)//2,(im.height-h)//2;im=im.crop((x,y,x+w,y+h))
-            v=P(image=im,prompt_embeds=torch.from_numpy(z['e']).to(d),prompt_attention_mask=torch.from_numpy(z['m']),width=w,height=h,num_frames=j['f'],frame_rate=24,timesteps=[1000,993,987,981,975,909,725],guidance_scale=1.,decode_timestep=.05,decode_noise_scale=.025,generator=torch.Generator().manual_seed(s),output_type='np').frames[0]
+            v=P(image=im,prompt_embeds=torch.from_numpy(z['e']).to(d),prompt_attention_mask=torch.from_numpy(z['m']),width=w,height=h,num_frames=j['f'],frame_rate=24,num_inference_steps=7,guidance_scale=1.,decode_timestep=.05,decode_noise_scale=.025,generator=torch.Generator().manual_seed(s),output_type='np').frames[0]
             p=subprocess.Popen(f"ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s {w}x{h} -r 24 -i - -c:v libx264 -crf 12 -pix_fmt yuv420p {o}",shell=True,stdin=subprocess.PIPE);p.stdin.write((v.clip(0,1)*255).astype('uint8').tobytes());p.stdin.close();p.wait();print('VIDEO',o,round(time.time()-t),flush=True)
