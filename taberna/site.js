@@ -41,12 +41,12 @@ function ligaMesa() {                      // só funciona a partir de um toque
   mesa = new A(); mesa.resume().catch(() => {});
   ['tum1', 'tum2', 'cai'].forEach(n => { sons[n] = fetch(`v/${n}.mp3`).then(r => r.arrayBuffer()).then(b => new Promise((o, e) => mesa.decodeAudioData(b, o, e))); sons[n].catch(() => {}); });
 }
-function som(n, vol = 1, tom = 1) {
+function som(n, vol = 1, tom = 1, ini = 0) {
   if (!mesa || !sons[n]) return; const t = performance.now();
   sons[n].then(b => {
     if (performance.now() - t > 400) return;
     const s = mesa.createBufferSource(), g = mesa.createGain(); s.buffer = b; s.playbackRate.value = tom; g.gain.value = vol;
-    s.connect(g).connect(mesa.destination); s.start(); (window.tocados ||= []).push(n);
+    s.connect(g).connect(mesa.destination); s.start(0, ini); (window.tocados ||= []).push(n);
   }).catch(() => {});
 }
 ['pointerup', 'click', 'keydown'].forEach(e => addEventListener(e, ligaMesa, true));
@@ -69,7 +69,7 @@ const primeiro = ev => {
   else if (fi.ended && scrollY < innerHeight * .5 && !ev.target.closest?.('a,button')) {   // a queda acontece de novo, agora com som
     caiComSom();
   }
-  else if (ev.target.closest?.('.cz')) solta();                                           // o cartaz já tem o som dele
+  else if (ev.target.closest?.('.cz,#cena3')) solta();                                           // estes já têm o som deles
   else { if (brasa) return; brasa = new Audio('v/brasa.mp3'); brasa.volume = .7; brasa.play().then(() => { comSom = true; solta(); }).catch(() => { brasa = null; }); }
 };
 const solta = () => eventos.forEach(e => removeEventListener(e, primeiro, true));
@@ -106,37 +106,30 @@ const PECA = ['base', 'carne', 'queijo', 'bacon', 'tomate', 'cebola', 'alface', 
 const NOME = ['Base do pão', 'Carne na brasa', 'Cheddar', 'Bacon', 'Tomate', 'Cebola roxa', 'Alface', 'Molho', 'Pão com gergelim'];
 const c3 = $('#cena3'), pil = $('#pilha'), fotos = PECA.map((n, i) => { const f = new Image(); f.alt = ''; f.decoding = 'async'; f.style.cssText = `left:${CAMADA[i].x / 6.4}%;top:${CAMADA[i].y / 11.52}%;width:${LARG[i] / 6.4}%`; pil.append(f); return f; });
 $('#cena3').insertAdjacentHTML('beforeend', NOME.map((n, i) => `<b class="${i % 2 ? 'd' : 'e'}" style="top:${(CAMADA[i].alt * 100).toFixed(1)}%">${n}</b>`).join(''));
-let abre = 0, visto = false;
-/* cada pedaço sobe e cai na sua vez: o pão de cima é o último a encostar */
-const solto = i => { const k = Math.max(0, Math.min(1, (abre - (8 - i) / 8 * .5) / .5)); return k * k * (3 - 2 * k); };
-const noAr = Array(9).fill(false);
-function quedas() {
-  for (let i = 1; i < 9; i++) {
-    const s = solto(i);
-    if (s > .25) noAr[i] = true;
-    else if (noAr[i] && s < .03) { noAr[i] = false; if (visto) i === 8 ? som('cai', .9) : som(i % 2 ? 'tum2' : 'tum1', .8, .9 + i * .04); }
-  }
-}
-/* só mexe na posição das fotos: quem desenha é a placa de vídeo do aparelho */
+/* um toque abre, outro fecha: a placa de vídeo do aparelho faz o movimento sozinha */
+let aberto = calmo, visto = false;
 function desenha() {
-  const a = abre * abre * (3 - 2 * abre), k = M.pilha / 1152;
-  fotos.forEach((f, i) => { f.style.transform = `translate3d(0,${(((1 - solto(i)) * CAMADA[i].fecha - (1 - a) * 205) * k).toFixed(1)}px,0)`; });
-  pil.style.transform = `scale(${(1.24 - .24 * a).toFixed(4)})`;
-  c3.style.transform = `translate3d(calc(-50% + ${M.pe ? (a * M.W * .155).toFixed(1) : 0}px),0,0)`;
+  const k = c3.offsetHeight / 1152;
+  fotos.forEach((f, i) => {
+    f.style.transitionDelay = (aberto ? 8 - i : i) * 9 + 'ms';
+    f.style.transform = `translate3d(0,${aberto ? 0 : ((CAMADA[i].fecha - 205) * k).toFixed(1)}px,0)`;
+  });
+  c3.classList.toggle('aberto', aberto); pil.setAttribute('aria-expanded', aberto);
 }
+function vira() { aberto = !aberto; desenha(); ligaMesa(); if (aberto) som('tum2', .55, 1.35); else som('cai', 1, 1, .14); }
+c3.addEventListener('click', vira);
+pil.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); vira(); } });
 /* medidas guardadas: rolar a página não precisa medir nada de novo */
-const M = {}; let ultimo = -1;
+const M = {};
 function mede() {
   const y = scrollY, s = $('#prota'), f = $('#fim').getBoundingClientRect();
-  M.H = innerHeight; M.W = innerWidth; M.pe = M.W <= M.H; M.pilha = c3.offsetHeight;
-  M.p0 = s.getBoundingClientRect().top + y; M.ph = s.offsetHeight; M.f0 = f.top + y; ultimo = -1; ag();
+  M.H = innerHeight;
+  M.p0 = s.getBoundingClientRect().top + y; M.ph = s.offsetHeight; M.f0 = f.top + y; if (c3.offsetHeight !== M.c) { M.c = c3.offsetHeight; desenha(); } ag();
 }
 const rola = () => {
   const y = scrollY, H = M.H; if (H === undefined) return;
-  const p = Math.max(0, Math.min(1, (y - M.p0) / (M.ph - H || 1))), perto = y > M.p0 - H && y < M.p0 + M.ph;
+  const perto = y > M.p0 - H && y < M.p0 + M.ph;
   if (perto !== visto) { visto = perto; $('#prota').classList.toggle('perto', perto); }
-  abre = calmo ? 1 : p < .42 ? p / .42 : p < .66 ? 1 : 1 - (p - .66) / .3; if (abre < 0) abre = 0;
-  if (abre !== ultimo && (perto || ultimo < 0)) { ultimo = abre; quedas(); desenha(); c3.classList.toggle('aberto', abre > .93); }
   const ft = M.f0 - y;
   if (!calmo && ft < H) $('#rolo').style.transform = `translate3d(0,${(Math.max(0, ft / H) * 150).toFixed(1)}px,0)`;
   $('#pedir').classList.toggle('off', !pedido.length && (y < H * .7 || ft < H * .45));
@@ -144,7 +137,7 @@ const rola = () => {
 let pede = 0; const ag = () => { if (!pede) pede = requestAnimationFrame(() => { pede = 0; rola(); }); };
 addEventListener('scroll', ag, { passive: true }); addEventListener('resize', mede);
 if (window.ResizeObserver) new ResizeObserver(mede).observe(document.body);
-function camadas() { PECA.forEach((n, i) => { fotos[i].src = `peca/${n}.webp`; }); mede(); }
+function camadas() { PECA.forEach((n, i) => { fotos[i].src = `peca/${n}.webp`; fotos[i].decode?.().catch(() => {}); }); mede(); }
 
 /* ---------- cardápio ---------- */
 const ABAS = [['Tradicionais', TRAD], ['Linha Taberna', LINHA], ['Combos', COMBOS], ['Adicionais', ADIC], ['Bebidas', BEB], ['Sobremesas', []]];
