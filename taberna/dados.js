@@ -36,4 +36,4 @@ const ADIC = [['Blend 100g', 5], ['Queijo coalho', 4], ['Calabresa', 3.5], ['Ceb
 const BEB = [['Refri 350ml', 6], ['Refri 1L', 10]];
 const MAIS_COMBO = 8;
 // altura de cada camada no hambúrguer aberto (não mexer)
-const ALT = [0.729, 0.663, 0.594, 0.555, 0.507, 0.459, 0.406, 0.358, 0.29];
+const ALT = [0.873, 0.766, 0.654, 0.59, 0.512, 0.434, 0.347, 0.268, 0.158];

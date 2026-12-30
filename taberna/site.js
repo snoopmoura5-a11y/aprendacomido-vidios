@@ -34,10 +34,11 @@ else {
 }
 /* navegador bloqueou o som: entra sozinho no primeiro toque */
 const eventos = ['pointerup', 'touchend', 'click', 'keydown'];
+let brasa = null;
 const primeiro = () => {
   if (comSom || calmo) return solta();
   if (!fi.ended && !fi.paused) { fi.muted = false; if (fi.paused) { fi.muted = true; fi.play().catch(() => {}); return; } comSom = true; solta(); }
-  else { const a = new Audio('v/brasa.mp3'); a.volume = .7; a.play().then(() => { comSom = true; solta(); }).catch(() => {}); }
+  else { if (brasa) return; brasa = new Audio('v/brasa.mp3'); brasa.volume = .7; brasa.play().then(() => { comSom = true; solta(); }).catch(() => { brasa = null; }); }
 };
 const solta = () => eventos.forEach(e => removeEventListener(e, primeiro, true));
 eventos.forEach(e => addEventListener(e, primeiro, true));
