@@ -150,6 +150,11 @@ const poeQt = (el, q, min = 0) => { el.children[1].textContent = q; el.children[
 const cada = l => l.p + l.ex.reduce((a, x) => a + x[1] * x[2], 0);
 const somaTudo = () => pedido.reduce((a, l) => a + cada(l) * l.q, 0);
 const tem = k => pedido.find(l => l.k === k)?.q || 0;
+/* cartaz: conta o lanche puro e o mesmo lanche com adicionais */
+const chave = (n, ex = []) => n + '|' + aba + JSON.stringify(ex);
+const doLanche = n => pedido.filter(l => l.k.startsWith(n + '|' + aba + '['));
+const temLanche = n => doLanche(n).reduce((a, l) => a + l.q, 0);
+const atualiza = () => $$('#lista .qt').forEach(g => { const n = ABAS[aba][1][g.dataset.id][0]; poeQt(g, aba < 3 ? temLanche(n) : tem(n)); });
 function muda(l, d) {
   const a = pedido.find(x => x.k === l.k);
   if (a) a.q = Math.min(MAX, a.q + d); else if (d > 0) pedido.push({ ...l, q: Math.min(MAX, d) });
@@ -185,7 +190,7 @@ function mostra() {
   $('#lista').setAttribute('aria-labelledby', 'aba' + aba);
   const v = ABAS[aba][1];
   $('#lista').innerHTML = aba < 3
-    ? `<div class="car">${v.map(([n, p, i, f, e], k) => `<button class="cz${e ? ' v' : ''}" data-k="${k}" style="${tam(n)}"><img alt="" decoding="async" ${podeFoto ? 'src' : 'data-f'}="i/${i}.webp"><h3>${n}</h3>${vem(i).replace(/div/g, 'u')}<i>${f}</i><span>${real(p)}</span></button>`).join('')}</div>` + (aba === 2 ? `<p class="nota" style="font-size:18px;color:inherit">Monte seu combo: qualquer burger com batata e refri por mais ${real(MAIS_COMBO)}.</p>` : '')
+    ? `<div class="car">${v.map(([n, p, i, f, e], k) => `<div class="cx"><button class="cz${e ? ' v' : ''}" data-k="${k}" style="${tam(n)}"><img alt="" decoding="async" ${podeFoto ? 'src' : 'data-f'}="i/${i}.webp"><h3>${n}</h3>${vem(i).replace(/div/g, 'u')}<i>${f}</i><span>${real(p)}</span></button>${qt(k, temLanche(n), n)}</div>`).join('')}</div>` + (aba === 2 ? `<p class="nota" style="font-size:18px;color:inherit">Monte seu combo: qualquer burger com batata e refri por mais ${real(MAIS_COMBO)}.</p>` : '')
     : aba === 3 ? lista(v)
     : aba === 4 ? `<div class="beb"><img alt="Copo de refrigerante gelado" ${podeFoto ? 'src' : 'data-f'}="i/copo.webp">${lista(v)}</div>`
     : `<ul class="lis"><li>[COLOCAR sobremesas]<b>[COLOCAR preço]</b></li></ul>`;
@@ -197,11 +202,17 @@ $('.abas').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLe
 const dl = $('#det'), dp = $('#ped');
 $('#lista').addEventListener('click', e => {
   const m = e.target.closest('.qt button');
-  if (m) { const g = m.parentNode, [n, p] = ABAS[aba][1][g.dataset.id]; muda({ k: n, n, p, ex: [] }, +m.dataset.d); poeQt(g, tem(n)); return; }
+  if (m) { const g = m.parentNode, [n, p] = ABAS[aba][1][g.dataset.id]; 
+    if (aba < 3) {
+      if (temLanche(n) >= MAX && +m.dataset.d > 0) return;
+      const puro = chave(n), l = +m.dataset.d > 0 ? { k: puro, n, p, ex: [] } : pedido.find(x => x.k === puro) || doLanche(n).pop(); if (l) muda(l, +m.dataset.d);
+    } else muda({ k: n, n, p, ex: [] }, +m.dataset.d);
+    atualiza(); return;
+  }
   const b = e.target.closest('.cz'); if (!b) return;
   const [n, p, i, f] = ABAS[aba][1][b.dataset.k], op = /combo/i.test(n) ? ADIC : [['Virar combo, com batata e refri', MAIS_COMBO], ...ADIC];
   const q = op.map(() => 0); let un = 1;
-  dl.innerHTML = `<button class="fx" aria-label="Fechar">×</button><div class="det"><div class="foto"><img class="cai" src="i/${i}.webp" alt="Imagem ilustrativa: ${n}"></div><div><h3>${n}</h3>${vem(i)}<em>${f}</em><p>Ingredientes: [COLOCAR]</p><p style="margin:16px 0 4px"><b>Adicionais em cada lanche</b></p>${op.map(([o, v], k) => `<div class="ln"><strong>${o}</strong><span>+ ${real(v)}</span>${qt(k, 0, o)}</div>`).join('')}<div class="fim-p">${qt('un', 1, n, 1)}<button class="bt" type="button"></button></div></div></div>`;
+  dl.innerHTML = `<button class="fx" aria-label="Fechar">×</button><div class="det"><div class="foto"><img class="cai" src="i/${i}.webp" alt="Imagem ilustrativa: ${n}"></div><div><h3>${n}</h3>${vem(i)}<em>${f}</em><p>Ingredientes: ${ING[n] || '[COLOCAR]'}</p><p style="margin:16px 0 4px"><b>Adicionais em cada lanche</b></p>${op.map(([o, v], k) => `<div class="ln"><strong>${o}</strong><span>+ ${real(v)}</span>${qt(k, 0, o)}</div>`).join('')}<div class="fim-p">${qt('un', 1, n, 1)}<button class="bt" type="button"></button></div></div></div>`;
   const linha = () => ({ n, p, ex: op.map((o, k) => [o[0], o[1], q[k]]).filter(x => x[2]) });
   const soma = () => { dl.querySelector('.fim-p .bt').textContent = `Adicionar ${real(cada(linha()) * un)}`; };
   dl.onclick = ev => {
@@ -211,7 +222,7 @@ $('#lista').addEventListener('click', e => {
       if (id === 'un') { un = Math.max(1, Math.min(MAX, un + d)); poeQt(g, un, 1); }
       else { const teto = op[id][1] === MAIS_COMBO ? 1 : MAX; q[id] = Math.max(0, Math.min(teto, q[id] + d)); poeQt(g, q[id]); if (q[id] >= teto) g.children[2].disabled = true; }
       soma();
-    } else if (ev.target.closest('.fim-p .bt')) { const l = linha(); muda({ ...l, k: n + '|' + aba + JSON.stringify(l.ex) }, un); dl.close(); abrePedido(); }
+    } else if (ev.target.closest('.fim-p .bt')) { const l = linha(); muda({ ...l, k: chave(n, l.ex) }, un); atualiza(); dl.close(); abrePedido(); }
     else if (ev.target === dl || ev.target.closest('.fx')) dl.close();
   };
   soma(); ligaMesa(); som('cai', 1); dl.showModal(); dl.scrollTop = 0; gira(dl.querySelector('.foto'), i);
@@ -277,7 +288,7 @@ dp.addEventListener('click', e => {
   if (c) { const id = c.parentNode.dataset.id, d = c.dataset.d, y = dp.scrollTop; muda(pedido[id], +d); desenhaPedido(); dp.scrollTop = y; (dp.querySelector(`.qt[data-id="${id}"] [data-d="${d}"]:not(:disabled)`) || dp.querySelector('.fx')).focus(); }
   else if (e.target === dp || e.target.closest('.fx,.mais')) { const m = e.target.closest('.mais'); dp.close(); if (m) $('#elenco').scrollIntoView(); }
 });
-dp.addEventListener('close', () => { if (aba > 2) mostra(); });
+dp.addEventListener('close', atualiza);
 $$('[data-z]').forEach(a => { if (/pedido/.test(a.dataset.z)) a.addEventListener('click', e => { if (pedido.length) { e.preventDefault(); abrePedido(); } }); });
 guarda();
 mostra();

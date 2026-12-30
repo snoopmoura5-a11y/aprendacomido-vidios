@@ -1,8 +1,8 @@
 // ===== DADOS DA CASA: troque aqui o que estiver com [COLOCAR] =====
 const CASA = {
-  ddd: '',                       // [COLOCAR] só os 2 números do DDD
+  ddd: '98',
   fone: '970155717',             // 9 7015-5717
-  horario: '[COLOCAR horário]',
+  horario: '18h30 às 22h30',
   avaliacoes: [                  // [COLOCAR] só avaliações reais de clientes
     ['[COLOCAR avaliação real]', '[COLOCAR nome do cliente]'],
     ['[COLOCAR avaliação real]', '[COLOCAR nome do cliente]'],
@@ -37,6 +37,15 @@ const ADIC = [['Blend 100g', 5], ['Queijo coalho', 4], ['Calabresa', 3.5], ['Ceb
 const BEB = [['Coca-Cola lata 350ml', 6, 'coca'], ['Coca-Cola Zero lata 350ml, sem açúcar', 6, 'cocaz'], ['Refri 1L', 10, 'r1l'], ['Refri 2L com açúcar', null, 'r2l'], ['Refri 2L sem açúcar', null, 'r2z']];
 // fotinhas do que vem em cada combo (pela imagem do cartaz)
 const VEM = { combo: ['burger', 'batata', 'coca'], casal: ['burger', 'burger', 'batata', 'coca', 'coca'], bfritas: ['burger', 'batata'] };
+// ingredientes (do cardápio no WhatsApp da casa); quem não está aqui aparece [COLOCAR]
+const ING = {
+  'X-Burguer': 'pão de batata, carne, alface, tomate, queijo, presunto e ovo.',
+  'X-Tudo': 'pão de batata, carne, alface, tomate, queijo, presunto, ovo e bacon.',
+  'X-Tudão': 'pão de batata, carne, alface, tomate, queijo, presunto, ovo, bacon e calabresa.',
+  'X-Duplo': 'pão de batata, 2 carnes, alface, tomate, queijo, presunto, 2 ovos, bacon e calabresa.',
+  'Combo Completo': 'pão de batata, carne, alface, tomate, queijo, presunto e ovo, mais fritas e refri de 350ml.',
+  'Combo Burguer e Fritas': 'pão de batata, carne, alface, tomate, queijo, presunto, ovo e bacon, mais fritas.',
+};
 const MAIS_COMBO = 8;
 // posição de cada ingrediente no hambúrguer que abre (não mexer)
 const CAMADA = [{"x": 103, "y": 932, "fecha": 0, "alt": 0.879}, {"x": 116, "y": 768, "fecha": 56, "alt": 0.746}, {"x": 112, "y": 656, "fecha": 168, "alt": 0.632}, {"x": 74, "y": 556, "fecha": 222, "alt": 0.534}, {"x": 131, "y": 464, "fecha": 262, "alt": 0.447}, {"x": 157, "y": 324, "fecha": 298, "alt": 0.346}, {"x": 56, "y": 222, "fecha": 394, "alt": 0.268}, {"x": 131, "y": 191, "fecha": 420, "alt": 0.198}, {"x": 107, "y": 70, "fecha": 420, "alt": 0.115}];
