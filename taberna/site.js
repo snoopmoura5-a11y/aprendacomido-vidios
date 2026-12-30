@@ -72,7 +72,7 @@ let atual = -1;
 const desenha = f => { let k = f; while (k >= 0 && !(qd[k]?.complete && qd[k].naturalWidth)) k--; if (k < 0) return; if (k === atual) return; atual = k; cx.clearRect(0, 0, 600, 960); cx.drawImage(qd[k], 0, 0, 600, 960); };
 const rola = () => {
   const s = $('#prota'), r = s.getBoundingClientRect(), H = innerHeight, p = Math.max(0, Math.min(1, -r.top / (r.height - H || 1)));
-  if (r.bottom > -H && r.top < 2 * H) { const a = calmo ? 1 : p < .46 ? p / .46 : p < .66 ? 1 : 1 - (p - .66) / .34; desenha(Math.round(a * (N - 1))); $('#cena3').classList.toggle('aberto', a > .93); }
+  if (r.bottom > -H && r.top < 2 * H) { const a = calmo ? 1 : p < .46 ? p / .46 : p < .66 ? 1 : 1 - (p - .66) / .34; desenha(Math.round(a * (N - 1))); $('#cena3').style.setProperty('--a', (a * a * (3 - 2 * a)).toFixed(3)); $('#cena3').classList.toggle('aberto', a > .93); }
   const l = $('#salao').getBoundingClientRect();
   if (!calmo && l.bottom > 0 && l.top < H) { const q = (H - l.top) / (H + l.height); $$('#salao .c').forEach(c => { const k = +c.dataset.p; c.style.transform = k > 1 ? `translate3d(${(q - .5) * -3}%,${(1 - q) * 9}%,0) scale(${1.02 + q * .16})` : `translate3d(${(q - .5) * 2}%,0,0) scale(${1.02 + q * .07})`; }); }
   const f = $('#fim').getBoundingClientRect();

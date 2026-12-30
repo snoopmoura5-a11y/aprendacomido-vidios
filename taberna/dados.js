@@ -17,7 +17,7 @@ const TRAD = [
   ['X-Tudão', 16, 'tudao', 'A versão do diretor.'],
   ['X-Duplo', 19, 'duplo', 'A sequência que supera o original.'],
   ['Combo Completo', 20, 'combo', 'Sessão completa.'],
-  ['Combo Burguer e Fritas', 17, 'fritas', 'A dupla da noite.'],
+  ['Combo Burguer e Fritas', 17, 'bfritas', 'A dupla da noite.'],
 ];
 const LINHA = [
   ['Salada', 14.99, 'salada', 'Leve no começo, forte no final.'],
@@ -35,3 +35,5 @@ const COMBOS = [
 const ADIC = [['Blend 100g', 5], ['Queijo coalho', 4], ['Calabresa', 3.5], ['Cebola caramelizada', 3], ['Bacon', 2.5], ['Geleia de pimenta', 1.5], ['Ovo', 2], ['Porção de batata frita', 5]];
 const BEB = [['Refri 350ml', 6], ['Refri 1L', 10]];
 const MAIS_COMBO = 8;
+// altura de cada camada no hambúrguer aberto (não mexer)
+const ALT = [0.729, 0.663, 0.594, 0.555, 0.507, 0.459, 0.406, 0.358, 0.29];

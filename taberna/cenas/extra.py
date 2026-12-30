@@ -2,7 +2,7 @@ from burger import *
 def batata(D):
     """porcao de fritas em caneca de metal"""
     m=M('frita',.5,.25,(1,.6,.2),.4); m.cor(m.rampa(m.ruido(6,5),[(.3,(.70,.36,.07)),(.62,(.86,.55,.14)),(.8,(.50,.20,.03))])); m.nor(m.bump(m.ruido(40,4),.3,.01))
-    k=M('lata',.28); k.b.inputs['Metallic'].default_value=1; k.b.inputs['Base Color'].default_value=(.10,.085,.075,1); k.nor(k.bump(k.ruido(9,3),.05,.02))
+    k=M('lata',.34); k.b.inputs['Metallic'].default_value=1; k.b.inputs['Base Color'].default_value=(.75,.50,.26,1); k.nor(k.bump(k.ruido(9,3),.05,.02))
     v=[(.44,0),(.47,.03),(.56,.95),(.585,1.0),(.56,1.0),(.53,.95),(.44,.05),(0,.05)]; o=[revol('cn',[(0,0)]+v,k.m,96)]; r=random.Random(5)
     for i in range(46):
         a=r.uniform(0,6.28); q=.42*math.sqrt(r.random()); L=r.uniform(.75,1.15); bpy.ops.mesh.primitive_cube_add(size=1); c=bpy.context.object; c.scale=(.095,.095,L); b=c.modifiers.new('b','BEVEL'); b.width=.12; b.segments=2; c.location=(q*math.cos(a),q*math.sin(a),.62+L*.5*r.uniform(.75,1.05)); c.rotation_euler=(-math.sin(a)*q*r.uniform(.4,1.3),math.cos(a)*q*r.uniform(.4,1.3),r.uniform(0,3)); bpy.ops.object.transform_apply(scale=True); c.data.materials.append(m.m); o.append(c)

@@ -3,7 +3,7 @@ from burger import *
 import json
 from bpy_extras.object_utils import world_to_camera_view as wc
 s=reset(); D=mats(); o,z=monta(D,CHEIO); luzes(); s.cycles.samples=22; s.render.film_transparent=True; s.render.image_settings.color_mode='RGBA'
-cam=camera((0,-13,3.3),(0,0,2.05),70,(600,960)); cam.data.dof.use_dof=False
+cam=camera((0,-13,3.3),(0,0,2.05),114,(600,960)); cam.data.dof.use_dof=False
 N=36; a,b,st=map(int,sys.argv[1:4]); GAP=.36; L={}
 os.makedirs('p',exist_ok=True)
 for f in range(a,b,st):
