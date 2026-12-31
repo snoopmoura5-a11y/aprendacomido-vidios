@@ -80,6 +80,7 @@ function depois() {
   $$('.cena').forEach(fogo);
   if (!calmo) faiscas();
   camadas(); pinta();
+  if (!navigator.connection?.saveData) setTimeout(() => { try { mesaGiro ||= montaGiro(); } catch {} Object.keys(GIRO).reduce((p, n) => p.then(() => Promise.all(['', '-luz', '-mas'].map(x => fotoGiro(`gira/${n}${x}.webp`)))).catch(() => {}), Promise.resolve()); }, 3500); // deixa o giro pronto antes do toque
 }
 /* o fogo nunca fica parado: se o aparelho não deixar o vídeo tocar (economia de bateria, por exemplo), entra a versão em imagem animada */
 function fogo(c) {
@@ -267,44 +268,72 @@ float t=asin(s),w=clamp(k*4.,0.,1.),h=u.y-er*cos(t)*w;
 vec3 g=texture2D(volta,vec2((t+rot)/1.5707963+.5,(h-ya+er)/(n+er)),-.6).rgb*2.3182*texture2D(luz,u).rgb;
 gl_FragColor=vec4(mix(o,g,texture2D(mas,u).r*ini),1.);}`;
 const GB = 'precision mediump float;varying vec2 u;uniform sampler2D foto;void main(){gl_FragColor=vec4(texture2D(foto,u).rgb,1.);}';
+let mesaGiro = null;                         // um só canvas para todos os lanches: não monta o efeito de novo a cada toque
+function montaGiro() {
+  const cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) return null;
+  const prog = f => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, GV], [gl.FRAGMENT_SHADER, f]].forEach(([t, c]) => { const x = gl.createShader(t); gl.shaderSource(x, c); gl.compileShader(x); gl.attachShader(p, x); }); gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); return p; };
+  const pf = prog(GB), pg = prog(GF), L = {}; ['foto', 'volta', 'luz', 'mas', 'raio', 'rot', 'ini', 'c', 'ya', 'n', 'er'].forEach(n => { L[n] = gl.getUniformLocation(pg, n); });
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  gl.useProgram(pg); ['foto', 'volta', 'luz', 'mas', 'raio'].forEach((n, i) => gl.uniform1i(L[n], i));
+  const m = { cv, gl, pf, pg, L, caiu: null }; cv.setAttribute('role', 'img');
+  cv.addEventListener('webglcontextlost', () => { mesaGiro = null; m.caiu?.(); });
+  return m;
+}
+const fotoGiro = (u, n = 0) => new Promise((o, e) => { const x = new Image(); x.onload = () => (x.decode ? x.decode().catch(() => {}) : Promise.resolve()).then(() => o(x)); x.onerror = () => n < 3 ? setTimeout(() => fotoGiro(u, n + 1).then(o, e), 500 * (n + 1)) : e(); x.src = u; });
 function gira(caixa, nome) {
-  paraGiro(); const dados = window.GIRO || (typeof GIRO !== 'undefined' && GIRO), D = dados && dados[nome]; if (!D) return;
-  const im = caixa.querySelector('img'), cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) { caixa.classList.add('balanca'); return; }
-  let vivo = true, quadro = 0; paraGiro = () => { vivo = false; cancelAnimationFrame(quadro); gl.getExtension('WEBGL_lose_context')?.loseContext(); paraGiro = () => {}; };
-  const pega = (u, n = 0) => new Promise((o, e) => { const x = new Image(); x.onload = () => o(x); x.onerror = () => n < 3 && vivo ? setTimeout(() => pega(u, n + 1).then(o, e), 500 * (n + 1)) : e(); x.src = u; });
-  Promise.all([`i/${nome}`, `gira/${nome}-luz`, `gira/${nome}-mas`, ...D.map((_, j) => `gira/${nome}${j || ''}`)].map(f => pega(f + '.webp'))).then(I => {
+  paraGiro(); const D = typeof GIRO !== 'undefined' && GIRO[nome]; if (!D) return;
+  const im = caixa.querySelector('img'), abriu = performance.now(), LENTO = calmo ? 0 : .42, usadas = [];
+  let vivo = true, pronto = false, quadro = 0, rot = 0, vel = LENTO, ini = 0, ult = 0, dedo = null, pinta = null;
+  const reserva = () => { if (!vivo) return; paraGiro(); caixa.classList.add('balanca'); };
+  try { mesaGiro ||= montaGiro(); } catch { mesaGiro = null; }
+  const G = mesaGiro;
+  paraGiro = () => { vivo = false; cancelAnimationFrame(quadro); if (G) { G.caiu = null; usadas.forEach(t => G.gl.deleteTexture(t)); G.cv.remove(); G.cv.classList.remove('ja'); } im.style.visibility = ''; paraGiro = () => {}; };
+  if (!G) return reserva();
+  const { cv, gl, pf, pg, L } = G; G.caiu = reserva;
+  const anda = t => {
+    if (!vivo) return; const dt = Math.max(0, Math.min(.05, (t - ult) / 1000)); ult = t;
+    if (!dedo?.puxa) { const a = LENTO * (vel < 0 ? -1 : 1); vel = a + (vel - a) * Math.exp(-dt * 1.7); rot += vel * dt; }
+    if (rot || dedo) ini = Math.min(1, ini + dt * 6);
+    pinta(); quadro = LENTO || dedo || Math.abs(vel) > .01 ? requestAnimationFrame(anda) : 0;
+  };
+  const acorda = () => { if (!quadro && vivo && pronto) { ult = performance.now(); quadro = requestAnimationFrame(anda); } };
+  /* o dedo: o lanche acompanha na mesma velocidade; soltou, continua no embalo; só tocou, dá uma volta */
+  const raio = Math.max(...D.flatMap(d => d.r));
+  caixa.addEventListener('pointerdown', e => {
+    if (dedo || e.button > 0) return;
+    const w = Math.max(caixa.clientWidth, caixa.clientHeight * im.naturalWidth / (im.naturalHeight || 1)) || 300;
+    dedo = { id: e.pointerId, x0: e.clientX, x: e.clientX, t0: e.timeStamp, puxa: false, por: 1 / (raio * w), hist: [[e.timeStamp, 0]], soma: 0 };
+    try { caixa.setPointerCapture(e.pointerId); } catch {} caixa.classList.add('pega'); acorda();
+  });
+  caixa.addEventListener('pointermove', e => {
+    if (!dedo || e.pointerId !== dedo.id) return;
+    if (!dedo.puxa) { if (Math.abs(e.clientX - dedo.x0) < 4) return; dedo.puxa = true; }
+    const d = -(e.clientX - dedo.x) * dedo.por; dedo.x = e.clientX; dedo.soma += d; rot += d;
+    dedo.hist.push([e.timeStamp, dedo.soma]); while (dedo.hist.length > 2 && e.timeStamp - dedo.hist[0][0] > 90) dedo.hist.shift();
+  });
+  const solta = e => {
+    if (!dedo || e.pointerId !== dedo.id) return; const h = dedo.hist, a = h[0], z = h[h.length - 1];
+    if (dedo.puxa) vel = e.timeStamp - z[0] > 90 ? 0 : Math.max(-12, Math.min(12, (z[1] - a[1]) / Math.max(.016, (z[0] - a[0]) / 1000)));
+    else if (e.type === 'pointerup' && e.timeStamp - dedo.t0 < 350 && Math.abs(e.clientX - dedo.x0) < 8) vel = (vel < 0 ? -1 : 1) * 9;
+    dedo = null; caixa.classList.remove('pega'); acorda();
+  };
+  ['pointerup', 'pointercancel'].forEach(n => caixa.addEventListener(n, solta));
+  Promise.all([`i/${nome}`, `gira/${nome}-luz`, `gira/${nome}-mas`, ...D.map((_, j) => `gira/${nome}${j || ''}`)].map(f => fotoGiro(f + '.webp'))).then(I => {
     if (!vivo) return;
-    const W = cv.width = I[0].naturalWidth, H = cv.height = I[0].naturalHeight; gl.viewport(0, 0, W, H);
-    const prog = f => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, GV], [gl.FRAGMENT_SHADER, f]].forEach(([t, c]) => { const x = gl.createShader(t); gl.shaderSource(x, c); gl.compileShader(x); gl.attachShader(p, x); }); gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); return p; };
-    const tex = (img, rep) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); img.length ? gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, 64, 1, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, img) : gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    const W = I[0].naturalWidth, H = I[0].naturalHeight; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } gl.viewport(0, 0, W, H);
+    const tex = (img, rep) => { const t = gl.createTexture(); usadas.push(t); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); img.length ? gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, 64, 1, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, img) : gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, rep ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       if (rep) gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, rep ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); return t; };
-    const pf = prog(GB), pg = prog(GF), U = n => gl.getUniformLocation(pg, n), L = {}; ['foto', 'volta', 'luz', 'mas', 'raio', 'rot', 'ini', 'c', 'ya', 'n', 'er'].forEach(n => { L[n] = U(n); });
-    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     const F = tex(I[0]), Z = tex(I[1]), M = tex(I[2]), B = D.map((d, j) => [tex(I[3 + j], 1), tex(Uint8Array.from(d.r, x => Math.round(x / .6 * 255)))]);
-    const liga = (i, t) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); };
-    gl.useProgram(pg); ['foto', 'volta', 'luz', 'mas', 'raio'].forEach((n, i) => gl.uniform1i(L[n], i)); liga(0, F); liga(2, Z); liga(3, M);
-    let rot = 0, vel = 0, ini = 0, ult = 0, dedo = null; const LENTO = calmo ? 0 : .42;
-    const pinta = () => {
+    const liga = (i, t) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); }; liga(0, F); liga(2, Z); liga(3, M);
+    pinta = () => {
+      const g = rot % (Math.PI * 2);
       gl.useProgram(pf); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.useProgram(pg); gl.uniform1f(L.ini, ini);
-      D.forEach((d, j) => { liga(1, B[j][0]); liga(4, B[j][1]); gl.uniform1f(L.rot, j % 2 ? -rot : rot); ['c', 'ya', 'n', 'er'].forEach(k => gl.uniform1f(L[k], d[k])); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); });
+      D.forEach((d, j) => { liga(1, B[j][0]); liga(4, B[j][1]); gl.uniform1f(L.rot, j % 2 ? -g : g); ['c', 'ya', 'n', 'er'].forEach(k => gl.uniform1f(L[k], d[k])); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); });
     };
-    const anda = t => {
-      if (!vivo) return; const dt = Math.min(.05, (t - ult) / 1000 || 0); ult = t;
-      if (!dedo) { vel += (LENTO * (vel < 0 ? -1 : 1) - vel) * Math.min(1, dt * 1.7); rot += vel * dt; }
-      if (rot || dedo) ini = Math.min(1, ini + dt * 5);
-      pinta(); if (LENTO || dedo || Math.abs(vel) > .01) quadro = requestAnimationFrame(anda); else quadro = 0;
-    };
-    const acorda = () => { if (!quadro && vivo) { ult = performance.now(); quadro = requestAnimationFrame(anda); } };
-    cv.addEventListener('webglcontextlost', () => { if (vivo) { vivo = false; cv.remove(); im.style.visibility = ''; caixa.classList.add('balanca'); } });
-    cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', im.alt); pinta(); caixa.append(cv);
-    caixa.addEventListener('pointerdown', e => { dedo = { x: e.clientX, t: e.timeStamp }; vel = 0; caixa.setPointerCapture?.(e.pointerId); caixa.classList.add('pega'); acorda(); });
-    caixa.addEventListener('pointermove', e => { if (!dedo) return; const d = -(e.clientX - dedo.x) / caixa.clientWidth * 4.2, q = Math.max(1, e.timeStamp - dedo.t) / 1000; rot += d; vel = vel * .5 + Math.max(-14, Math.min(14, d / q)) * .5; dedo = { x: e.clientX, t: e.timeStamp }; });
-    const solta = e => { if (dedo && e.timeStamp - dedo.t > 90) vel = 0; dedo = null; caixa.classList.remove('pega'); };
-    ['pointerup', 'pointercancel'].forEach(n => caixa.addEventListener(n, solta));
-    setTimeout(() => { if (vivo) { cv.classList.add('ja'); im.style.visibility = 'hidden'; acorda(); } }, calmo ? 0 : Math.max(0, 640 - (performance.now() - abriu)));
-  }).catch(() => { if (!vivo) return; paraGiro(); cv.remove(); im.style.visibility = ''; caixa.classList.add('balanca'); });
-  const abriu = performance.now();
+    cv.setAttribute('aria-label', im.alt); pinta(); caixa.append(cv);
+    setTimeout(() => { if (vivo) { pronto = true; cv.classList.add('ja'); im.style.visibility = 'hidden'; acorda(); } }, calmo || dedo ? 0 : Math.max(0, 640 - (performance.now() - abriu)));
+  }).catch(reserva);
 }
 /* ---------- entrar: nome e endereço guardados só no aparelho ---------- */
 let quem = null; try { quem = JSON.parse(localStorage.getItem('taberna-quem')); } catch {}
