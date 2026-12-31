@@ -5,7 +5,7 @@ const A=$('#area'),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,N
 let S=null,plano='',feito=new Set(ler('feito',[])),ras=ler('rascunho',{});
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),abre=(k,o)=>crypto.subtle.decrypt({name:'AES-GCM',iv:b64(o[0])},k,b64(o[1]));
 // O código de cada aluno é feito a partir do Gmail dele: só abre com o mesmo Gmail.
-const SITE='https://claude.ai/artifact/Wkoa6tNxrufuM4VV527X3M',AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',limpo=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'');
+const SITE=/claude|localhost/.test(location.hostname)?'https://claude.ai/artifact/Wkoa6tNxrufuM4VV527X3M':location.origin+location.pathname,AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',limpo=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'');
 const correio=e=>{e=e.trim().toLowerCase();const[u,d]=e.split('@');return/^(gmail|googlemail)\.com$/.test(d||'')?u.split('+')[0].replace(/\./g,'')+'@gmail.com':e},valido=e=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e.trim());
 const deriva=async(t,n)=>{if(!crypto?.subtle)throw Error('Abra esta página por um endereço https para entrar.');const m=await crypto.subtle.importKey('raw',new TextEncoder().encode(t),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b64(COFRE.sal),iterations:COFRE.it},m,n))};
 const aes=x=>crypto.subtle.importKey('raw',x,'AES-GCM',false,['decrypt']);
