@@ -32,6 +32,8 @@ const ADIC = [['Blend 100g', 5], ['Queijo coalho', 4], ['Calabresa', 3.5], ['Ceb
 // preço null = ainda não informado: aparece [COLOCAR preço] e vai no pedido como "preço a confirmar"
 // nome, preço, fotinha (pasta b)
 const BEB = [['Coca-Cola lata 350ml', 6, 'coca'], ['Coca-Cola Zero lata 350ml, sem açúcar', 6, 'cocaz'], ['Refri 1L', 10, 'r1l'], ['Refri 2L com açúcar', null, 'r2l'], ['Refri 2L sem açúcar', null, 'r2z']];
+// opções de batata frita: nome, preço, fotinha
+const BATATA = [['Porção de batata frita', 5, 'batata']];
 // fotinhas do que vem em cada combo (pela imagem do cartaz)
 const VEM = { combo: ['burger', 'batata', 'coca'], casal: ['burger', 'burger', 'batata', 'coca', 'coca'], bfritas: ['burger', 'batata'] };
 // ingredientes (do cardápio no WhatsApp da casa); quem não está aqui aparece [COLOCAR]

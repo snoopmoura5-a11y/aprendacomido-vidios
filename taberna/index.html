@@ -28,7 +28,9 @@ nav a{text-decoration:none;display:flex;align-items:center;min-height:44px}nav a
 #abertura{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#050302}
 #palco{position:absolute;inset:0}
 #palco video,#palco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-#palco img{opacity:0}.parou #palco img{opacity:1}
+#palco img,#palco canvas{opacity:0;transition:opacity .45s}.parou #palco img,.parou #palco canvas.ja{opacity:1}#palco canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}#abertura{touch-action:pan-y;user-select:none;-webkit-user-select:none}#abertura.fim.parou{cursor:grab}
+.fim.parou #palco{animation:camera 13s .3s ease-in-out infinite alternate}@keyframes camera{from{transform:none}to{transform:scale(1.045) translateY(-.6%)}}
+#som{position:absolute;right:max(12px,2vw);top:66px;z-index:6;width:46px;height:46px;border-radius:50%;background:rgba(14,11,9,.72);color:var(--ouro);opacity:0}.fim #som{opacity:1}#som svg{display:block;width:24px;height:24px;margin:auto}#som.mudo .on,#som:not(.mudo) .off{display:none}
 #palco::after{content:"";position:absolute;inset:0;background:linear-gradient(#050302 54px,rgba(5,3,2,.0) 30%,rgba(5,3,2,0) 66%,rgba(5,3,2,.88) 88%,#000);pointer-events:none}
 .halo{position:absolute;left:50%;top:54%;width:min(150vw,1300px);aspect-ratio:1;translate:-50% -50%;background:radial-gradient(rgba(233,162,59,.50),rgba(228,87,46,.17) 34%,transparent 62%);opacity:0;pointer-events:none}
 .fim .halo{animation:acende 2.2s ease-out forwards}@keyframes acende{0%{opacity:0}12%{opacity:1}100%{opacity:.5}}
@@ -40,7 +42,7 @@ nav a{text-decoration:none;display:flex;align-items:center;min-height:44px}nav a
 .pe div{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 #abertura h1,.pe,nav{opacity:0}.fim h1,.fim .pe{opacity:1!important}.fim h1{animation:entra .5s cubic-bezier(.2,1.4,.4,1)}.fim .pe{animation:sobe .7s .18s both}body.pronto nav{opacity:1}
 @keyframes entra{from{transform:scale(1.5);opacity:0}}@keyframes sobe{from{transform:translateY(26px);opacity:0}}
-@media(min-aspect-ratio:1/1){#palco video,#palco img{object-position:50% 50%}#abertura h1{inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 2.4vw 3svh;font-size:min(10.2vw,34svh)}#abertura h1 span{width:33%}#abertura h1 small{position:absolute;inset:max(66px,10svh) 0 auto;margin:0}#palco::after{background:linear-gradient(#050302 54px,rgba(5,3,2,0) 26%,rgba(5,3,2,0) 70%,rgba(5,3,2,.85) 92%,#000)}}
+@media(min-aspect-ratio:1/1){#palco video,#palco img,#palco canvas{object-position:50% 50%}#abertura h1{inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 2.4vw 3svh;font-size:min(10.2vw,34svh)}#abertura h1 span{width:33%}#abertura h1 small{position:absolute;inset:max(66px,10svh) 0 auto;margin:0}#palco::after{background:linear-gradient(#050302 54px,rgba(5,3,2,0) 26%,rgba(5,3,2,0) 70%,rgba(5,3,2,.85) 92%,#000)}}
 /* 2 fogo */
 #fogo{position:relative;min-height:min(100svh,900px);display:flex;align-items:flex-end;background:#000;overflow:hidden;border-block:clamp(26px,6vh,64px) solid #000}
 #fogo .cena{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
@@ -125,6 +127,7 @@ small.m{display:block;margin-top:44px;font-size:14px;color:#a8947a}
 <section id="abertura" aria-label="Taberna Carioca">
   <div id="palco"><video id="filme" playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video><img id="final" alt="Hambúrguer montado sobre tábua de madeira, com luz de lampião ao fundo"><div class="halo"></div></div>
   <canvas id="faiscas" aria-hidden="true"></canvas>
+  <button id="som" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a9 9 0 0 1 0 12"/><path class="off" d="M17 9.5l5 5m0-5l-5 5"/></svg></button>
   <h1><span>Taberna</span> <span>Carioca</span><small>Churrasco &amp; Burger</small></h1>
   <div class="pe"><p>O Rio tem fome de história.</p><div><a class="bt b" href="#elenco">Ver o cardápio</a><a class="bt" data-z="Olá, Taberna Carioca! Quero fazer um pedido.">Pedir agora</a></div></div>
 </section>

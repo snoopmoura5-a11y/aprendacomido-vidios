@@ -10,7 +10,7 @@ $$('[data-z]').forEach(a => { a.href = zap(a.dataset.z); a.target = '_blank'; a.
 /* ---------- abertura ---------- */
 const ab = $('#abertura'), fi = $('#filme'), pt = matchMedia('(max-aspect-ratio: 1/1)').matches ? 'm' : 'd';
 let fechou = false, comSom = false;
-$('#final').src = `i/final-${pt}.webp`;
+$('#final').src = `i/capa-${pt}.webp`;
 function fecha(rapido) {
   if (fechou) return; fechou = true;
   ab.classList.add('fim', 'parou'); if (!rapido) ab.classList.add('treme');
@@ -21,7 +21,8 @@ const FECHO = 2.24;                       // instante em que o pão de cima enco
 const olha = () => { if (fi.currentTime >= FECHO || fi.ended) { ab.classList.add('fim', 'treme'); document.body.classList.add('pronto'); } else if (!fi.ended) requestAnimationFrame(olha); };
 function toca() {
   if (toca.ja) return; toca.ja = 1;
-  fi.muted = false; fi.volume = 1;
+  let quieto = false; try { quieto = localStorage.getItem('taberna-mudo') === '1'; } catch {}
+  fi.muted = quieto; fi.volume = 1;
   const ok = () => requestAnimationFrame(olha);
   fi.play().then(() => { comSom = true; ok(); }).catch(() => { fi.muted = true; fi.play().then(ok).catch(e => e.name === 'NotAllowedError' ? caiFoto() : fecha(true)); });
 }
@@ -51,7 +52,7 @@ function ligaMesa() {                      // só funciona a partir de um toque
   ['tum1', 'tum2', 'cai'].forEach(n => { sons[n] = fetch(`v/${n}.mp3`).then(r => r.arrayBuffer()).then(b => new Promise((o, e) => mesa.decodeAudioData(b, o, e))); sons[n].catch(() => {}); });
 }
 function som(n, vol = 1, tom = 1, ini = 0) {
-  if (!mesa || !sons[n]) return; const t = performance.now();
+  if (mudo || !mesa || !sons[n]) return; const t = performance.now();
   sons[n].then(b => {
     if (performance.now() - t > 400) return;
     const s = mesa.createBufferSource(), g = mesa.createGain(); s.buffer = b; s.playbackRate.value = tom; g.gain.value = vol;
@@ -59,18 +60,46 @@ function som(n, vol = 1, tom = 1, ini = 0) {
   }).catch(() => {});
 }
 ['pointerup', 'click', 'keydown'].forEach(e => addEventListener(e, ligaMesa, true));
+/* vento do giro: feito na hora, sem arquivo */
+function vento(f) {
+  if (!mesa || mesa.state !== 'running' || mudo) return; const t = mesa.currentTime, d = .7, b = mesa.createBuffer(1, mesa.sampleRate * d, mesa.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1;
+  const s = mesa.createBufferSource(), q = mesa.createBiquadFilter(), g = mesa.createGain(); s.buffer = b; q.type = 'bandpass'; q.Q.value = 1.1; q.frequency.setValueAtTime(180, t); q.frequency.exponentialRampToValueAtTime(900, t + .2); q.frequency.exponentialRampToValueAtTime(140, t + d);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.34 * Math.min(1, f), t + .16); g.gain.exponentialRampToValueAtTime(.0001, t + d); s.connect(q).connect(g).connect(mesa.destination); s.start(); (window.tocados ||= []).push('vento');
+}
+/* som de brasa enquanto o hambúrguer da capa gira */
+let mudo = false, brasa = null; try { mudo = localStorage.getItem('taberna-mudo') === '1'; } catch {}
+const naCapa = () => capa.vista && !document.hidden && !document.querySelector('dialog[open]') && ab.classList.contains('parou');
+function clima() {
+  const toca = naCapa() && !mudo && !calmo && mesa?.state === 'running';
+  if (toca && !brasa) {
+    const g = mesa.createGain(); g.gain.value = 0; g.connect(mesa.destination); brasa = { g };
+    const eu = brasa; (sons.brasa ||= fetch('v/brasa.mp3').then(r => r.arrayBuffer()).then(b => new Promise((o, e) => mesa.decodeAudioData(b, o, e)))).then(b => { if (brasa !== eu) return; const s = eu.s = mesa.createBufferSource(); s.buffer = b; s.loop = true; s.loopStart = .05; s.loopEnd = b.duration - .05; s.connect(g); s.start(); g.gain.linearRampToValueAtTime(.0001, mesa.currentTime); g.gain.linearRampToValueAtTime(.55, mesa.currentTime + 1.2); }).catch(() => { delete sons.brasa; brasa = null; });
+  } else if (!toca && brasa) { const b = brasa; brasa = null; b.g.gain.cancelScheduledValues(mesa.currentTime); b.g.gain.setTargetAtTime(0, mesa.currentTime, .15); setTimeout(() => { try { b.s?.stop(); } catch {} b.g.disconnect(); }, 800); }
+}
+/* depois que cai, o hambúrguer da capa fica girando; dá para girar com o dedo também */
+const capa = { im: $('#final'), vista: true, ativa: naCapa, acorda() {}, zera() {} };
+const mexeCapa = () => { if (naCapa()) capa.acorda(); clima(); };
+new MutationObserver(mexeCapa).observe(ab, { attributes: true, attributeFilter: ['class'] });
+document.addEventListener('visibilitychange', mexeCapa);
+['pointerup', 'click', 'keydown'].forEach(e => addEventListener(e, () => setTimeout(mexeCapa, 120)));
+$$('dialog').forEach(d => d.addEventListener('close', () => setTimeout(mexeCapa, 60)));
+if (window.IntersectionObserver) new IntersectionObserver(e => { capa.vista = e[e.length - 1].intersectionRatio > .25; mexeCapa(); }, { threshold: [0, .25, .5] }).observe(ab);
+setTimeout(() => gira(ab, `capa-${pt}`, capa), 900);
+const bs = $('#som'), poeSom = () => { bs.setAttribute('aria-pressed', !mudo); bs.setAttribute('aria-label', mudo ? 'Ligar o som' : 'Desligar o som'); bs.classList.toggle('mudo', mudo); };
+poeSom(); bs.addEventListener('click', () => { mudo = !mudo; try { mudo ? localStorage.setItem('taberna-mudo', '1') : localStorage.removeItem('taberna-mudo'); } catch {} if (mudo) sq.pause(); poeSom(); clima(); });
 /* som da capa: se o navegador não deixou tocar sozinho, entra no primeiro toque; tocar na capa faz o hambúrguer cair de novo, com som */
 const sq = new Audio(); sq.preload = 'auto'; let caindo = false;
-const somDaQueda = t => { fi.muted = true; sq.volume = 1; try { sq.currentTime = t; } catch {} return sq.play().then(() => { comSom = true; if (Math.abs(sq.currentTime - fi.currentTime) > .12) sq.currentTime = fi.currentTime; }).catch(() => {}); };
+const somDaQueda = t => { fi.muted = true; if (mudo) return Promise.resolve(); sq.volume = 1; try { sq.currentTime = t; } catch {} return sq.play().then(() => { comSom = true; if (Math.abs(sq.currentTime - fi.currentTime) > .12) sq.currentTime = fi.currentTime; }).catch(() => {}); };
 function deNovo() {
-  if (caindo) return; caindo = true; ab.classList.remove('parou', 'treme'); fi.muted = true; fi.currentTime = 0;
+  if (caindo) return; caindo = true; capa.zera(); ab.classList.remove('parou', 'treme'); fi.muted = true; fi.currentTime = 0;
   somDaQueda(0); fi.play().then(() => requestAnimationFrame(olha)).catch(() => { ab.classList.add('parou'); caindo = false; });
 }
 fi.addEventListener('ended', () => { ab.classList.add('parou'); caindo = false; });
 fi.addEventListener('playing', () => { if (fechou && !caindo && fi.currentTime < 1) { caindo = true; ab.classList.remove('parou', 'treme'); } }); // vídeo que só chegou depois (internet lenta)
 ab.addEventListener('click', e => {
   if (calmo || e.target.closest('a,button')) return;
-  if (fechou) deNovo(); else if (!comSom && !fi.paused) somDaQueda(fi.currentTime);
+  if (capa.puxou) { capa.puxou = false; return; }
+  if (fechou) { if (!comSom && !mudo) deNovo(); } else if (!comSom && !fi.paused) somDaQueda(fi.currentTime);
 });
 
 /* ---------- tudo que só carrega depois da abertura ---------- */
@@ -80,7 +109,7 @@ function depois() {
   $$('.cena').forEach(fogo);
   if (!calmo) faiscas();
   camadas(); pinta();
-  if (!navigator.connection?.saveData) setTimeout(() => { try { mesaGiro ||= montaGiro(); } catch {} Object.keys(GIRO).reduce((p, n) => p.then(() => Promise.all(['', '-luz', '-mas'].map(x => fotoGiro(`gira/${n}${x}.webp`)))).catch(() => {}), Promise.resolve()); }, 3500); // deixa o giro pronto antes do toque
+  if (!navigator.connection?.saveData) setTimeout(() => { try { mesaGiro ||= montaGiro(); } catch {} Object.keys(GIRO).filter(n => !/^capa/.test(n)).reduce((p, n) => p.then(() => Promise.all(['', '-luz', '-mas'].map(x => fotoGiro(`gira/${n}${x}.webp`)))).catch(() => {}), Promise.resolve()); }, 3500); // deixa o giro pronto antes do toque
 }
 /* o fogo nunca fica parado: se o aparelho não deixar o vídeo tocar (economia de bateria, por exemplo), entra a versão em imagem animada */
 function fogo(c) {
@@ -151,7 +180,7 @@ if (window.ResizeObserver) new ResizeObserver(mede).observe(document.body);
 function camadas() { PECA.forEach((n, i) => { fotos[i].src = `peca/${n}.webp`; fotos[i].decode?.().catch(() => {}); }); mede(); }
 
 /* ---------- cardápio ---------- */
-const ABAS = [['Tradicionais', TRAD], ['Linha Taberna', LINHA], ['Combos', COMBOS], ['Adicionais', ADIC], ['Bebidas', BEB], ['Sobremesas', []]];
+const ABAS = [['Tradicionais', TRAD], ['Linha Taberna', LINHA], ['Combos', COMBOS], ['Adicionais', ADIC], ['Bebidas', BEB], ['Sobremesas', []], ['Batata frita', BATATA]];
 let aba = 1, podeFoto = false;
 /* pedido: cada linha é { k, n, p, ex: [[nome, preço, quantidade]], q } */
 let pedido = []; try { pedido = JSON.parse(sessionStorage.getItem('pedido')) || []; } catch {}
@@ -180,7 +209,7 @@ function guarda() {
 const fotinha = f => `<img class="mini" src="b/${f}.webp" alt="" width="112" height="112" loading="lazy" decoding="async">`;
 const vem = i => VEM[i] ? `<div class="vem" aria-hidden="true">${VEM[i].map(fotinha).join('')}</div>` : '';
 const lista = v => `<ul class="lis">${v.map(([n, p, f], i) => `<li>${f ? fotinha(f) : ''}<span class="nm">${n}</span><b${p == null ? ' class="np"' : ''}>${real(p)}</b>${qt(i, tem(n), n)}</li>`).join('')}</ul>`;
-$('.abas').innerHTML = ABAS.map(([n], i) => `<button role="tab" id="aba${i}" aria-controls="lista">${n}</button>`).join('');
+$('.abas').innerHTML = ABAS.map(([n], i) => `<button role="tab" id="aba${i}" aria-controls="lista"${i > 2 ? ` style="order:${i === 6 ? 1 : 2}"` : ''}>${n}</button>`).join('');
 const tam = n => { const m = Math.max(...n.split(/[ ]/).map(w => w.length)); return `--fs:clamp(30px,min(${(98 / m).toFixed(1)}vw,14vw),${Math.min(84, 520 / m).toFixed(0)}px)`; };
 /* os cartazes caem um por um quando aparecem na tela */
 let olho = null;
@@ -202,6 +231,7 @@ function mostra() {
   const v = ABAS[aba][1];
   $('#lista').innerHTML = aba < 3
     ? `<div class="car">${v.map(([n, p, i, f, e], k) => `<div class="cx"><button class="cz${e ? ' v' : ''}" data-k="${k}" style="${tam(n)}"><img alt="" decoding="async" ${podeFoto ? 'src' : 'data-f'}="i/${i}.webp"><h3>${n}</h3>${vem(i).replace(/div/g, 'u')}<i>${f}</i><span>${real(p)}</span></button>${qt(k, temLanche(n), n)}</div>`).join('')}</div>` + (aba === 2 ? `<p class="nota" style="font-size:18px;color:inherit">Monte seu combo: qualquer burger com batata e refri por mais ${real(MAIS_COMBO)}.</p>` : '')
+    : aba === 6 ? `<div class="beb"><img alt="Porção de batata frita" ${podeFoto ? 'src' : 'data-f'}="i/batata.webp"><div>${lista(v)}<p class="nota" style="font-size:18px;color:inherit">A batata também já vem nos combos.</p></div></div>`
     : aba === 3 ? lista(v)
     : aba === 4 ? `<div class="beb"><img alt="Copo de refrigerante gelado" ${podeFoto ? 'src' : 'data-f'}="i/copo.webp">${lista(v)}</div>`
     : `<ul class="lis"><li>[COLOCAR sobremesas]<b>[COLOCAR preço]</b></li></ul>`;
@@ -269,29 +299,28 @@ vec3 g=texture2D(volta,vec2((t+rot)/1.5707963+.5,(h-ya+er)/(n+er)),-.6).rgb*2.31
 gl_FragColor=vec4(mix(o,g,texture2D(mas,u).r*ini),1.);}`;
 const GB = 'precision mediump float;varying vec2 u;uniform sampler2D foto;void main(){gl_FragColor=vec4(texture2D(foto,u).rgb,1.);}';
 let mesaGiro = null;                         // um só canvas para todos os lanches: não monta o efeito de novo a cada toque
-function montaGiro() {
-  const cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) return null;
+function montaGiro(solto) {             // solto: pinta só o hambúrguer, com fundo transparente (capa)
+  const cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: !!solto, antialias: false, powerPreference: 'high-performance' }); if (!gl) return null;
   const prog = f => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, GV], [gl.FRAGMENT_SHADER, f]].forEach(([t, c]) => { const x = gl.createShader(t); gl.shaderSource(x, c); gl.compileShader(x); gl.attachShader(p, x); }); gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); return p; };
-  const pf = prog(GB), pg = prog(GF), L = {}; ['foto', 'volta', 'luz', 'mas', 'raio', 'rot', 'ini', 'c', 'ya', 'n', 'er'].forEach(n => { L[n] = gl.getUniformLocation(pg, n); });
+  const pf = prog(GB), pg = prog(solto ? GF.replace(/gl_FragColor=vec4\(mix.*$/, 'float m=texture2D(mas,u).r*ini;gl_FragColor=vec4(g*m,m);}').replace('vec3 o=texture2D(foto,u).rgb;', '') : GF), L = {}; ['foto', 'volta', 'luz', 'mas', 'raio', 'rot', 'ini', 'c', 'ya', 'n', 'er'].forEach(n => { L[n] = gl.getUniformLocation(pg, n); });
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   gl.useProgram(pg); ['foto', 'volta', 'luz', 'mas', 'raio'].forEach((n, i) => gl.uniform1i(L[n], i));
   const m = { cv, gl, pf, pg, L, caiu: null }; cv.setAttribute('role', 'img');
-  cv.addEventListener('webglcontextlost', () => { mesaGiro = null; m.caiu?.(); });
+  cv.addEventListener('webglcontextlost', () => { if (mesaGiro === m) mesaGiro = null; m.caiu?.(); });
   return m;
 }
 const fotoGiro = (u, n = 0) => new Promise((o, e) => { const x = new Image(); x.onload = () => (x.decode ? x.decode().catch(() => {}) : Promise.resolve()).then(() => o(x)); x.onerror = () => n < 3 ? setTimeout(() => fotoGiro(u, n + 1).then(o, e), 500 * (n + 1)) : e(); x.src = u; });
-function gira(caixa, nome) {
-  paraGiro(); const D = typeof GIRO !== 'undefined' && GIRO[nome]; if (!D) return;
-  const im = caixa.querySelector('img'), abriu = performance.now(), LENTO = calmo ? 0 : .42, usadas = [];
+function gira(caixa, nome, capa) {
+  if (!capa) paraGiro(); const D = typeof GIRO !== 'undefined' && GIRO[nome]; if (!D) return;
+  const im = capa ? capa.im : caixa.querySelector('img'), abriu = performance.now(), LENTO = calmo ? 0 : capa ? .5 : .42, usadas = [];
   let vivo = true, pronto = false, quadro = 0, rot = 0, vel = LENTO, ini = 0, ult = 0, dedo = null, pinta = null;
-  const reserva = () => { if (!vivo) return; paraGiro(); caixa.classList.add('balanca'); };
-  try { mesaGiro ||= montaGiro(); } catch { mesaGiro = null; }
-  const G = mesaGiro;
-  paraGiro = () => { vivo = false; cancelAnimationFrame(quadro); if (G) { G.caiu = null; usadas.forEach(t => G.gl.deleteTexture(t)); G.cv.remove(); G.cv.classList.remove('ja'); } im.style.visibility = ''; paraGiro = () => {}; };
+  const reserva = () => { if (!vivo) return; para(); caixa.classList.add('balanca'); };
+  let G = null; try { G = capa ? montaGiro(1) : mesaGiro ||= montaGiro(); } catch {}
+  const para = () => { vivo = false; cancelAnimationFrame(quadro); if (G) { G.caiu = null; usadas.forEach(t => G.gl.deleteTexture(t)); G.cv.remove(); G.cv.classList.remove('ja'); } im.style.visibility = ''; if (!capa) paraGiro = () => {}; }; if (!capa) paraGiro = para;
   if (!G) return reserva();
   const { cv, gl, pf, pg, L } = G; G.caiu = reserva;
   const anda = t => {
-    if (!vivo) return; const dt = Math.max(0, Math.min(.05, (t - ult) / 1000)); ult = t;
+    if (!vivo) return; if (capa && !capa.ativa()) { quadro = 0; return; } const dt = Math.max(0, Math.min(.05, (t - ult) / 1000)); ult = t;
     if (!dedo?.puxa) { const a = LENTO * (vel < 0 ? -1 : 1); vel = a + (vel - a) * Math.exp(-dt * 1.7); rot += vel * dt; }
     if (rot || dedo) ini = Math.min(1, ini + dt * 6);
     pinta(); quadro = LENTO || dedo || Math.abs(vel) > .01 ? requestAnimationFrame(anda) : 0;
@@ -300,7 +329,7 @@ function gira(caixa, nome) {
   /* o dedo: o lanche acompanha na mesma velocidade; soltou, continua no embalo; só tocou, dá uma volta */
   const raio = Math.max(...D.flatMap(d => d.r));
   caixa.addEventListener('pointerdown', e => {
-    if (dedo || e.button > 0) return;
+    if (dedo || e.button > 0 || capa && (!capa.ativa() || e.target.closest('a,button'))) return;
     const w = Math.max(caixa.clientWidth, caixa.clientHeight * im.naturalWidth / (im.naturalHeight || 1)) || 300;
     dedo = { id: e.pointerId, x0: e.clientX, x: e.clientX, t0: e.timeStamp, puxa: false, por: 1 / (raio * w), hist: [[e.timeStamp, 0]], soma: 0 };
     try { caixa.setPointerCapture(e.pointerId); } catch {} caixa.classList.add('pega'); acorda();
@@ -314,13 +343,15 @@ function gira(caixa, nome) {
   const solta = e => {
     if (!dedo || e.pointerId !== dedo.id) return; const h = dedo.hist, a = h[0], z = h[h.length - 1];
     if (dedo.puxa) vel = e.timeStamp - z[0] > 90 ? 0 : Math.max(-12, Math.min(12, (z[1] - a[1]) / Math.max(.016, (z[0] - a[0]) / 1000)));
-    else if (e.type === 'pointerup' && e.timeStamp - dedo.t0 < 350 && Math.abs(e.clientX - dedo.x0) < 8) vel = (vel < 0 ? -1 : 1) * 9;
+    else if (e.type === 'pointerup' && e.timeStamp - dedo.t0 < 350 && Math.abs(e.clientX - dedo.x0) < 8) { vel = (vel < 0 ? -1 : 1) * 9; vento(1); }
+    if (dedo.puxa && Math.abs(vel) > 2.5) vento(Math.abs(vel) / 12); if (capa) capa.puxou = dedo.puxa;
     dedo = null; caixa.classList.remove('pega'); acorda();
   };
   ['pointerup', 'pointercancel'].forEach(n => caixa.addEventListener(n, solta));
   Promise.all([`i/${nome}`, `gira/${nome}-luz`, `gira/${nome}-mas`, ...D.map((_, j) => `gira/${nome}${j || ''}`)].map(f => fotoGiro(f + '.webp'))).then(I => {
     if (!vivo) return;
     const W = I[0].naturalWidth, H = I[0].naturalHeight; if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; } gl.viewport(0, 0, W, H);
+    if (capa) { const d = D[0], x = d.c - raio, l = 2 * raio; gl.enable(gl.SCISSOR_TEST); gl.scissor(Math.floor(x * W), Math.floor((1 - d.ya - d.n) * H), Math.ceil(l * W), Math.ceil(d.n * H)); }
     const tex = (img, rep) => { const t = gl.createTexture(); usadas.push(t); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); img.length ? gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, 64, 1, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, img) : gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, rep ? gl.REPEAT : gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       if (rep) gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, rep ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); return t; };
@@ -328,12 +359,13 @@ function gira(caixa, nome) {
     const liga = (i, t) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); }; liga(0, F); liga(2, Z); liga(3, M);
     pinta = () => {
       const g = rot % (Math.PI * 2);
-      gl.useProgram(pf); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.useProgram(pg); gl.uniform1f(L.ini, ini);
+      if (!capa) { gl.useProgram(pf); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); } gl.useProgram(pg); gl.uniform1f(L.ini, ini);
       D.forEach((d, j) => { liga(1, B[j][0]); liga(4, B[j][1]); gl.uniform1f(L.rot, j % 2 ? -g : g); ['c', 'ya', 'n', 'er'].forEach(k => gl.uniform1f(L[k], d[k])); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); });
     };
-    cv.setAttribute('aria-label', im.alt); pinta(); caixa.append(cv);
-    setTimeout(() => { if (vivo) { pronto = true; cv.classList.add('ja'); im.style.visibility = 'hidden'; acorda(); } }, calmo || dedo ? 0 : Math.max(0, 640 - (performance.now() - abriu)));
+    cv.setAttribute('aria-label', im.alt); pinta(); if (capa) im.after(cv); else caixa.append(cv);
+    setTimeout(() => { if (vivo) { pronto = true; cv.classList.add('ja'); if (!capa) im.style.visibility = 'hidden'; acorda(); } }, calmo || dedo || capa ? 0 : Math.max(0, 640 - (performance.now() - abriu)));
   }).catch(reserva);
+  if (capa) { capa.acorda = acorda; capa.zera = () => { rot = ini = 0; vel = 0; }; }
 }
 /* ---------- entrar: nome e endereço guardados só no aparelho ---------- */
 let quem = null; try { quem = JSON.parse(localStorage.getItem('taberna-quem')); } catch {}
