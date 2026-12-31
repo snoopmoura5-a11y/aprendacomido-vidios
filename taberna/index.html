@@ -92,7 +92,12 @@ dialog{width:min(860px,100%);max-width:100%;max-height:94svh;margin:auto;padding
 .lis li>b{flex:none}.lis li>b.np{width:86px;font:500 16px/1.25 var(--c,inherit);white-space:normal;text-align:right}.lis li>b+.qt{margin-left:6px}.lis li{align-items:center}
 .ped{padding:22px max(20px,5%) 0}.ped h3{font-size:58px;padding-right:46px}.ped ul{list-style:none;margin:14px 0 0;padding:0}.ped li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;padding:12px 0;border-bottom:1px solid #3d2716}.ped li strong{font:400 29px/1 var(--t);text-transform:uppercase}.ped li small{font-size:15px;color:#d8c5a5}.ped li .pr{color:var(--ouro);font:400 27px/1 var(--t)}.ped li .qt{grid-column:2;grid-row:1/span 3}
 .ped .tot{position:sticky;bottom:0;padding:14px 0 20px;background:#17100b}.ped .tot p{display:flex;justify-content:space-between;margin-bottom:12px;font:400 36px/1 var(--t);max-width:none}.ped .tot .bt{width:100%}.ped .mais{width:100%;min-height:46px;margin-top:6px;text-decoration:underline;text-underline-offset:4px}
-#ped{width:min(560px,100%)}
+#ped,#conta,#aval{width:min(560px,100%)}
+nav button{min-height:36px;max-width:9em;padding:4px 14px;border-radius:4px;background:var(--brasa);color:#160b05;font:400 21px/1.1 var(--t);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fo{display:grid;gap:14px;padding:22px max(20px,5%) 24px}.fo h3{font-size:58px;padding-right:46px}.fo label{display:grid;gap:6px;font-weight:600}.fo input:not([type=radio]),.fo textarea{width:100%;padding:12px;border:1px solid #6b4a2c;border-radius:4px;background:#0b0705;color:var(--creme);font:400 18px/1.4 Barlow,sans-serif;resize:vertical}.fo ::placeholder{color:#a8947a}.fo small{font-size:15px;color:#d8c5a5}.fo .mais{min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.est{display:flex;flex-direction:row-reverse;justify-content:flex-end;margin:0;padding:0;border:0}.est legend{font-weight:600;margin-bottom:4px}.est label{display:block;position:relative;width:52px;height:52px;font:400 46px/52px sans-serif;text-align:center;color:#6b4a2c;cursor:pointer}.est input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.est label:has(input:checked),.est label:has(input:checked)~label{color:var(--ouro)}.est label:has(input:focus-visible){outline:2px solid var(--creme)}
+.conv{margin:20px auto 0;text-align:center}.star{color:var(--ouro);font:400 26px/1 sans-serif;letter-spacing:.1em;margin-bottom:10px}
+.ped .quem{display:block;width:100%;padding:12px 0;text-align:left;font-size:16px;line-height:1.4;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
 .mini{flex:none;width:58px;height:58px;object-fit:cover;border-radius:6px;background:#0b0705;box-shadow:0 0 0 1px #5a3a20}
 .lis .nm{flex:1;line-height:1.3}.beb .lis li{display:grid;grid-template-columns:58px 1fr auto;gap:2px 12px;padding:10px 0;font-size:18px}.beb .lis .mini{grid-row:1/3}.beb .lis .nm{align-self:end}.beb .lis li>b,.beb .lis li>b.np{grid-column:2;grid-row:2;margin:0;width:auto;text-align:left;white-space:nowrap;font-size:26px}.beb .lis li>b.np{font-size:16px}.beb .lis .qt{grid-column:3;grid-row:1/3}
 .vem{display:flex;gap:6px;margin:10px 0 2px}.vem .mini{width:46px;height:46px}
@@ -109,11 +114,13 @@ blockquote{margin:0;text-align:center;text-shadow:0 2px 14px #000;font:400 clamp
 .onda{height:46px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='46'%3E%3Crect width='120' height='46' fill='%23F3E6D0'/%3E%3Cpath d='M0 0H120V8C100 8 90 30 60 30S20 8 0 8Z' fill='%230E0B09'/%3E%3Cpath d='M0 23C20 23 30 45 60 45S100 23 120 23V38C100 38 90 60 60 60S20 38 0 38Z' fill='%230E0B09'/%3E%3C/svg%3E") 0 0/120px 46px}
 small.m{display:block;margin-top:44px;font-size:14px;color:#a8947a}
 #pedir{position:fixed;z-index:35;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));box-shadow:0 8px 28px rgba(0,0,0,.6);transition:transform .35s,visibility .35s}#pedir.off{transform:translateY(90px);visibility:hidden}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.calmo *,.calmo *::before,.calmo *::after{animation:none!important;transition:none!important}html.calmo{scroll-behavior:auto}
+#palco #queda-foto{opacity:1}#parar{min-height:44px;margin-top:22px;font-size:15px;color:#d8c5a5;text-decoration:underline;text-underline-offset:4px}
+.foto.balanca{perspective:900px}html:not(.calmo) .foto.balanca img{animation:balanca 5s ease-in-out infinite alternate!important}@keyframes balanca{from{transform:scale(1.14) rotateY(-13deg)}to{transform:scale(1.14) rotateY(13deg)}}
 </style></head>
 <body>
 <div class="grao" aria-hidden="true"></div>
-<nav aria-label="Principal"><a href="#abertura">Taberna Carioca</a><a class="x" href="#fogo">O fogo</a><a href="#elenco">Cardápio</a><a href="#fim">Contato</a></nav>
+<nav aria-label="Principal"><a href="#abertura">Taberna Carioca</a><a class="x" href="#fogo">O fogo</a><a href="#critica">Avaliações</a><a class="x" href="#fim">Contato</a><button type="button" id="entrar">Entrar</button></nav>
 <main>
 <section id="abertura" aria-label="Taberna Carioca">
   <div id="palco"><video id="filme" playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video><img id="final" alt="Hambúrguer montado sobre tábua de madeira, com luz de lampião ao fundo"><div class="halo"></div></div>
@@ -128,16 +135,22 @@ small.m{display:block;margin-top:44px;font-size:14px;color:#a8947a}
   <div class="topo"><h2>O elenco</h2><p>Toque em um cartaz para ver os detalhes, escolher a quantidade e os adicionais.</p></div>
   <div class="abas" role="tablist" aria-label="Partes do cardápio"></div><div id="lista" role="tabpanel"></div>
 </div></section>
-<section id="critica"><img alt="" data-src="i/critica.webp"><div class="w"><h2>A crítica</h2><div class="g"></div></div></section>
+<section id="critica"><img alt="" data-src="i/critica.webp"><div class="w"><h2>Avaliações</h2><p class="conv">Já provou? Conte como foi o seu lanche.</p><div class="g"></div><p class="conv"><button class="bt" type="button" id="avaliar">Deixar minha avaliação</button></p></div></section>
 <div class="onda" aria-hidden="true"></div>
 <section id="fim"><div class="w" id="rolo"><h2>Créditos finais</h2>
   <dl><div><dt>Horário das entregas</dt><dd id="d-hor"></dd></div><div><dt>WhatsApp e delivery</dt><dd id="d-zap"></dd></div><div><dt>Instagram</dt><dd><a href="https://www.instagram.com/taberna_carioca" target="_blank" rel="noopener">@taberna_carioca</a></dd></div></dl>
   <p>Só delivery. Você pede pelo WhatsApp e recebe em casa.</p>
-  <a class="bt" data-z="Olá, Taberna Carioca! Quero fazer um pedido.">Pedir agora</a></div>
+  <a class="bt" data-z="Olá, Taberna Carioca! Quero fazer um pedido.">Pedir agora</a><br><button type="button" id="parar">Parar animações</button></div>
   <small class="m">Taberna Carioca, Churrasco &amp; Burger. Imagens ilustrativas.</small></section>
 </main>
 <a class="bt off" id="pedir" data-z="Olá, Taberna Carioca! Quero fazer um pedido.">Pedir agora</a>
 <dialog id="det" aria-label="Detalhes do item"></dialog>
 <dialog id="ped" aria-label="Meu pedido"></dialog>
+<dialog id="conta" aria-labelledby="t-conta"><button class="fx" type="button" aria-label="Fechar">×</button><form class="fo" method="dialog"><h3 id="t-conta">Entrar</h3><p>Seu nome e endereço já vão prontos no pedido do WhatsApp.</p>
+  <label>Seu nome<input name="nome" autocomplete="name" required maxlength="60"></label><label>Endereço da entrega<textarea name="end" autocomplete="street-address" rows="3" maxlength="240" placeholder="Rua, número, bairro e ponto de referência"></textarea></label>
+  <button class="bt" type="submit">Entrar</button><button class="mais" type="button" id="sair">Sair e apagar meus dados</button><small>Sem senha. Os dados ficam só neste aparelho.</small></form></dialog>
+<dialog id="aval" aria-labelledby="t-aval"><button class="fx" type="button" aria-label="Fechar">×</button><form class="fo"><h3 id="t-aval">Avaliar</h3>
+  <fieldset class="est"><legend>Quantas estrelas?</legend></fieldset><label>Como foi o seu lanche?<textarea name="txt" rows="4" maxlength="400" required></textarea></label><label>Seu nome<input name="nome" autocomplete="name" required maxlength="60"></label>
+  <button class="bt" type="submit">Enviar no WhatsApp</button><small>Sua avaliação vai para o WhatsApp da Taberna e pode aparecer aqui no site com o seu nome.</small></form></dialog>
 <script src="dados.js"></script><script src="gira/giro.js"></script><script src="site.js"></script>
 </body></html>

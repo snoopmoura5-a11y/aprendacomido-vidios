@@ -1,6 +1,8 @@
 {
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* pedido do dono: todo cliente vê o site em movimento, mesmo com economia de bateria. Quem preferir parado usa o botão no fim da página */
+let calmo = false; try { calmo = localStorage.getItem('taberna-parado') === '1'; } catch {}
+document.documentElement.classList.toggle('calmo', calmo);
 const real = v => v == null ? '[COLOCAR preço]' : 'R$ ' + v.toFixed(2).replace('.', ',');
 const zap = m => 'https://wa.me/' + (CASA.ddd ? '55' + CASA.ddd + CASA.fone : '') + '?text=' + encodeURIComponent(m);
 $$('[data-z]').forEach(a => { a.href = zap(a.dataset.z); a.target = '_blank'; a.rel = 'noopener'; });
@@ -21,7 +23,14 @@ function toca() {
   if (toca.ja) return; toca.ja = 1;
   fi.muted = false; fi.volume = 1;
   const ok = () => requestAnimationFrame(olha);
-  fi.play().then(() => { comSom = true; ok(); }).catch(() => { fi.muted = true; fi.play().then(ok).catch(() => fecha(true)); });
+  fi.play().then(() => { comSom = true; ok(); }).catch(() => { fi.muted = true; fi.play().then(ok).catch(e => e.name === 'NotAllowedError' ? caiFoto() : fecha(true)); });
+}
+/* celular que não deixa vídeo tocar sozinho: a mesma queda em imagem animada */
+function caiFoto() {
+  if (fechou || caiFoto.ja) return; caiFoto.ja = 1;
+  const g = new Image(); g.id = 'queda-foto'; g.alt = ''; g.onerror = () => fecha(true);
+  g.onload = () => { if (fechou) return; fi.after(g); setTimeout(() => { ab.classList.add('fim', 'treme'); document.body.classList.add('pronto'); }, FECHO * 1000); setTimeout(() => { fecha(); setTimeout(() => g.remove(), 300); }, 3000); };
+  g.src = `i/queda-${pt}.webp`;
 }
 if (calmo) fecha(true);
 else {
@@ -30,7 +39,7 @@ else {
   fi.addEventListener('error', () => fecha(true));
   fi.src = `v/queda-${pt}.mp4`; fi.load();
   setTimeout(toca, 1500);                                  // aparelhos que só carregam ao tocar
-  setTimeout(() => { if (fi.currentTime === 0) fecha(true); }, 9000); // internet ruim: não prende ninguém
+  setTimeout(() => { if (fi.currentTime === 0 && !caiFoto.ja) fecha(true); }, 9000); // internet ruim: não prende ninguém
 }
 /* ---------- som dos hambúrgueres caindo ---------- */
 if (navigator.audioSession) try { navigator.audioSession.type = 'playback'; } catch {}
@@ -58,6 +67,7 @@ function deNovo() {
   somDaQueda(0); fi.play().then(() => requestAnimationFrame(olha)).catch(() => { ab.classList.add('parou'); caindo = false; });
 }
 fi.addEventListener('ended', () => { ab.classList.add('parou'); caindo = false; });
+fi.addEventListener('playing', () => { if (fechou && !caindo && fi.currentTime < 1) { caindo = true; ab.classList.remove('parou', 'treme'); } }); // vídeo que só chegou depois (internet lenta)
 ab.addEventListener('click', e => {
   if (calmo || e.target.closest('a,button')) return;
   if (fechou) deNovo(); else if (!comSom && !fi.paused) somDaQueda(fi.currentTime);
@@ -231,7 +241,12 @@ $('#lista').addEventListener('click', e => {
 let paraGiro = () => {};
 dl.addEventListener('close', () => paraGiro());
 const GV = 'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
-const GF = `precision highp float;varying vec2 u;uniform sampler2D foto,volta,luz,mas,raio;uniform float rot,ini,c,ya,n,er,asp;
+const GF = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+varying vec2 u;uniform sampler2D foto,volta,luz,mas,raio;uniform float rot,ini,c,ya,n,er,asp;
 void main(){vec3 o=texture2D(foto,u).rgb;float k=(u.y-ya)/n;if(k<0.||k>1.){discard;}
 vec4 q=texture2D(raio,vec2(k,.5));float r=q.r*.6;float s=(u.x-c)/r;if(abs(s)>1.){discard;}
 float t=asin(s),w=clamp(k*4.,0.,1.),h=u.y-er*cos(t)*w;
@@ -240,9 +255,9 @@ gl_FragColor=vec4(mix(o,g,texture2D(mas,u).r*ini),1.);}`;
 const GB = 'precision mediump float;varying vec2 u;uniform sampler2D foto;void main(){gl_FragColor=vec4(texture2D(foto,u).rgb,1.);}';
 function gira(caixa, nome) {
   paraGiro(); const dados = window.GIRO || (typeof GIRO !== 'undefined' && GIRO), D = dados && dados[nome]; if (!D) return;
-  const im = caixa.querySelector('img'), cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) return;
+  const im = caixa.querySelector('img'), cv = document.createElement('canvas'), gl = cv.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'high-performance' }); if (!gl) { caixa.classList.add('balanca'); return; }
   let vivo = true, quadro = 0; paraGiro = () => { vivo = false; cancelAnimationFrame(quadro); gl.getExtension('WEBGL_lose_context')?.loseContext(); paraGiro = () => {}; };
-  const pega = u => new Promise((o, e) => { const x = new Image(); x.onload = () => o(x); x.onerror = e; x.src = u; });
+  const pega = (u, n = 0) => new Promise((o, e) => { const x = new Image(); x.onload = () => o(x); x.onerror = () => n < 3 && vivo ? setTimeout(() => pega(u, n + 1).then(o, e), 500 * (n + 1)) : e(); x.src = u; });
   Promise.all([`i/${nome}`, `gira/${nome}-luz`, `gira/${nome}-mas`, ...D.map((_, j) => `gira/${nome}${j || ''}`)].map(f => pega(f + '.webp'))).then(I => {
     if (!vivo) return;
     const W = cv.width = I[0].naturalWidth, H = cv.height = I[0].naturalHeight; gl.viewport(0, 0, W, H);
@@ -267,25 +282,40 @@ function gira(caixa, nome) {
       pinta(); if (LENTO || dedo || Math.abs(vel) > .01) quadro = requestAnimationFrame(anda); else quadro = 0;
     };
     const acorda = () => { if (!quadro && vivo) { ult = performance.now(); quadro = requestAnimationFrame(anda); } };
+    cv.addEventListener('webglcontextlost', () => { if (vivo) { vivo = false; cv.remove(); im.style.visibility = ''; caixa.classList.add('balanca'); } });
     cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', im.alt); pinta(); caixa.append(cv);
     caixa.addEventListener('pointerdown', e => { dedo = { x: e.clientX, t: e.timeStamp }; vel = 0; caixa.setPointerCapture?.(e.pointerId); caixa.classList.add('pega'); acorda(); });
     caixa.addEventListener('pointermove', e => { if (!dedo) return; const d = -(e.clientX - dedo.x) / caixa.clientWidth * 4.2, q = Math.max(1, e.timeStamp - dedo.t) / 1000; rot += d; vel = vel * .5 + Math.max(-14, Math.min(14, d / q)) * .5; dedo = { x: e.clientX, t: e.timeStamp }; });
     const solta = e => { if (dedo && e.timeStamp - dedo.t > 90) vel = 0; dedo = null; caixa.classList.remove('pega'); };
     ['pointerup', 'pointercancel'].forEach(n => caixa.addEventListener(n, solta));
     setTimeout(() => { if (vivo) { cv.classList.add('ja'); im.style.visibility = 'hidden'; acorda(); } }, calmo ? 0 : Math.max(0, 640 - (performance.now() - abriu)));
-  }).catch(() => paraGiro());
+  }).catch(() => { if (!vivo) return; paraGiro(); cv.remove(); im.style.visibility = ''; caixa.classList.add('balanca'); });
   const abriu = performance.now();
+}
+/* ---------- entrar: nome e endereço guardados só no aparelho ---------- */
+let quem = null; try { quem = JSON.parse(localStorage.getItem('taberna-quem')); } catch {}
+function poeQuem() {
+  try { quem ? localStorage.setItem('taberna-quem', JSON.stringify(quem)) : localStorage.removeItem('taberna-quem'); } catch {}
+  $('#entrar').textContent = quem ? quem.nome.split(' ')[0] : 'Entrar';
+  if (dp.open) desenhaPedido();
+}
+function abreConta() {
+  const f = $('#conta form'); f.nome.value = quem?.nome || ''; f.end.value = quem?.end || '';
+  $('#t-conta').textContent = quem ? 'Meus dados' : 'Entrar'; f.querySelector('.bt').textContent = quem ? 'Salvar' : 'Entrar'; $('#sair').hidden = !quem;
+  $('#conta').showModal();
 }
 /* ---------- meu pedido ---------- */
 function desenhaPedido() {
-  dp.innerHTML = `<button class="fx" aria-label="Fechar">×</button><div class="ped"><h3>Meu pedido</h3>${pedido.length ? `<ul>${pedido.map((l, i) => `<li><strong>${l.n}</strong>${l.ex.length ? `<small>${l.ex.map(x => `+ ${x[2]}x ${x[0]}`).join('<br>')}</small>` : ''}<span class="pr">${val(l)}</span>${qt(i, l.q, l.n)}</li>`).join('')}</ul>` : '<p style="padding:18px 0">Seu pedido está vazio.</p>'}<div class="tot">${pedido.length ? `<p aria-live="polite"><span>Total${falta() ? ' parcial' : ''}</span><span>${real(somaTudo())}</span></p><a class="bt" target="_blank" rel="noopener">Enviar no WhatsApp</a>` : ''}<button class="mais" type="button">Escolher mais itens</button></div></div>`;
+  dp.innerHTML = `<button class="fx" aria-label="Fechar">×</button><div class="ped"><h3>Meu pedido</h3>${pedido.length ? `<ul>${pedido.map((l, i) => `<li><strong>${l.n}</strong>${l.ex.length ? `<small>${l.ex.map(x => `+ ${x[2]}x ${x[0]}`).join('<br>')}</small>` : ''}<span class="pr">${val(l)}</span>${qt(i, l.q, l.n)}</li>`).join('')}</ul>` : '<p style="padding:18px 0">Seu pedido está vazio.</p>'}${pedido.length ? '<button class="quem" type="button"></button>' : ''}<div class="tot">${pedido.length ? `<p aria-live="polite"><span>Total${falta() ? ' parcial' : ''}</span><span>${real(somaTudo())}</span></p><a class="bt" target="_blank" rel="noopener">Enviar no WhatsApp</a>` : ''}<button class="mais" type="button">Escolher mais itens</button></div></div>`;
+  const w = dp.querySelector('.quem'); if (w) w.textContent = quem ? `Entrega para ${quem.nome}${quem.end ? ', ' + quem.end : ' (falta o endereço)'}` : 'Colocar meu nome e endereço';
   const a = dp.querySelector('a.bt');
-  if (a) a.href = zap(`Olá, Taberna Carioca! Quero fazer este pedido:\n${pedido.map(l => `\n${l.q}x ${l.n} (${val(l)})${l.ex.map(x => `\n   + ${x[2]}x ${x[0]}${l.q > 1 ? ' em cada' : ''}`).join('')}`).join('')}\n\nTotal: ${real(somaTudo())}${falta() ? ' + itens a confirmar' : ''}`);
+  if (a) a.href = zap(`Olá, Taberna Carioca! Quero fazer este pedido:\n${pedido.map(l => `\n${l.q}x ${l.n} (${val(l)})${l.ex.map(x => `\n   + ${x[2]}x ${x[0]}${l.q > 1 ? ' em cada' : ''}`).join('')}`).join('')}\n\nTotal: ${real(somaTudo())}${falta() ? ' + itens a confirmar' : ''}${quem ? `\n\nNome: ${quem.nome}${quem.end ? `\nEndereço: ${quem.end}` : ''}` : ''}`);
 }
 function abrePedido() { desenhaPedido(); dp.showModal(); dp.scrollTop = 0; }
 dp.addEventListener('click', e => {
   const c = e.target.closest('.qt button');
   if (c) { const id = c.parentNode.dataset.id, d = c.dataset.d, y = dp.scrollTop; muda(pedido[id], +d); desenhaPedido(); dp.scrollTop = y; (dp.querySelector(`.qt[data-id="${id}"] [data-d="${d}"]:not(:disabled)`) || dp.querySelector('.fx')).focus(); }
+  else if (e.target.closest('.quem')) abreConta();
   else if (e.target === dp || e.target.closest('.fx,.mais')) { const m = e.target.closest('.mais'); dp.close(); if (m) $('#elenco').scrollIntoView(); }
 });
 dp.addEventListener('close', atualiza);
@@ -294,8 +324,20 @@ guarda();
 mostra();
 
 /* ---------- crítica e créditos ---------- */
-$('#critica .g').innerHTML = CASA.avaliacoes.map(() => '<blockquote><div></div><footer></footer></blockquote>').join('');
-$$('#critica blockquote').forEach((b, i) => { b.children[0].textContent = `“${CASA.avaliacoes[i][0]}”`; b.children[1].textContent = CASA.avaliacoes[i][1]; });
+$('#critica .g').innerHTML = CASA.avaliacoes.map(() => '<blockquote><p class="star"></p><div></div><footer></footer></blockquote>').join('');
+$$('#critica blockquote').forEach((b, i) => { const [e, t, n] = CASA.avaliacoes[i], c = b.children; c[0].textContent = '★'.repeat(e) + '☆'.repeat(5 - e); c[0].setAttribute('aria-label', e + ' de 5 estrelas'); c[1].textContent = `“${t}”`; c[2].textContent = n; });
+if (!CASA.avaliacoes.length) $('#critica .g').hidden = true;
+const dc = $('#conta'), dv = $('#aval'), fc = dc.querySelector('form'), fv = dv.querySelector('form');
+fv.querySelector('.est').insertAdjacentHTML('beforeend', [5, 4, 3, 2, 1].map(e => `<label>★<input type="radio" name="est" value="${e}" required aria-label="${e} ${e > 1 ? 'estrelas' : 'estrela'}"></label>`).join(''));
+[dc, dv].forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('.fx')) d.close(); }));
+$('#entrar').addEventListener('click', abreConta);
+$('#parar').textContent = calmo ? 'Ligar animações' : 'Parar animações';
+$('#parar').addEventListener('click', () => { try { calmo ? localStorage.removeItem('taberna-parado') : localStorage.setItem('taberna-parado', '1'); } catch {} location.reload(); });
+$('#sair').addEventListener('click', () => { quem = null; poeQuem(); dc.close(); });
+fc.addEventListener('submit', () => { const nome = fc.nome.value.trim(); if (nome) { quem = { nome, end: fc.end.value.trim() }; poeQuem(); } });
+$('#avaliar').addEventListener('click', () => { if (quem && !fv.nome.value) fv.nome.value = quem.nome; dv.showModal(); });
+fv.addEventListener('submit', e => { e.preventDefault(); const n = +fv.est.value; window.open(zap(`Olá, Taberna Carioca! Esta é a minha avaliação:\n\n${'⭐'.repeat(n)} (${n} de 5)\n“${fv.txt.value.trim()}”\n\nNome: ${fv.nome.value.trim()}`), '_blank', 'noopener'); dv.close(); });
+poeQuem();
 $('#d-hor').textContent = CASA.horario;
 $('#d-zap').textContent = `${CASA.ddd ? '(' + CASA.ddd + ')' : '[COLOCAR DDD]'} ${CASA.fone[0]} ${CASA.fone.slice(1, 5)}-${CASA.fone.slice(5)}`;
 rola();

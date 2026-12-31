@@ -3,11 +3,8 @@ const CASA = {
   ddd: '98',
   fone: '970155717',             // 9 7015-5717
   horario: '18h30 às 22h30',
-  avaliacoes: [                  // [COLOCAR] só avaliações reais de clientes
-    ['[COLOCAR avaliação real]', '[COLOCAR nome do cliente]'],
-    ['[COLOCAR avaliação real]', '[COLOCAR nome do cliente]'],
-    ['[COLOCAR avaliação real]', '[COLOCAR nome do cliente]'],
-  ],
+  // só avaliações reais de clientes: [estrelas de 1 a 5, 'o que a pessoa escreveu', 'nome']
+  avaliacoes: [],
 };
 // nome, preço, imagem (pasta i), frase do cartaz, espelhar imagem
 const TRAD = [
