@@ -222,20 +222,34 @@ $('#lista').addEventListener('click', e => {
   const b = e.target.closest('.cz'); if (!b) return;
   const [n, p, i, f] = ABAS[aba][1][b.dataset.k], op = /combo/i.test(n) ? ADIC : [['Virar combo, com batata e refri', MAIS_COMBO], ...ADIC];
   const q = op.map(() => 0); let un = 1;
-  dl.innerHTML = `<button class="fx" aria-label="Fechar">×</button><div class="det"><div class="foto"><img class="cai" src="i/${i}.webp" alt="Imagem ilustrativa: ${n}"></div><div><h3>${n}</h3>${vem(i)}<em>${f}</em><p>Ingredientes: ${ING[n] || '[COLOCAR]'}</p><p style="margin:16px 0 4px"><b>Adicionais em cada lanche</b></p>${op.map(([o, v], k) => `<div class="ln"><strong>${o}</strong><span>+ ${real(v)}</span>${qt(k, 0, o)}</div>`).join('')}<div class="fim-p">${qt('un', 1, n, 1)}<button class="bt" type="button"></button></div></div></div>`;
-  const linha = () => ({ n, p, ex: op.map((o, k) => [o[0], o[1], q[k]]).filter(x => x[2]) });
+  /* do seu jeito: com ou sem cada ingrediente. Lanche sem ingredientes no cardápio começa sem nada marcado, e vai no pedido só o que a pessoa escolher */
+  const combo = /combo/i.test(n), sabe = !!ING[n], iP = op.findIndex(o => /batata frita/i.test(o[0])), iC = op.findIndex(o => o[1] === MAIS_COMBO);
+  const jeito = [...(sabe ? TIRA.filter(t => ING[n].includes(t)) : TIRA_GERAL), 'batata'], esc = jeito.map(t => sabe || (combo && t === 'batata') ? 1 : null);
+  const temB = () => combo ? esc[jeito.length - 1] : +!!(q[iP] || q[iC] && iC >= 0);
+  const pref = () => jeito.map((t, k) => t === 'batata' && !combo ? '' : esc[k] === 0 ? 'sem ' + t : esc[k] === 1 && !sabe && t !== 'batata' ? 'com ' + t : '').filter(Boolean);
+  const poeJeito = () => dl.querySelectorAll('.cs').forEach(g => { const k = +g.dataset.j, v = jeito[k] === 'batata' ? temB() : esc[k]; [...g.children].forEach(b => b.setAttribute('aria-pressed', v === +b.dataset.v)); });
+  const poeOp = k => { const g = dl.querySelector(`.ln .qt[data-id="${k}"]`); if (g) { poeQt(g, q[k]); if (k === iC && q[k]) g.children[2].disabled = true; } };
+  dl.innerHTML = `<button class="fx" aria-label="Fechar">×</button><div class="det"><div class="foto"><img class="cai" src="i/${i}.webp" alt="Imagem ilustrativa: ${n}"></div><div><h3>${n}</h3>${vem(i)}<em>${f}</em><p>Ingredientes: ${ING[n] || '[COLOCAR]'}</p><p style="margin:16px 0 4px"><b>Do seu jeito: com ou sem?</b></p>${jeito.map((t, k) => `<div class="ln"><strong>${t === 'batata' ? 'Batata frita' : t[0].toUpperCase() + t.slice(1)}</strong>${t === 'batata' && !combo ? `<span>+ ${real(op[iP][1])}</span>` : ''}<div class="cs" role="group" aria-label="${t}" data-j="${k}"><button type="button" data-v="1">Com</button><button type="button" data-v="0">Sem</button></div></div>`).join('')}<p style="margin:20px 0 4px"><b>Adicionais em cada lanche</b></p>${op.map(([o, v], k) => `<div class="ln"><strong>${o}</strong><span>+ ${real(v)}</span>${qt(k, 0, o)}</div>`).join('')}<div class="fim-p">${qt('un', 1, n, 1)}<button class="bt" type="button"></button></div></div></div>`;
+  const linha = () => ({ n, p, ex: op.map((o, k) => [o[0], o[1], q[k]]).filter(x => x[2]), pr: pref() });
   const soma = () => { dl.querySelector('.fim-p .bt').textContent = `Adicionar ${real(cada(linha()) * un)}`; };
   dl.onclick = ev => {
+    const j = ev.target.closest('.cs button');
+    if (j) {
+      const k = +j.parentNode.dataset.j, v = +j.dataset.v;
+      if (jeito[k] === 'batata' && !combo) { if (v) { if (!temB()) q[iP] = 1; } else { q[iP] = 0; if (iC >= 0) q[iC] = 0; } poeOp(iP); poeOp(iC); }
+      else esc[k] = !sabe && jeito[k] !== 'batata' && esc[k] === v ? null : v;
+      poeJeito(); soma(); return;
+    }
     const c = ev.target.closest('.qt button');
     if (c) {
       const g = c.parentNode, id = g.dataset.id, d = +c.dataset.d;
       if (id === 'un') { un = Math.max(1, Math.min(MAX, un + d)); poeQt(g, un, 1); }
       else { const teto = op[id][1] === MAIS_COMBO ? 1 : MAX; q[id] = Math.max(0, Math.min(teto, q[id] + d)); poeQt(g, q[id]); if (q[id] >= teto) g.children[2].disabled = true; }
-      soma();
-    } else if (ev.target.closest('.fim-p .bt')) { const l = linha(); muda({ ...l, k: chave(n, l.ex) }, un); atualiza(); dl.close(); abrePedido(); }
+      poeJeito(); soma();
+    } else if (ev.target.closest('.fim-p .bt')) { const l = linha(); muda({ ...l, k: chave(n, l.ex) + (l.pr.length ? l.pr.join() : '') }, un); atualiza(); dl.close(); abrePedido(); }
     else if (ev.target === dl || ev.target.closest('.fx')) dl.close();
   };
-  soma(); ligaMesa(); som('cai', 1); dl.showModal(); dl.scrollTop = 0; gira(dl.querySelector('.foto'), i);
+  poeJeito(); soma(); ligaMesa(); som('cai', 1); dl.showModal(); dl.scrollTop = 0; gira(dl.querySelector('.foto'), i);
 });
 /* ---------- o hambúrguer gira com o dedo (é a própria foto que corre em volta dele) ---------- */
 let paraGiro = () => {};
@@ -306,10 +320,10 @@ function abreConta() {
 }
 /* ---------- meu pedido ---------- */
 function desenhaPedido() {
-  dp.innerHTML = `<button class="fx" aria-label="Fechar">×</button><div class="ped"><h3>Meu pedido</h3>${pedido.length ? `<ul>${pedido.map((l, i) => `<li><strong>${l.n}</strong>${l.ex.length ? `<small>${l.ex.map(x => `+ ${x[2]}x ${x[0]}`).join('<br>')}</small>` : ''}<span class="pr">${val(l)}</span>${qt(i, l.q, l.n)}</li>`).join('')}</ul>` : '<p style="padding:18px 0">Seu pedido está vazio.</p>'}${pedido.length ? '<button class="quem" type="button"></button>' : ''}<div class="tot">${pedido.length ? `<p aria-live="polite"><span>Total${falta() ? ' parcial' : ''}</span><span>${real(somaTudo())}</span></p><a class="bt" target="_blank" rel="noopener">Enviar no WhatsApp</a>` : ''}<button class="mais" type="button">Escolher mais itens</button></div></div>`;
+  dp.innerHTML = `<button class="fx" aria-label="Fechar">×</button><div class="ped"><h3>Meu pedido</h3>${pedido.length ? `<ul>${pedido.map((l, i) => `<li><strong>${l.n}</strong>${l.ex.length || l.pr?.length ? `<small>${[...(l.pr?.length ? [l.pr.join(', ')] : []), ...l.ex.map(x => `+ ${x[2]}x ${x[0]}`)].join('<br>')}</small>` : ''}<span class="pr">${val(l)}</span>${qt(i, l.q, l.n)}</li>`).join('')}</ul>` : '<p style="padding:18px 0">Seu pedido está vazio.</p>'}${pedido.length ? '<button class="quem" type="button"></button>' : ''}<div class="tot">${pedido.length ? `<p aria-live="polite"><span>Total${falta() ? ' parcial' : ''}</span><span>${real(somaTudo())}</span></p><a class="bt" target="_blank" rel="noopener">Enviar no WhatsApp</a>` : ''}<button class="mais" type="button">Escolher mais itens</button></div></div>`;
   const w = dp.querySelector('.quem'); if (w) w.textContent = quem ? `Entrega para ${quem.nome}${quem.end ? ', ' + quem.end : ' (falta o endereço)'}` : 'Colocar meu nome e endereço';
   const a = dp.querySelector('a.bt');
-  if (a) a.href = zap(`Olá, Taberna Carioca! Quero fazer este pedido:\n${pedido.map(l => `\n${l.q}x ${l.n} (${val(l)})${l.ex.map(x => `\n   + ${x[2]}x ${x[0]}${l.q > 1 ? ' em cada' : ''}`).join('')}`).join('')}\n\nTotal: ${real(somaTudo())}${falta() ? ' + itens a confirmar' : ''}${quem ? `\n\nNome: ${quem.nome}${quem.end ? `\nEndereço: ${quem.end}` : ''}` : ''}`);
+  if (a) a.href = zap(`Olá, Taberna Carioca! Quero fazer este pedido:\n${pedido.map(l => `\n${l.q}x ${l.n} (${val(l)})${l.pr?.length ? `\n   ${l.pr.join(', ')}` : ''}${l.ex.map(x => `\n   + ${x[2]}x ${x[0]}${l.q > 1 ? ' em cada' : ''}`).join('')}`).join('')}\n\nTotal: ${real(somaTudo())}${falta() ? ' + itens a confirmar' : ''}${quem ? `\n\nNome: ${quem.nome}${quem.end ? `\nEndereço: ${quem.end}` : ''}` : ''}`);
 }
 function abrePedido() { desenhaPedido(); dp.showModal(); dp.scrollTop = 0; }
 dp.addEventListener('click', e => {

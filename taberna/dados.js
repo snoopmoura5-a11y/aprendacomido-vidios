@@ -43,6 +43,8 @@ const ING = {
   'Combo Completo': 'pão de batata, carne, alface, tomate, queijo, presunto e ovo, mais fritas e refri de 350ml.',
   'Combo Burguer e Fritas': 'pão de batata, carne, alface, tomate, queijo, presunto, ovo e bacon, mais fritas.',
 };
+// o que o cliente pode pedir com ou sem; TIRA_GERAL vale para os lanches que ainda não têm ingredientes acima
+const TIRA = ['alface', 'tomate', 'queijo', 'presunto', 'ovo', 'bacon', 'calabresa'], TIRA_GERAL = ['alface', 'tomate', 'cebola', 'queijo'];
 const MAIS_COMBO = 8;
 // posição de cada ingrediente no hambúrguer que abre (não mexer)
 const CAMADA = [{"x": 103, "y": 932, "fecha": 0, "alt": 0.879}, {"x": 116, "y": 768, "fecha": 56, "alt": 0.746}, {"x": 112, "y": 656, "fecha": 168, "alt": 0.632}, {"x": 74, "y": 556, "fecha": 222, "alt": 0.534}, {"x": 131, "y": 464, "fecha": 262, "alt": 0.447}, {"x": 157, "y": 324, "fecha": 298, "alt": 0.346}, {"x": 56, "y": 222, "fecha": 394, "alt": 0.268}, {"x": 131, "y": 191, "fecha": 420, "alt": 0.198}, {"x": 107, "y": 70, "fecha": 420, "alt": 0.115}];
