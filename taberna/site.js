@@ -3,7 +3,7 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 /* pedido do dono: todo cliente vê o site em movimento, mesmo com economia de bateria. Quem preferir parado usa o botão no fim da página */
 let calmo = false; try { calmo = localStorage.getItem('taberna-parado') === '1'; } catch {}
 document.documentElement.classList.toggle('calmo', calmo);
-const real = v => v == null ? '[COLOCAR preço]' : 'R$ ' + v.toFixed(2).replace('.', ',');
+const real = v => v == null ? 'Preço a confirmar' : 'R$ ' + v.toFixed(2).replace('.', ',');
 const zap = m => 'https://wa.me/' + (CASA.ddd ? '55' + CASA.ddd + CASA.fone : '') + '?text=' + encodeURIComponent(m);
 $$('[data-z]').forEach(a => { a.href = zap(a.dataset.z); a.target = '_blank'; a.rel = 'noopener'; });
 
@@ -209,7 +209,7 @@ function guarda() {
 const fotinha = f => `<img class="mini" src="b/${f}.webp" alt="" width="112" height="112" loading="lazy" decoding="async">`;
 const vem = i => VEM[i] ? `<div class="vem" aria-hidden="true">${VEM[i].map(fotinha).join('')}</div>` : '';
 const lista = v => `<ul class="lis">${v.map(([n, p, f], i) => `<li>${f ? fotinha(f) : ''}<span class="nm">${n}</span><b${p == null ? ' class="np"' : ''}>${real(p)}</b>${qt(i, tem(n), n)}</li>`).join('')}</ul>`;
-$('.abas').innerHTML = ABAS.map(([n], i) => `<button role="tab" id="aba${i}" aria-controls="lista"${i > 2 ? ` style="order:${i === 6 ? 1 : 2}"` : ''}>${n}</button>`).join('');
+$('.abas').innerHTML = ABAS.map(([n], i) => `<button role="tab" id="aba${i}" aria-controls="lista"${i === 5 && !ABAS[5][1].length ? ' hidden' : ''}${i > 2 ? ` style="order:${i === 6 ? 1 : 2}"` : ''}>${n}</button>`).join('');
 const tam = n => { const m = Math.max(...n.split(/[ ]/).map(w => w.length)); return `--fs:clamp(30px,min(${(98 / m).toFixed(1)}vw,14vw),${Math.min(84, 520 / m).toFixed(0)}px)`; };
 /* os cartazes caem um por um quando aparecem na tela */
 let olho = null;
@@ -239,7 +239,7 @@ function mostra() {
 }
 const pinta = () => { podeFoto = true; $$('img[data-f]').forEach(i => { i.src = i.dataset.f; }); };
 $('.abas').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; aba = +b.id.slice(3); mostra(); b.scrollIntoView({ inline: 'center', block: 'nearest' }); });
-$('.abas').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; aba = (aba + d + ABAS.length) % ABAS.length; mostra(); $('#aba' + aba).focus(); });
+$('.abas').addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; do aba = (aba + d + ABAS.length) % ABAS.length; while ($('#aba' + aba).hidden); mostra(); $('#aba' + aba).focus(); });
 const dl = $('#det'), dp = $('#ped');
 $('#lista').addEventListener('click', e => {
   const m = e.target.closest('.qt button');
@@ -260,7 +260,7 @@ $('#lista').addEventListener('click', e => {
   const pref = () => jeito.map((t, k) => t === 'batata' && !combo ? '' : esc[k] === 0 ? 'sem ' + t : esc[k] === 1 && !sabe && t !== 'batata' ? 'com ' + t : '').filter(Boolean);
   const poeJeito = () => dl.querySelectorAll('.cs').forEach(g => { const k = +g.dataset.j, v = jeito[k] === 'batata' ? temB() : esc[k]; [...g.children].forEach(b => b.setAttribute('aria-pressed', v === +b.dataset.v)); });
   const poeOp = k => { const g = dl.querySelector(`.ln .qt[data-id="${k}"]`); if (g) { poeQt(g, q[k]); if (k === iC && q[k]) g.children[2].disabled = true; } };
-  dl.innerHTML = `<button class="fx" aria-label="Fechar">×</button><div class="det"><div class="foto"><img class="cai" src="i/${i}.webp" alt="Imagem ilustrativa: ${n}"></div><div><h3>${n}</h3>${vem(i)}<em>${f}</em><p>Ingredientes: ${ING[n] || '[COLOCAR]'}</p><p style="margin:16px 0 4px"><b>Do seu jeito: com ou sem?</b></p>${jeito.map((t, k) => `<div class="ln"><strong>${t === 'batata' ? 'Batata frita' : t[0].toUpperCase() + t.slice(1)}</strong>${t === 'batata' && !combo ? `<span>+ ${real(op[iP][1])}</span>` : ''}<div class="cs" role="group" aria-label="${t}" data-j="${k}"><button type="button" data-v="1">Com</button><button type="button" data-v="0">Sem</button></div></div>`).join('')}<p style="margin:20px 0 4px"><b>Adicionais em cada lanche</b></p>${op.map(([o, v], k) => `<div class="ln"><strong>${o}</strong><span>+ ${real(v)}</span>${qt(k, 0, o)}</div>`).join('')}<div class="fim-p">${qt('un', 1, n, 1)}<button class="bt" type="button"></button></div></div></div>`;
+  dl.innerHTML = `<button class="fx" aria-label="Fechar">×</button><div class="det"><div class="foto"><img class="cai" src="i/${i}.webp" alt="Imagem ilustrativa: ${n}"></div><div><h3>${n}</h3>${vem(i)}<em>${f}</em>${ING[n] ? `<p>Ingredientes: ${ING[n]}</p>` : ''}<p style="margin:16px 0 4px"><b>Do seu jeito: com ou sem?</b></p>${jeito.map((t, k) => `<div class="ln"><strong>${t === 'batata' ? 'Batata frita' : t[0].toUpperCase() + t.slice(1)}</strong>${t === 'batata' && !combo ? `<span>+ ${real(op[iP][1])}</span>` : ''}<div class="cs" role="group" aria-label="${t}" data-j="${k}"><button type="button" data-v="1">Com</button><button type="button" data-v="0">Sem</button></div></div>`).join('')}<p style="margin:20px 0 4px"><b>Adicionais em cada lanche</b></p>${op.map(([o, v], k) => `<div class="ln"><strong>${o}</strong><span>+ ${real(v)}</span>${qt(k, 0, o)}</div>`).join('')}<div class="fim-p">${qt('un', 1, n, 1)}<button class="bt" type="button"></button></div></div></div>`;
   const linha = () => ({ n, p, ex: op.map((o, k) => [o[0], o[1], q[k]]).filter(x => x[2]), pr: pref() });
   const soma = () => { dl.querySelector('.fim-p .bt').textContent = `Adicionar ${real(cada(linha()) * un)}`; };
   dl.onclick = ev => {
