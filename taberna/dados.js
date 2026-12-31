@@ -11,12 +11,12 @@ const CASA = {
 };
 // nome, preço, imagem (pasta i), frase do cartaz, espelhar imagem
 const TRAD = [
-  ['X-Burguer', 11, 'simples', 'O clássico que abriu a sessão.'],
-  ['X-Tudo', 13, 'tudo', 'Todo mundo em cena.'],
+  ['X-Burguer', 12, 'simples', 'O clássico que abriu a sessão.'],
+  ['X-Tudo', 14, 'tudo', 'Todo mundo em cena.'],
   ['X-Tudão', 16, 'tudao', 'A versão do diretor.'],
   ['X-Duplo', 19, 'duplo', 'A sequência que supera o original.'],
-  ['Combo Completo', 20, 'combo', 'Sessão completa.'],
-  ['Combo Burguer e Fritas', 17, 'bfritas', 'A dupla da noite.'],
+  ['Combo Completo', 21, 'combo', 'Sessão completa.'],
+  ['Combo Burguer e Fritas', 18, 'bfritas', 'A dupla da noite.'],
 ];
 const LINHA = [
   ['Salada', 14.99, 'salada', 'Leve no começo, forte no final.'],
